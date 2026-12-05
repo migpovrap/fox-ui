@@ -23,6 +23,7 @@ export interface SelectProps extends Omit<ComponentPropsWithRef<"button">, "onCh
   className?: string;
   disabled?: boolean;
   selectLabel?: string;
+  closeLabel: string;
 }
 
 export function Select({
@@ -35,6 +36,7 @@ export function Select({
   className,
   disabled,
   selectLabel,
+  closeLabel,
   ref,
   ...props
 }: SelectProps) {
@@ -84,6 +86,7 @@ export function Select({
         anchorRef={backupRef}
         matchAnchorWidth
         mobileDrawerTitle={label || title || placeholder || selectLabel}
+        closeLabel={closeLabel}
         className={styles.popoverMenu}>
         <div className={styles.optionList} role="listbox">
           {options.map((option) => {

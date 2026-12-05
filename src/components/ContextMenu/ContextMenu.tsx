@@ -15,6 +15,7 @@ export interface ContextMenuProps {
   disabled?: boolean;
   width?: number | string;
   mobileTitle?: string;
+  closeLabel: string;
   className?: string;
 }
 
@@ -23,7 +24,8 @@ export function ContextMenuRoot({
   children,
   disabled = false,
   width = 200,
-  mobileTitle = "Actions",
+  mobileTitle,
+  closeLabel,
   className,
 }: ContextMenuProps) {
   const [anchorPoint, setAnchorPoint] = useState<{ x: number; y: number } | null>(null);
@@ -51,7 +53,8 @@ export function ContextMenuRoot({
           onClose={close}
           anchorPoint={anchorPoint}
           width={width}
-          mobileDrawerTitle={mobileTitle}>
+          mobileDrawerTitle={mobileTitle}
+          closeLabel={closeLabel}>
           <div role="menu" className={dropdownStyles.menuList} onClick={close}>
             {typeof content === "function" ? content(close) : content}
           </div>

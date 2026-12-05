@@ -93,7 +93,7 @@ export interface DrawerProps {
   position?: DrawerPosition;
   size?: DrawerSize;
   className?: string;
-  closeLabel?: string;
+  closeLabel: string;
   closeOnBackdropClick?: boolean;
 }
 

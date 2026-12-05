@@ -353,7 +353,12 @@ export function TableFiltersDrawer(props: TableFiltersDrawerProps) {
   if (!props.isOpen) return null;
 
   return (
-    <Drawer open={props.isOpen} onClose={props.onClose} position="right" size="md">
+    <Drawer
+      open={props.isOpen}
+      onClose={props.onClose}
+      closeLabel={props.closeAriaLabel}
+      position="right"
+      size="md">
       <TableFiltersDrawerContent {...props} />
     </Drawer>
   );

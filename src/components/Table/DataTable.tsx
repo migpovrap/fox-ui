@@ -388,7 +388,7 @@ export function DataTable<T>({
           id: col.id,
           label: title,
           values,
-          getDisplayValue: labelLookup ? (val) => labelLookup.get(val) ?? val : undefined,
+          getDisplayValue: labelLookup ? (val: string) => labelLookup.get(val) ?? val : undefined,
         };
       })
       .filter((group) => group.values.length > 0);

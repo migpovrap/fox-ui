@@ -37,6 +37,8 @@ export interface MultiSelectLabels {
   mobileDrawerTitle?: string;
   searching?: string;
   empty: string;
+  removeLabel?: string;
+  noSelection?: string;
 }
 
 export interface MultiSelectProps<T = MultiSelectItem> {
@@ -478,7 +480,7 @@ export function MultiSelect<T = MultiSelectItem>({
       {multiSelect && (
         <div className={styles.badges}>
           {selectedKeys.length === 0 ? (
-            <span className={styles.noTags}>{noSelectionLabel ?? "No items selected"}</span>
+            <span className={styles.noTags}>{noSelectionLabel ?? labels.noSelection ?? ""}</span>
           ) : (
             selectedKeys.map((key) => {
               const matched = allItems.find((it) => getKey(it) === key);
@@ -488,6 +490,7 @@ export function MultiSelect<T = MultiSelectItem>({
                   key={key}
                   variant="outline"
                   removable
+                  removeLabel={labels.removeLabel ?? labels.closeLabel}
                   onRemove={(event) => removeSelected(key, event)}>
                   {badgeLabel}
                 </Badge>
