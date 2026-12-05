@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Heading, Stack } from "@neiist/ui";
+import { Heading, Stack } from "@miguelraposo/fox-ui";
 
 export default function HeadingDemo() {
   const levels = [1, 2, 3, 4, 5, 6] as const;

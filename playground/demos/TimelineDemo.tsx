@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Timeline, TimelineItem, Button, Stack } from "@neiist/ui";
+import { Timeline, TimelineItem, Button, Stack } from "@miguelraposo/fox-ui";
 import { FaExclamationTriangle } from "react-icons/fa";
 
 type OrderFlowType = "normal" | "dinner" | "deadline_alert";

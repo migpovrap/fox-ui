@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Text, Stack } from "@neiist/ui";
+import { Text, Stack } from "@miguelraposo/fox-ui";
 
 export default function TextDemo() {
   const sizes = ["sm", "md", "lg"] as const;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, ConfirmDialog, Stack } from "@neiist/ui";
+import { Button, ConfirmDialog, Stack } from "@miguelraposo/fox-ui";
 
 export const ConfirmDialogDemo = () => {
   const [openStd, setOpenStd] = useState(false);
@@ -26,9 +26,10 @@ export const ConfirmDialogDemo = () => {
           message="Are you sure you want to save these changes?"
           confirmLabel="Save"
           cancelLabel="Cancel"
+          closeLabel="Close"
           onCancel={() => setOpenStd(false)}
           onConfirm={() => {
-            setStatusMsg("Alterações guardadas com sucesso.");
+            setStatusMsg("Changes saved successfully.");
             setOpenStd(false);
           }}
         />
@@ -46,10 +47,11 @@ export const ConfirmDialogDemo = () => {
           message="This action cannot be undone. All your data will be permanently removed."
           confirmLabel="Delete"
           cancelLabel="Cancel"
+          closeLabel="Close"
           isDestructive
           onCancel={() => setOpenDestructive(false)}
           onConfirm={() => {
-            setStatusMsg("Conta eliminada com sucesso.");
+            setStatusMsg("Account deleted.");
             setOpenDestructive(false);
           }}
         />

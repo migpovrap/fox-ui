@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, PageIndicator, Stack, Text } from "@neiist/ui";
+import { Button, PageIndicator, Stack, Text } from "@miguelraposo/fox-ui";
 
 export default function PageIndicatorDemo() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -18,7 +18,15 @@ export default function PageIndicatorDemo() {
         title="Interactive Pagination"
         description="Click any dot or use the step buttons to change the active indicator.">
         <Stack gap="md" align="center">
-          <PageIndicator count={total} activeIndex={activeIndex} onSelect={setActiveIndex} />
+          <PageIndicator
+            count={total}
+            activeIndex={activeIndex}
+            onSelect={setActiveIndex}
+            labels={{
+              navigation: "Pagination",
+              page: (page) => `Page ${page}`,
+            }}
+          />
           <Stack direction="row" gap="sm" align="center">
             <Button
               size="sm"

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { MultiSelect, Field, Stack } from "@neiist/ui";
+import { MultiSelect, Field, Stack } from "@miguelraposo/fox-ui";
 
 export default function MultiSelectDemo() {
   const [teams, setTeams] = useState<string[]>(["Engineering"]);
@@ -23,6 +23,14 @@ export default function MultiSelectDemo() {
             <MultiSelect
               label="Assign Teams"
               placeholder="Search teams..."
+              labels={{
+                placeholder: "Search teams...",
+                searchPlaceholder: "Search teams...",
+                clearSearch: "Clear search",
+                closeLabel: "Close",
+                toggleOptions: "Toggle options",
+                empty: "No teams found",
+              }}
               availableItems={["Marketing", "Engineering", "Design", "Logistics", "Finance"]}
               selectedItems={teams}
               onChange={setTeams}
@@ -38,6 +46,14 @@ export default function MultiSelectDemo() {
           <Field label="Primary Role">
             <MultiSelect
               label="Primary Role"
+              labels={{
+                placeholder: "Search roles...",
+                searchPlaceholder: "Search roles...",
+                clearSearch: "Clear search",
+                closeLabel: "Close",
+                toggleOptions: "Toggle options",
+                empty: "No roles found",
+              }}
               availableItems={["Admin", "Editor", "Viewer", "Guest"]}
               selectedItems={singleValue}
               onChange={setSingleValue}
@@ -55,6 +71,14 @@ export default function MultiSelectDemo() {
           <Field label="Technologies">
             <MultiSelect
               label="Technologies"
+              labels={{
+                placeholder: "Type to search or create...",
+                searchPlaceholder: "Type to search or create...",
+                clearSearch: "Clear search",
+                closeLabel: "Close",
+                toggleOptions: "Toggle options",
+                empty: "No technologies found",
+              }}
               availableItems={["React", "Next.js", "Vite", "TypeScript"]}
               selectedItems={tags}
               onChange={setTags}

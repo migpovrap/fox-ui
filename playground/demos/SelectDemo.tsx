@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Select, Stack } from "@neiist/ui";
+import { Select, Stack } from "@miguelraposo/fox-ui";
 
 export default function SelectDemo() {
   return (
@@ -13,8 +13,9 @@ export default function SelectDemo() {
       <DemoCard title="Basic">
         <Stack style={{ maxWidth: "25rem" }}>
           <Select
-            label="Função Principal"
+            label="Primary Role"
             placeholder="Select a role"
+            closeLabel="Close"
             options={[
               { label: "Administrator", value: "admin" },
               { label: "Member", value: "member" },

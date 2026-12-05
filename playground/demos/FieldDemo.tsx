@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Field, Stack, Input, Select } from "@neiist/ui";
+import { Field, Stack, Input, Select } from "@miguelraposo/fox-ui";
 
 interface FieldItemConfig {
   label: string;
@@ -66,6 +66,7 @@ export default function FieldDemo() {
               value={campus}
               onChange={setCampus}
               placeholder="Select a campus"
+              closeLabel="Close"
             />
           </Field>
           <Field
@@ -76,6 +77,7 @@ export default function FieldDemo() {
               value={preference}
               onChange={setPreference}
               placeholder="Select a preference"
+              closeLabel="Close"
             />
           </Field>
         </Stack>

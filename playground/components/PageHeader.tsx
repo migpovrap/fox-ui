@@ -1,4 +1,4 @@
-import { Heading, Text } from "@neiist/ui";
+import { Heading, Text } from "@miguelraposo/fox-ui";
 import styles from "./PageHeader.module.css";
 
 interface PageHeaderProps {
@@ -8,11 +8,9 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <header className={styles.header}>
-      <Heading level={1} className={styles.title}>
-        {title}
-      </Heading>
-      <Text variant="muted" className={styles.description}>
+    <header className={styles.pageHeader}>
+      <Heading level={1}>{title}</Heading>
+      <Text variant="muted" size="md">
         {description}
       </Text>
     </header>

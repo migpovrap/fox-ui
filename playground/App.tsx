@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Heading, Text, SearchInput, Drawer } from "@neiist/ui";
+import { Heading, Text, SearchInput, Drawer } from "@miguelraposo/fox-ui";
 import { COMPONENTS, CATEGORIES } from "./registry";
 import { FiMenu } from "react-icons/fi";
 import styles from "./App.module.css";
@@ -26,15 +26,20 @@ function SidebarContent({
     <>
       <div className={styles.sidebarHeader}>
         <Heading level={2} className={styles.sidebarTitle}>
-          @neiist/ui
+          Fox UI
         </Heading>
         <Text variant="muted" className={styles.sidebarSubtitle}>
-          Design System
+          @miguelraposo/fox-ui
         </Text>
       </div>
 
       <div className={styles.sidebarSearch}>
-        <SearchInput placeholder="Search..." value={search} onChange={setSearch} />
+        <SearchInput
+          placeholder="Search..."
+          clearLabel="Clear search"
+          value={search}
+          onChange={setSearch}
+        />
       </div>
 
       <nav className={styles.sidebarNav}>
@@ -125,7 +130,7 @@ export default function App() {
           <FiMenu />
         </button>
         <Heading level={2} className={styles.mobileTitle}>
-          @neiist/ui
+          Fox UI
         </Heading>
       </header>
 
@@ -136,6 +141,7 @@ export default function App() {
       <Drawer
         open={mobileDrawerOpen}
         onClose={() => setMobileDrawerOpen(false)}
+        closeLabel="Close"
         position="left"
         size="sm"
         className={styles.drawerSidebar}>

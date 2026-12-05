@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { BentoGrid, Button, Stack, Text } from "@neiist/ui";
+import { BentoGrid, Button, Stack, Text } from "@miguelraposo/fox-ui";
 import { FiArrowRight, FiExternalLink, FiLink } from "react-icons/fi";
 
 const BENTO_ITEMS = [
@@ -140,7 +140,7 @@ export const BentoGridDemo = () => {
             </Button>
           </Stack>
 
-          <BentoGrid initialCount={4}>
+          <BentoGrid initialCount={4} moreLabel="Show more" lessLabel="Show less">
             {BENTO_ITEMS.map((item) => (
               <BentoGrid.Item
                 key={item.id}

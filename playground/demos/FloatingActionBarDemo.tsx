@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { FloatingActionBar, SelectableCard, Button, Stack, Text, Alert } from "@neiist/ui";
+import { FloatingActionBar, SelectableCard, Button, Stack, Text, Alert } from "@miguelraposo/fox-ui";
 
 const CANDIDATES = [
   {
@@ -40,7 +40,7 @@ export const FloatingActionBarDemo = () => {
   };
 
   const handleSubmit = () => {
-    Alert.success(`Voto submetido com sucesso! (${selectedIds.length} escolhas registadas)`);
+    Alert.success(`Submitted (${selectedIds.length} selected)`, { closeLabel: "Close" });
   };
 
   return (
@@ -107,7 +107,8 @@ export const FloatingActionBarDemo = () => {
 
         {selectedIds.length > 0 && (
           <FloatingActionBar
-            countText={`${selectedIds.length} de ${CANDIDATES.length} escolhas`}
+            ariaLabel="Selection actions"
+            countText={`${selectedIds.length} of ${CANDIDATES.length} selected`}
             action={
               <Button
                 type="button"
@@ -115,7 +116,7 @@ export const FloatingActionBarDemo = () => {
                 color="primary"
                 shape="pill"
                 onClick={handleSubmit}>
-                Submeter
+                Submit
               </Button>
             }
           />

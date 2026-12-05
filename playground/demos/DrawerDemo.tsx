@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, Drawer, Badge, Stack, Text } from "@neiist/ui";
+import { Button, Drawer, Badge, Stack, Text } from "@miguelraposo/fox-ui";
 
 const DRAWER_SIZES: Array<{
   size: "sm" | "md" | "lg";
@@ -47,6 +47,7 @@ export const DrawerDemo = () => {
         <Drawer
           open={openRight}
           onClose={() => setOpenRight(false)}
+          closeLabel="Close"
           size={size}
           position="right"
           title="Member Management"
@@ -88,6 +89,7 @@ export const DrawerDemo = () => {
           position="left"
           size="sm"
           onClose={() => setOpenLeft(false)}
+          closeLabel="Close"
           title="Navigation Menu">
           <Drawer.Body>
             <Stack gap="md">

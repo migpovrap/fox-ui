@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Tabs, Text } from "@neiist/ui";
+import { Tabs, Text } from "@miguelraposo/fox-ui";
 import { FiUsers, FiSettings, FiInfo } from "react-icons/fi";
 
 export const TabsDemo = () => {

@@ -9,7 +9,7 @@ import {
   Text,
   Alert,
   useKeyboardShortcut,
-} from "@neiist/ui";
+} from "@miguelraposo/fox-ui";
 import {
   FiEdit2,
   FiCopy,
@@ -51,7 +51,7 @@ export const ContextMenuDemo = () => {
 
   const handleAction = (action: string) => {
     setLastAction(action);
-    Alert.info(action);
+    Alert.info(action, { closeLabel: "Close" });
   };
 
   useKeyboardShortcut("Mod+E", () => handleAction("Atalho de teclado acionado: ⌘E (Editar)"));
@@ -118,6 +118,7 @@ export const ContextMenuDemo = () => {
         description="Right-click anywhere within the designated area to trigger contextual menu anchored to cursor coordinates.">
         <ContextMenu
           width={220}
+          closeLabel="Close"
           content={
             <>
               <ContextMenu.Item
@@ -170,36 +171,43 @@ export const ContextMenuDemo = () => {
       <DemoCard
         title="Native DataTable Integration"
         description="Rows capture onContextMenu automatically via rowActions, and display the 3-dots actions menu without any manual portal or coordinate calculations.">
-        <DataTable
+        <DataTable<SampleRow>
           data={SAMPLE_ROWS}
           columns={columns}
+          labels={{
+            empty: "No sessions found.",
+            selectAll: "Select all",
+            selectRow: (id) => `Select row ${id}`,
+            filter: (col) => `Filter ${col}`,
+            actions: "Actions",
+            close: "Close",
+          }}
           rowActions={(row) => (
             <>
               <ContextMenu.Item
                 icon={<FiCheckCircle />}
-                onClick={() => handleAction(`Visualizar detalhes de: ${row.name}`)}>
-                Ver Detalhes
+                onClick={() => handleAction(`View details: ${row.name}`)}>
+                View Details
               </ContextMenu.Item>
               <ContextMenu.Item
                 icon={<FiDownload />}
-                onClick={() => handleAction(`Exportar resultados de: ${row.name}`)}>
-                Exportar Excel
+                onClick={() => handleAction(`Export results: ${row.name}`)}>
+                Export CSV
               </ContextMenu.Item>
               <ContextMenu.Item
                 icon={<FiEdit2 />}
-                onClick={() => handleAction(`Editar sessão: ${row.name}`)}>
-                Editar Sessão
+                onClick={() => handleAction(`Edit session: ${row.name}`)}>
+                Edit Session
               </ContextMenu.Item>
               <ContextMenu.Divider />
               <ContextMenu.Item
                 destructive
                 icon={<FiTrash2 />}
-                onClick={() => handleAction(`Eliminar sessão: ${row.name}`)}>
-                Eliminar Sessão
+                onClick={() => handleAction(`Delete session: ${row.name}`)}>
+                Delete Session
               </ContextMenu.Item>
             </>
           )}
-          actionsTitle="Ações"
         />
       </DemoCard>
     </>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Checkbox, Input, Stack } from "@neiist/ui";
+import { Checkbox, Input, Stack } from "@miguelraposo/fox-ui";
 
 const INPUT_STATES = [
   { placeholder: "Standard Input", props: {} },

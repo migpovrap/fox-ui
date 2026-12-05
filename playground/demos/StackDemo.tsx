@@ -1,4 +1,4 @@
-import { Stack } from "@neiist/ui";
+import { Stack } from "@miguelraposo/fox-ui";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
 

@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Skeleton, Stack } from "@neiist/ui";
+import { Skeleton, Stack } from "@miguelraposo/fox-ui";
 
 export const SkeletonDemo = () => {
   return (

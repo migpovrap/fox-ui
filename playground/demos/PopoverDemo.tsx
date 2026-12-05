@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Popover, Button, Text, Heading, Stack, Input, Badge } from "@neiist/ui";
+import { Popover, Button, Text, Heading, Stack, Input, Badge } from "@miguelraposo/fox-ui";
 
 const ALIGNMENT_ITEMS: Array<{
   align: "start" | "center" | "end";
@@ -47,6 +47,7 @@ function AlignmentPopoverItem({
         onClose={() => setOpen(false)}
         anchorRef={ref}
         align={align}
+        closeLabel="Close"
         width={240}>
         <div style={{ padding: "1rem", textAlign: align === "center" ? "center" : undefined }}>
           <Text style={{ margin: 0, fontSize: "0.875rem" }}>{description}</Text>
@@ -88,7 +89,8 @@ export const PopoverDemo = () => {
             onClose={() => setBasicOpen(false)}
             anchorRef={basicAnchorRef}
             width={300}
-            mobileDrawerTitle="Informação">
+            mobileDrawerTitle="Information"
+            closeLabel="Close">
             <div style={{ padding: "1.25rem" }}>
               <Stack gap="sm">
                 <Heading level={4} style={{ margin: 0 }}>
@@ -140,7 +142,8 @@ export const PopoverDemo = () => {
             onClose={() => setFormOpen(false)}
             anchorRef={formAnchorRef}
             width={280}
-            mobileDrawerTitle="Adicionar Etiqueta">
+            mobileDrawerTitle="Add Tag"
+            closeLabel="Close">
             <div style={{ padding: "1.25rem" }}>
               <Stack gap="sm">
                 <Heading level={4} style={{ margin: 0 }}>

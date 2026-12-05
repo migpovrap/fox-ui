@@ -1,17 +1,19 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Badge, Stack } from "@neiist/ui";
+import { Badge, Stack, type BadgeVariant } from "@miguelraposo/fox-ui";
 
 const BADGES: Array<{
-  variant: "primary" | "secondary" | "tertiary" | "quaternary" | "danger" | "outline";
+  variant: BadgeVariant;
   label: string;
   removable?: boolean;
 }> = [
   { variant: "primary", label: "Primary" },
   { variant: "secondary", label: "Secondary" },
-  { variant: "tertiary", label: "Tertiary" },
-  { variant: "quaternary", label: "Quaternary" },
+  { variant: "success", label: "Success" },
+  { variant: "warning", label: "Warning" },
   { variant: "danger", label: "Danger" },
+  { variant: "info", label: "Info" },
+  { variant: "neutral", label: "Neutral" },
   { variant: "outline", label: "Outline" },
   { variant: "primary", label: "Removable", removable: true },
 ];
@@ -19,15 +21,23 @@ const BADGES: Array<{
 export default function BadgeDemo() {
   return (
     <>
-      <PageHeader title="Badge" description="Documentation and examples for the Badge component." />
+      <PageHeader title="Badge" description="Semantic status and label badges." />
 
-      <DemoCard title="Basic">
+      <DemoCard
+        title="Variants"
+        code={`<Badge variant="primary">Primary</Badge>\n<Badge variant="info">Info</Badge>\n<Badge variant="primary" removable removeLabel="Remove">Removable</Badge>`}>
         <Stack gap="md" direction="row" wrap>
-          {BADGES.map(({ variant, label, removable }) => (
-            <Badge key={label} variant={variant} removable={removable}>
-              {label}
-            </Badge>
-          ))}
+          {BADGES.map(({ variant, label, removable }) =>
+            removable ? (
+              <Badge key={label} variant={variant} removable removeLabel="Remove badge">
+                {label}
+              </Badge>
+            ) : (
+              <Badge key={label} variant={variant}>
+                {label}
+              </Badge>
+            )
+          )}
         </Stack>
       </DemoCard>
     </>

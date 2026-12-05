@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Spinner, Stack, Button } from "@neiist/ui";
+import { Spinner, Stack, Button } from "@miguelraposo/fox-ui";
 
 export const SpinnerDemo = () => {
   const [cardState, setCardState] = useState<"loading" | "success" | "error">("loading");
@@ -41,7 +41,7 @@ export const SpinnerDemo = () => {
         <Stack direction="row" gap="md" align="center" wrap>
           {sizes.map(({ size, label, color }) => (
             <Stack key={size} direction="row" gap="sm" align="center">
-              <Spinner size={size} color={color} />
+              <Spinner size={size} color={color} label={label} />
               <span>{label}</span>
             </Stack>
           ))}
@@ -52,7 +52,7 @@ export const SpinnerDemo = () => {
         title="Morphing State Spinner"
         description="Smoothly transitions between a spinning loader, a success checkmark, and an error cross.">
         <Stack direction="row" gap="md" align="center" wrap>
-          <Spinner size="lg" state={standaloneState} />
+          <Spinner size="lg" state={standaloneState} label="Status" />
           <Button
             size="sm"
             variant={standaloneState === "loading" ? "primary" : "outline"}
@@ -83,6 +83,7 @@ export const SpinnerDemo = () => {
         <Stack align="center" style={{ width: "100%", padding: "1rem" }}>
           <Spinner
             state={cardState}
+            label="Payment status"
             title={
               cardState === "loading"
                 ? "A processar pagamento..."

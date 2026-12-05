@@ -1,24 +1,28 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Alert, Button, Stack } from "@neiist/ui";
+import { Alert, Button, Stack } from "@miguelraposo/fox-ui";
 
 export default function AlertDemo() {
   const alerts = [
     {
       variant: "success",
       label: "Success",
-      action: () => Alert.success("Action completed successfully!"),
+      action: () => Alert.success("Action completed successfully!", { closeLabel: "Close" }),
     },
     {
       variant: "danger",
       label: "Error",
-      action: () => Alert.error("Something went terribly wrong."),
+      action: () => Alert.error("Something went terribly wrong.", { closeLabel: "Close" }),
     },
-    { variant: "secondary", label: "Info", action: () => Alert.info("Here is some information.") },
+    {
+      variant: "secondary",
+      label: "Info",
+      action: () => Alert.info("Here is some information.", { closeLabel: "Close" }),
+    },
     {
       variant: "warning",
       label: "Warning",
-      action: () => Alert.warning("Be careful, this action is dangerous."),
+      action: () => Alert.warning("Be careful, this action is dangerous.", { closeLabel: "Close" }),
     },
   ] as const;
 

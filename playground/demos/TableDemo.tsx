@@ -1,24 +1,27 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
+import { PropsTable } from "../components/PropsTable";
 import {
   DataTable,
-  ColumnDef,
+  type ColumnDef,
+  type DataTableFilterValues,
+  type DataTableRowAction,
+  Table,
   TableFilterDate,
   TableFilterMultiSelect,
   TableFilterCascade,
-  CascadeFilterOption,
+  type CascadeFilterOption,
   getCascadeLeafIds,
   TableFiltersDrawer,
   TableToolbar,
-  DropdownMenu,
   Badge,
   Stack,
   Button,
-} from "@neiist/ui";
-import { FiChevronDown, FiEdit2, FiEye, FiFilter, FiMail, FiTrash2 } from "react-icons/fi";
-import { pt } from "date-fns/locale";
-import styles from "./TableDemo.module.css";
+  Alert,
+} from "@miguelraposo/fox-ui";
+import { FiEdit2, FiEye, FiFilter, FiMail, FiTrash2 } from "react-icons/fi";
+import { enUS } from "date-fns/locale";
 
 interface DemoRow {
   id: string;
@@ -30,68 +33,43 @@ interface DemoRow {
   date: string;
   campus: string;
   total: number;
-  lastActive: string;
   status: "active" | "pending" | "cancelled";
 }
 
 const PRODUCT_OPTIONS: CascadeFilterOption[] = [
   {
-    id: "jantar-curso",
-    label: "Jantar de Curso",
-    price: 0,
-    levelLabel: "PRATO",
+    id: "starter-plan",
+    label: "Starter Plan",
+    subtitle: "Monthly billing",
+    levelLabel: "TIER",
     children: [
-      { id: "jantar-carne", label: "Carne" },
-      { id: "jantar-peixe", label: "Peixe" },
-      { id: "jantar-veggie", label: "Veggie" },
+      { id: "starter-basic", label: "Basic" },
+      { id: "starter-plus", label: "Plus" },
     ],
   },
   {
-    id: "jantar-externos",
-    label: "Jantar de Curso - Externos",
-    price: 20,
-    levelLabel: "PRATO",
+    id: "pro-plan",
+    label: "Pro Plan",
+    subtitle: "Annual billing",
+    levelLabel: "TIER",
     children: [
-      { id: "externos-carne", label: "Carne" },
-      { id: "externos-peixe", label: "Peixe" },
-      { id: "externos-veggie", label: "Veggie" },
-    ],
-  },
-  {
-    id: "sweat-curso",
-    label: "Sweat de Curso",
-    price: 23,
-    levelLabel: "TAMANHO",
-    children: [
-      { id: "sweat-s", label: "Tamanho S" },
-      { id: "sweat-m", label: "Tamanho M" },
-      { id: "sweat-l", label: "Tamanho L" },
-    ],
-  },
-  {
-    id: "sweat-especial-2026",
-    label: "Sweat Especial 2026",
-    price: 25,
-    levelLabel: "TAMANHO",
-    children: [
-      { id: "sweat26-s", label: "Tamanho S" },
-      { id: "sweat26-m", label: "Tamanho M" },
-      { id: "sweat26-l", label: "Tamanho L" },
+      { id: "pro-team", label: "Team" },
+      { id: "pro-enterprise", label: "Enterprise" },
     ],
   },
 ];
 
-const CAMPUS_OPTIONS = ["Alameda", "Taguspark"];
+const CAMPUS_OPTIONS = ["North", "South", "Remote"];
 
 const STATUS_OPTIONS = [
-  { label: "Ativo", value: "active" },
-  { label: "Pendente", value: "pending" },
-  { label: "Cancelado", value: "cancelled" },
+  { label: "Active", value: "active" },
+  { label: "Pending", value: "pending" },
+  { label: "Cancelled", value: "cancelled" },
 ];
 
-const STATUS_VARIANTS: Record<DemoRow["status"], "primary" | "secondary" | "danger"> = {
-  active: "primary",
-  pending: "secondary",
+const STATUS_VARIANTS: Record<DemoRow["status"], "success" | "warning" | "danger"> = {
+  active: "success",
+  pending: "warning",
   cancelled: "danger",
 };
 
@@ -99,428 +77,440 @@ const ROWS: DemoRow[] = [
   {
     id: "1024",
     name: "Alice Smith",
-    email: "alice.smith@tecnico.ulisboa.pt",
-    role: "Presidente",
-    product: "Jantar de Curso (Carne)",
-    productId: "jantar-carne",
+    email: "alice@example.com",
+    role: "Admin",
+    product: "Pro Plan (Team)",
+    productId: "pro-team",
     date: "2026-05-18",
-    campus: "Alameda",
+    campus: "North",
     total: 45,
-    lastActive: "Há 1 hora",
     status: "active",
   },
   {
     id: "1025",
     name: "Bob Jones",
-    email: "bob.jones@tecnico.ulisboa.pt",
-    role: "Coordenador",
-    product: "Jantar de Curso - Externos (Peixe)",
-    productId: "externos-peixe",
+    email: "bob@example.com",
+    role: "Editor",
+    product: "Starter Plan (Basic)",
+    productId: "starter-basic",
     date: "2026-05-19",
-    campus: "Taguspark",
-    total: 12.5,
-    lastActive: "Ontem",
+    campus: "South",
+    total: 20,
     status: "pending",
   },
   {
     id: "1026",
-    name: "Charlie Brown",
-    email: "charlie.b@tecnico.ulisboa.pt",
-    role: "Colaborador",
-    product: "Sweat de Curso (Tamanho M)",
-    productId: "sweat-m",
+    name: "Clara Silva",
+    email: "clara@example.com",
+    role: "Viewer",
+    product: "Pro Plan (Enterprise)",
+    productId: "pro-enterprise",
     date: "2026-05-20",
-    campus: "Alameda",
-    total: 80,
-    lastActive: "Há 3 dias",
-    status: "cancelled",
+    campus: "Remote",
+    total: 120,
+    status: "active",
   },
   {
     id: "1027",
-    name: "Diana Prince",
-    email: "diana.prince@tecnico.ulisboa.pt",
-    role: "Sócio Efetivo",
-    product: "Sweat Especial 2026 (Tamanho S)",
-    productId: "sweat26-s",
-    date: "2026-05-21",
-    campus: "Taguspark",
-    total: 0,
-    lastActive: "15 Mai 2026",
-    status: "active",
+    name: "Daniel Costa",
+    email: "daniel@example.com",
+    role: "Editor",
+    product: "Starter Plan (Plus)",
+    productId: "starter-plus",
+    date: "2026-05-22",
+    campus: "North",
+    total: 35,
+    status: "cancelled",
   },
 ];
 
-const COLUMN_PRESETS = [
-  {
-    label: "Todas as 10 Colunas",
-    columns: [
-      "id",
-      "name",
-      "email",
-      "role",
-      "product",
-      "date",
-      "campus",
-      "total",
-      "lastActive",
-      "status",
-    ],
-  },
-  { label: "Visão Compacta", columns: ["id", "name", "product", "status"] },
-  { label: "Estado & Membro", columns: ["id", "name", "role", "campus", "status"] },
-];
-
-type ActivePopover = {
-  type: "date" | "campus" | "product";
-  ref: React.RefObject<HTMLButtonElement | null>;
-} | null;
-
-export const TableDemo = () => {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [activePopover, setActivePopover] = useState<ActivePopover>(null);
-  const [dateRange, setDateRange] = useState<{ start: Date | null; end: Date | null }>(() => ({
-    start: null,
-    end: new Date(2026, 8, 4),
-  }));
-  const [selectedCampus, setSelectedCampus] = useState<string[]>(["Alameda"]);
-  const [selectedStatus, setSelectedStatus] = useState<string[]>([]);
-  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
-  const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(() => new Set(["1024"]));
-  const [columnOrder, setColumnOrder] = useState<string[]>(COLUMN_PRESETS[0].columns);
-  const [sortField, setSortField] = useState<string | undefined>(undefined);
+export function TableDemo() {
+  const [filterValues, setFilterValues] = useState<DataTableFilterValues>({
+    categories: { campus: [], status: [], product: [] },
+    dateRange: { start: null, end: null },
+  });
+  const [sortField, setSortField] = useState<string>("name");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
+  const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set());
 
-  const productFilterSummaries = useMemo(
-    () =>
-      PRODUCT_OPTIONS.flatMap((product) => {
-        const leafIds = getCascadeLeafIds(product);
-        if (leafIds.every((id) => selectedProducts.includes(id)))
-          return [{ id: product.id, label: product.label, leafIds }];
-
-        return (product.children ?? [])
-          .filter((child) => selectedProducts.includes(child.id))
-          .map((child) => ({
-            id: child.id,
-            label: `${product.label} (${child.label})`,
-            leafIds: [child.id],
-          }));
-      }),
-    [selectedProducts]
+  // Primitive filter demos state
+  const multiRef = useRef<HTMLButtonElement>(null);
+  const cascadeRef = useRef<HTMLButtonElement>(null);
+  const dateRef = useRef<HTMLButtonElement>(null);
+  const [openPrimitive, setOpenPrimitive] = useState<"multi" | "cascade" | "date" | "drawer" | null>(
+    null
   );
+  const [primMulti, setPrimMulti] = useState<string[]>(["North"]);
+  const [primCascade, setPrimCascade] = useState<string[]>([]);
+  const [primDate, setPrimDate] = useState<{ start: Date | null; end: Date | null }>({
+    start: null,
+    end: null,
+  });
 
-  const visibleRows = useMemo(() => {
-    const filtered = ROWS.filter((row) => {
-      if (selectedCampus.length && !selectedCampus.includes(row.campus)) return false;
-      if (selectedStatus.length && !selectedStatus.includes(row.status)) return false;
-      if (selectedProducts.length && !selectedProducts.includes(row.productId)) return false;
-      const rowDate = new Date(row.date);
-      if (dateRange.start && rowDate < dateRange.start) return false;
-      return !(dateRange.end && rowDate > dateRange.end);
+  const filteredRows = useMemo(() => {
+    const campusSel = filterValues.categories?.campus ?? [];
+    const statusSel = filterValues.categories?.status ?? [];
+    const productSel = filterValues.categories?.product ?? [];
+    const start = filterValues.dateRange?.start;
+    const end = filterValues.dateRange?.end;
+
+    const list = ROWS.filter((row) => {
+      if (campusSel.length > 0 && !campusSel.includes(row.campus)) return false;
+      if (statusSel.length > 0 && !statusSel.includes(row.status)) return false;
+      if (productSel.length > 0 && !productSel.includes(row.productId)) return false;
+      if (start || end) {
+        const rowDate = new Date(row.date);
+        if (start && rowDate < start) return false;
+        if (end && rowDate > end) return false;
+      }
+      return true;
     });
 
-    if (!sortField) return filtered;
-
-    return [...filtered].sort((a, b) => {
+    return [...list].sort((a, b) => {
       const dir = sortDirection === "asc" ? 1 : -1;
       if (sortField === "total") return (a.total - b.total) * dir;
-      if (sortField === "name") return a.name.localeCompare(b.name) * dir;
-      if (sortField === "date") return a.date.localeCompare(b.date) * dir;
-      return 0;
+      return String(a[sortField as keyof DemoRow]).localeCompare(
+        String(b[sortField as keyof DemoRow])
+      ) * dir;
     });
-  }, [selectedCampus, selectedStatus, selectedProducts, dateRange, sortField, sortDirection]);
-
-  const activeFiltersCount =
-    (dateRange.start || dateRange.end ? 1 : 0) +
-    selectedCampus.length +
-    selectedStatus.length +
-    productFilterSummaries.length;
+  }, [filterValues, sortField, sortDirection]);
 
   const columns: ColumnDef<DemoRow>[] = [
-    { id: "id", header: "ID", minWidth: 90, cell: (row) => <strong>#{row.id}</strong> },
-    { id: "name", header: "Nome", minWidth: 150, sortable: true, cell: (row) => row.name },
     {
-      id: "email",
-      header: "Email",
-      minWidth: 220,
-      cell: (row) => <span className={styles.subtleCell}>{row.email}</span>,
-    },
-    {
-      id: "role",
-      header: "Função",
-      minWidth: 140,
+      id: "name",
+      header: "Name",
+      isCardHeader: true,
+      sortable: true,
       cell: (row) => (
-        <Badge variant={row.role === "Presidente" ? "primary" : "secondary"}>{row.role}</Badge>
+        <div>
+          <div style={{ fontWeight: 600 }}>{row.name}</div>
+          <div style={{ fontSize: "0.75rem", color: "var(--ui-fg-light)" }}>{row.email}</div>
+        </div>
       ),
     },
     {
+      id: "campus",
+      header: "Region",
+      sortable: true,
+      filter: { type: "multi-select", options: CAMPUS_OPTIONS },
+      cell: (row) => row.campus,
+    },
+    {
       id: "product",
-      header: "Produtos",
-      minWidth: 200,
-      hasFilter: true,
-      onFilterClick: (_e, ref) => setActivePopover({ type: "product", ref }),
+      header: "Plan",
+      filter: { type: "cascade", options: PRODUCT_OPTIONS },
       cell: (row) => row.product,
     },
     {
       id: "date",
-      header: "Data",
-      minWidth: 130,
+      header: "Date",
       sortable: true,
-      hasFilter: true,
-      onFilterClick: (_e, ref) => setActivePopover({ type: "date", ref }),
+      filter: { type: "date-range" },
       cell: (row) => row.date,
     },
     {
-      id: "campus",
-      header: "Campus",
-      minWidth: 130,
-      hasFilter: true,
-      onFilterClick: (_e, ref) => setActivePopover({ type: "campus", ref }),
-      cell: (row) => row.campus,
+      id: "status",
+      header: "Status",
+      filter: { type: "multi-select", options: STATUS_OPTIONS },
+      cell: (row) => (
+        <Badge variant={STATUS_VARIANTS[row.status]} size="sm">
+          {row.status}
+        </Badge>
+      ),
     },
     {
       id: "total",
       header: "Total",
-      minWidth: 100,
-      sortable: true,
       align: "end",
-      cell: (row) => <strong>{row.total.toFixed(2)} €</strong>,
+      sortable: true,
+      cell: (row) => `$${row.total}`,
+    },
+  ];
+
+  const rowActions: DataTableRowAction<DemoRow>[] = [
+    {
+      id: "view",
+      label: "View details",
+      icon: <FiEye size={14} />,
+      onClick: (row) => Alert.info(`Viewing ${row.name}`, { closeLabel: "Close" }),
     },
     {
-      id: "lastActive",
-      header: "Última Atividade",
-      minWidth: 140,
-      cell: (row) => <span className={styles.subtleCell}>{row.lastActive}</span>,
+      id: "edit",
+      label: "Edit",
+      icon: <FiEdit2 size={14} />,
+      onClick: (row) => Alert.info(`Editing ${row.name}`, { closeLabel: "Close" }),
     },
     {
-      id: "status",
-      header: "Estado",
-      minWidth: 120,
-      cell: (row) => <Badge variant={STATUS_VARIANTS[row.status]}>{row.status}</Badge>,
+      id: "delete",
+      label: "Delete",
+      icon: <FiTrash2 size={14} />,
+      variant: "danger",
+      dividerBefore: true,
+      hidden: (row) => row.status === "cancelled",
+      onClick: (row) => Alert.error(`Deleted ${row.name}`, { closeLabel: "Close" }),
     },
   ];
 
   return (
-    <>
+    <Stack gap="lg">
       <PageHeader
-        title="DataTable"
-        description="Responsive multi-column data table with sorting, selection, unified toolbar, row actions, and modular filters."
+        title="Table & DataTable"
+        description="Declarative controlled DataTable with automatic filter popovers, mobile drawer, toolbar, selection, and row actions, plus composable low-level primitives."
       />
 
       <DemoCard
-        title="Interactive DataTable"
-        description="Try sorting columns, toggling column presets, selecting rows, right-clicking a row, or adding 3+ filters to see toolbar collapse.">
-        <Stack gap="md" direction="column">
-          <div className={styles.controlsHeader}>
-            <Stack gap="sm" direction="row" wrap>
-              {COLUMN_PRESETS.map((preset) => {
-                const isActive = columnOrder.length === preset.columns.length;
-                return (
-                  <Button
-                    key={preset.label}
-                    size="sm"
-                    variant={isActive ? "solid" : "outline"}
-                    onClick={() => setColumnOrder(preset.columns)}>
-                    {preset.label}
-                  </Button>
-                );
-              })}
-            </Stack>
-
+        title="Declarative Controlled DataTable"
+        description="Declare column filters and rowActions; DataTable orchestrates desktop popovers, mobile TableFiltersDrawer, TableToolbar, and ContextMenu automatically."
+        code={`<DataTable
+  data={rows}
+  columns={columns}
+  locale={enUS}
+  filterValues={filterValues}
+  onFilterChange={setFilterValues}
+  enableRowSelection
+  selectedRowIds={selectedRowIds}
+  onSelectionChange={setSelectedRowIds}
+  rowActions={rowActions}
+  labels={tableLabels}
+/>`}>
+        <DataTable<DemoRow>
+          data={filteredRows}
+          columns={columns}
+          locale={enUS}
+          dateLocaleCode="en-US"
+          getRowId={(row) => row.id}
+          filterValues={filterValues}
+          onFilterChange={setFilterValues}
+          sortField={sortField}
+          sortDirection={sortDirection}
+          onSortChange={(field, dir) => {
+            setSortField(field);
+            setSortDirection(dir);
+          }}
+          enableRowSelection
+          selectedRowIds={selectedRowIds}
+          onSelectionChange={setSelectedRowIds}
+          bulkActions={
             <Button
               size="sm"
-              variant={activeFiltersCount > 0 ? "solid" : "outline"}
-              color="primary"
-              onClick={() => setDrawerOpen(true)}>
-              <FiFilter size={14} />
-              Filtros{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}
+              variant="outline"
+              onClick={() =>
+                Alert.success(`Emailed ${selectedRowIds.size} users`, { closeLabel: "Close" })
+              }>
+              <FiMail size={14} />
+              <span>Email Selected</span>
             </Button>
-          </div>
+          }
+          rowActions={rowActions}
+          labels={{
+            empty: "No matching records found.",
+            selectAll: "Select all rows",
+            selectRow: (id) => `Select row ${id}`,
+            filter: (col) => `Filter by ${col}`,
+            actions: "Row actions",
+            close: "Close",
+            filters: {
+              drawerTitle: "Filters",
+              mobileTrigger: "Filters",
+              clear: "Clear",
+              apply: "Apply",
+              removeChip: "Remove filter",
+              activeFilters: "Active filters:",
+              collapsedFilters: (count) => `${count} filters`,
+              back: (label) => `Back from ${label}`,
+              drillDown: (label) => `View ${label} options`,
+              dateTitle: "Date",
+              untilDate: "Until date",
+              dateRange: "Range",
+              fromPrefix: "From",
+              untilPrefix: "Until",
+            },
+            selection: {
+              selected: (count) => `${count} selected`,
+              clear: "Clear",
+            },
+          }}
+        />
+      </DemoCard>
+
+      <DemoCard
+        title="Low-Level Table & Filter Primitives"
+        description="Compose Table, TableToolbar, TableFilterMultiSelect, TableFilterCascade, TableFilterDate, and TableFiltersDrawer independently.">
+        <Stack gap="md">
+          <Stack direction="row" gap="sm" wrap>
+            <Button
+              ref={multiRef}
+              size="sm"
+              variant="outline"
+              onClick={() => setOpenPrimitive((p) => (p === "multi" ? null : "multi"))}>
+              <FiFilter size={14} /> Multi-Select ({primMulti.length})
+            </Button>
+            <Button
+              ref={cascadeRef}
+              size="sm"
+              variant="outline"
+              onClick={() => setOpenPrimitive((p) => (p === "cascade" ? null : "cascade"))}>
+              <FiFilter size={14} /> Cascade ({primCascade.length})
+            </Button>
+            <Button
+              ref={dateRef}
+              size="sm"
+              variant="outline"
+              onClick={() => setOpenPrimitive((p) => (p === "date" ? null : "date"))}>
+              <FiFilter size={14} /> Date Filter
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => setOpenPrimitive("drawer")}>
+              Open Filters Drawer
+            </Button>
+          </Stack>
 
           <TableToolbar
             filters={{
-              dateFilter: {
-                ...dateRange,
-                locale: "pt-PT",
-                fromPrefix: "Desde",
-                untilPrefix: "Até",
-                onRemove: () => setDateRange({ start: null, end: null }),
-              },
+              dateFilter:
+                primDate.start || primDate.end
+                  ? {
+                      start: primDate.start,
+                      end: primDate.end,
+                      fromPrefix: "From",
+                      untilPrefix: "Until",
+                      locale: "en-US",
+                      onRemove: () => setPrimDate({ start: null, end: null }),
+                    }
+                  : undefined,
               filterGroups: [
-                { id: "campus", label: "Campus", values: selectedCampus },
+                { id: "region", label: "Region", values: primMulti },
                 {
-                  id: "status",
-                  label: "Estado",
-                  values: selectedStatus,
-                  getDisplayValue: (val) =>
-                    STATUS_OPTIONS.find((s) => s.value === val)?.label || val,
+                  id: "plan",
+                  label: "Plan",
+                  values: primCascade,
+                  getDisplayValue: (id) =>
+                    PRODUCT_OPTIONS.flatMap((o) =>
+                      getCascadeLeafIds(o).map((leaf) => [leaf, o.label] as const)
+                    ).find(([leaf]) => leaf === id)?.[1] ?? id,
                 },
               ],
-              customTags: productFilterSummaries.map((item) => ({
-                id: item.id,
-                label: item.label,
-                onRemove: () =>
-                  setSelectedProducts((prev) => prev.filter((id) => !item.leafIds.includes(id))),
-              })),
-              onRemoveValue: (groupId, value) => {
-                if (groupId === "campus") {
-                  setSelectedCampus((prev) => prev.filter((v) => v !== value));
-                } else if (groupId === "status") {
-                  setSelectedStatus((prev) => prev.filter((v) => v !== value));
-                }
+              onRemoveValue: (groupId, val) => {
+                if (groupId === "region") setPrimMulti((p) => p.filter((x) => x !== val));
+                if (groupId === "plan") setPrimCascade((p) => p.filter((x) => x !== val));
               },
               onClearAll: () => {
-                setDateRange({ start: null, end: null });
-                setSelectedCampus([]);
-                setSelectedStatus([]);
-                setSelectedProducts([]);
+                setPrimMulti([]);
+                setPrimCascade([]);
+                setPrimDate({ start: null, end: null });
               },
-              label: "Filtros:",
-              clearLabel: "Limpar tudo",
-              collapsedLabel: (count) => `${count} filtros`,
-            }}
-            selection={{
-              count: selectedRowIds.size,
-              label: selectedRowIds.size === 1 ? "linha selecionada" : "linhas selecionadas",
-              onClear: () => setSelectedRowIds(new Set()),
-              clearLabel: "Limpar",
-              actions: (
-                <>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    color="primary"
-                    onClick={() => setSelectedRowIds(new Set())}>
-                    <FiMail size={14} /> Enviar Email
-                  </Button>
-                  <DropdownMenu align="end">
-                    <DropdownMenu.Trigger>
-                      <Button size="sm" variant="solid" color="primary">
-                        Alterar Estado <FiChevronDown size={14} />
-                      </Button>
-                    </DropdownMenu.Trigger>
-                    <DropdownMenu.Content align="end" mobileTitle="Alterar Estado">
-                      <DropdownMenu.Item onClick={() => setSelectedRowIds(new Set())}>
-                        Marcar como Ativo
-                      </DropdownMenu.Item>
-                      <DropdownMenu.Item onClick={() => setSelectedRowIds(new Set())}>
-                        Marcar como Pendente
-                      </DropdownMenu.Item>
-                      <DropdownMenu.Divider />
-                      <DropdownMenu.Item
-                        destructive
-                        icon={<FiTrash2 size={14} />}
-                        onClick={() => setSelectedRowIds(new Set())}>
-                        Cancelar
-                      </DropdownMenu.Item>
-                    </DropdownMenu.Content>
-                  </DropdownMenu>
-                </>
-              ),
+              label: "Active:",
+              clearLabel: "Clear all",
+              removeLabel: "Remove filter",
+              closeLabel: "Close",
+              collapsedLabel: (c) => `${c} active`,
             }}
           />
 
-          <DataTable
-            data={visibleRows}
-            columns={columns}
-            columnOrder={columnOrder}
-            enableRowSelection
-            selectedRowIds={selectedRowIds}
-            onSelectionChange={setSelectedRowIds}
-            getRowId={(row) => row.id}
-            sortField={sortField}
-            sortDirection={sortDirection}
-            onSortChange={(field, direction) => {
-              setSortField(field);
-              setSortDirection(direction);
-            }}
-            actionsTitle="Ações"
-            rowActions={() => (
-              <>
-                <DropdownMenu.Item icon={<FiEye size={14} />}>Ver detalhes</DropdownMenu.Item>
-                <DropdownMenu.Item icon={<FiEdit2 size={14} />}>Editar</DropdownMenu.Item>
-                <DropdownMenu.Divider />
-                <DropdownMenu.Item destructive icon={<FiTrash2 size={14} />}>
-                  Eliminar
-                </DropdownMenu.Item>
-              </>
-            )}
-            emptyMessage="Nenhum resultado encontrado para os filtros atuais."
-          />
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.HeaderCell>User</Table.HeaderCell>
+                <Table.HeaderCell>Region</Table.HeaderCell>
+                <Table.HeaderCell data-align="end">Total</Table.HeaderCell>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              {ROWS.slice(0, 2).map((row) => (
+                <Table.Row key={row.id}>
+                  <Table.Cell isCardHeader>{row.name}</Table.Cell>
+                  <Table.Cell dataLabel="Region">{row.campus}</Table.Cell>
+                  <Table.Cell dataLabel="Total" data-align="end">
+                    ${row.total}
+                  </Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table>
         </Stack>
 
-        <TableFiltersDrawer
-          isOpen={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          title="Filtros"
-          closeAriaLabel="Fechar filtros"
-          clearLabel="Limpar Tudo"
-          applyLabel="Aplicar"
-          locale={pt}
-          dateRange={dateRange}
-          dateFilterTitle="Data"
-          untilDateLabel="Até data"
-          rangeLabel="Intervalo"
-          categories={[
-            {
-              id: "product",
-              title: "Produtos",
-              cascadeOptions: PRODUCT_OPTIONS,
-              selected: selectedProducts,
-            },
-            { id: "campus", title: "Campus", options: CAMPUS_OPTIONS, selected: selectedCampus },
-            { id: "status", title: "Estado", options: STATUS_OPTIONS, selected: selectedStatus },
-          ]}
-          onApply={({ dateRange: nextRange, categories }) => {
-            setDateRange(nextRange);
-            setSelectedProducts(categories.product || []);
-            setSelectedCampus(categories.campus || []);
-            setSelectedStatus(categories.status || []);
+        <TableFilterMultiSelect
+          isOpen={openPrimitive === "multi"}
+          onClose={() => setOpenPrimitive(null)}
+          buttonRef={multiRef}
+          title="Region"
+          options={CAMPUS_OPTIONS}
+          selected={primMulti}
+          onChange={setPrimMulti}
+          clearLabel="Clear"
+          applyLabel="Apply"
+          closeLabel="Close"
+          showFooter
+        />
+
+        <TableFilterCascade
+          isOpen={openPrimitive === "cascade"}
+          onClose={() => setOpenPrimitive(null)}
+          buttonRef={cascadeRef}
+          title="Plan"
+          options={PRODUCT_OPTIONS}
+          selected={primCascade}
+          onChange={setPrimCascade}
+          labels={{
+            back: (label) => `Back from ${label}`,
+            drillDown: (label) => `View ${label}`,
+            close: "Close",
           }}
         />
 
-        {activePopover?.type === "date" && (
-          <TableFilterDate
-            isOpen
-            onClose={() => setActivePopover(null)}
-            dateRange={dateRange}
-            onChange={setDateRange}
-            buttonRef={activePopover.ref}
-            locale={pt}
-            titleLabel="Data"
-            untilDateLabel="Até data"
-            rangeLabel="Intervalo"
-            clearLabel="Limpar"
-            applyLabel="Aplicar"
-            drawerTitle="Filtrar por Data"
-          />
-        )}
+        <TableFilterDate
+          isOpen={openPrimitive === "date"}
+          onClose={() => setOpenPrimitive(null)}
+          buttonRef={dateRef}
+          dateRange={primDate}
+          onChange={setPrimDate}
+          titleLabel="Date"
+          untilDateLabel="Until"
+          rangeLabel="Range"
+          clearLabel="Clear"
+          applyLabel="Apply"
+          drawerTitle="Date Filter"
+          closeLabel="Close"
+          locale={enUS}
+          showFooter
+        />
 
-        {activePopover?.type === "product" && (
-          <TableFilterCascade
-            isOpen
-            onClose={() => setActivePopover(null)}
-            title="Produtos"
-            options={PRODUCT_OPTIONS}
-            selected={selectedProducts}
-            onChange={setSelectedProducts}
-            buttonRef={activePopover.ref}
-          />
-        )}
-
-        {activePopover?.type === "campus" && (
-          <TableFilterMultiSelect
-            isOpen
-            onClose={() => setActivePopover(null)}
-            options={CAMPUS_OPTIONS}
-            selected={selectedCampus}
-            onChange={setSelectedCampus}
-            buttonRef={activePopover.ref}
-            title="Campus"
-            clearLabel="Limpar Tudo"
-            applyLabel="Aplicar"
-          />
-        )}
+        <TableFiltersDrawer
+          isOpen={openPrimitive === "drawer"}
+          onClose={() => setOpenPrimitive(null)}
+          title="All Filters"
+          closeAriaLabel="Close"
+          clearLabel="Clear"
+          applyLabel="Apply"
+          locale={enUS}
+          backAriaLabel={(label) => `Back from ${label}`}
+          drillDownAriaLabel={(label) => `View ${label}`}
+          dateRange={primDate}
+          dateFilterTitle="Date"
+          untilDateLabel="Until"
+          rangeLabel="Range"
+          categories={[
+            { id: "region", title: "Region", options: CAMPUS_OPTIONS, selected: primMulti },
+            { id: "plan", title: "Plan", cascadeOptions: PRODUCT_OPTIONS, selected: primCascade },
+          ]}
+          onApply={({ dateRange, categories }) => {
+            setPrimDate(dateRange);
+            setPrimMulti(categories.region ?? []);
+            setPrimCascade(categories.plan ?? []);
+          }}
+        />
       </DemoCard>
-    </>
+
+      <PropsTable
+        title="DataTable Props"
+        props={[
+          { name: "data", type: "T[]", required: true, description: "Row items to render" },
+          { name: "columns", type: "ColumnDef<T>[]", required: true, description: "Column definitions with optional filter & sortable config" },
+          { name: "labels", type: "DataTableLabels", required: true, description: "Explicit UI and ARIA strings" },
+          { name: "filterValues", type: "DataTableFilterValues", description: "Controlled filter state" },
+          { name: "onFilterChange", type: "(next: DataTableFilterValues) => void", description: "Filter change callback" },
+          { name: "rowActions", type: "DataTableRowAction<T>[] | ((row: T) => ReactNode)", description: "Declarative or custom row actions" },
+        ]}
+      />
+    </Stack>
   );
-};
+}

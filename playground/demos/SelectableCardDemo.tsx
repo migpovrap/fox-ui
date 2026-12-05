@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { SelectableCard, Modal, Stack, Button, Text } from "@neiist/ui";
+import { SelectableCard, Modal, Stack, Button, Text } from "@miguelraposo/fox-ui";
 
 interface OptionItem {
   id: string;
@@ -183,6 +183,7 @@ export const SelectableCardDemo = () => {
         <Modal
           open={Boolean(modalOption)}
           onClose={() => setModalOption(null)}
+          closeLabel="Close"
           title={modalOption.item.title}
           size="md">
           <Modal.Body>

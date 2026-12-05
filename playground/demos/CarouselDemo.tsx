@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Badge, Button, Card, Carousel, Stack, Text } from "@neiist/ui";
+import { Badge, Button, Card, Carousel, Stack, Text } from "@miguelraposo/fox-ui";
 import { FiArrowRight, FiCalendar, FiExternalLink } from "react-icons/fi";
 
 const ACTIVITIES = [
@@ -88,7 +88,7 @@ const FEATURE_HIGHLIGHTS = [
   },
   {
     id: "merch",
-    badge: <Badge variant="tertiary">NEIIST Store</Badge>,
+    badge: <Badge variant="info">Store</Badge>,
     subtitle: "Course Identity",
     title: "Official EIC Sweats & Merch",
     description: (
@@ -133,7 +133,15 @@ export const CarouselDemo = () => {
       <DemoCard
         title="Overlay Card Carousel (3 per row + Autoplay)"
         description="Drag to slide, or hover/focus any card to reveal its title and description overlay.">
-        <Carousel slidesPerView={3} autoplay={3500}>
+        <Carousel
+          slidesPerView={3}
+          autoplay={3500}
+          labels={{
+            previous: "Previous slide",
+            next: "Next slide",
+            pagination: "Slide pagination",
+            slide: (i) => `Slide ${i}`,
+          }}>
           {ACTIVITIES.map((activity) => (
             <Carousel.OverlayCard
               key={activity.id}
@@ -153,7 +161,13 @@ export const CarouselDemo = () => {
             arrowPlacement="outside"
             showDots={true}
             activeIndex={controlledSlide}
-            onSlideChange={setControlledSlide}>
+            onSlideChange={setControlledSlide}
+            labels={{
+              previous: "Previous slide",
+              next: "Next slide",
+              pagination: "Slide pagination",
+              slide: (i) => `Slide ${i}`,
+            }}>
             {FEATURE_HIGHLIGHTS.map((item) => (
               <Carousel.FeatureCard
                 key={item.id}
@@ -173,8 +187,16 @@ export const CarouselDemo = () => {
 
       <DemoCard
         title="Generic Component Carousel (4 per row)"
-        description="Wrap any @neiist/ui components (such as Card) inside Carousel or Carousel.Item.">
-        <Carousel slidesPerView={4} showDots={true}>
+        description="Wrap any @miguelraposo/fox-ui components (such as Card) inside Carousel or Carousel.Item.">
+        <Carousel
+          slidesPerView={4}
+          showDots={true}
+          labels={{
+            previous: "Previous slide",
+            next: "Next slide",
+            pagination: "Slide pagination",
+            slide: (i) => `Slide ${i}`,
+          }}>
           {QUICK_MODULES.map((mod) => (
             <Carousel.Item key={mod.id}>
               <Card variant="elevated">

@@ -1,0 +1,68 @@
+.docs {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-inline-size: 64rem;
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--ui-radius-md);
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.swatchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.swatchCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+}
+
+.swatchPreview {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--ui-radius-md);
+  border: 1px solid var(--ui-border);
+  flex-shrink: 0;
+}
+
+.swatchMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.tokenName {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-fg);
+}
+
+.tokenValue {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  color: var(--ui-fg-light);
+}
+
+.rscGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

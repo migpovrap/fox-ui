@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { HourInput, Stack } from "@neiist/ui";
+import { HourInput, Stack } from "@miguelraposo/fox-ui";
 import styles from "./HourInputDemo.module.css";
 
 export const HourInputDemo = () => {
@@ -20,7 +20,9 @@ export const HourInputDemo = () => {
             value={time}
             onChange={setTime}
             placeholder="HH:MM"
-            mobileDrawerTitle="Selecionar Hora"
+            mobileDrawerTitle="Select Time"
+            closeLabel="Close"
+            timePickerLabels={{ hours: "Hours", minutes: "Minutes" }}
           />
           <div className={styles.resultText}>Selected Time: {time || "None"}</div>
         </Stack>

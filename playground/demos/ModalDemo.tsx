@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Modal, Button, Text, Stack, Field, Input, MultiSelect, Alert } from "@neiist/ui";
+import { Modal, Button, Text, Stack, Field, Input, MultiSelect, Alert } from "@miguelraposo/fox-ui";
 
 export default function ModalDemo() {
   const [openBasic, setOpenBasic] = useState(false);
@@ -28,13 +28,13 @@ export default function ModalDemo() {
 
   const handleCreateUser = () => {
     if (!newName.trim() || !newIstId.trim()) {
-      Alert.error("Preencha o nome e o IST ID para criar o utilizador.");
+      Alert.error("Please fill in name and handle to create a user.", { closeLabel: "Close" });
       return;
     }
     const label = `${newName.trim()} (${newIstId.trim()})`;
     setUsers((prev) => [...prev, label]);
     setSelectedUser(label);
-    Alert.success(`Utilizador ${label} criado com sucesso!`);
+    Alert.success(`User ${label} created successfully!`, { closeLabel: "Close" });
     setNewName("");
     setNewIstId("");
     setOpenCreateUserModal(false);
@@ -56,23 +56,36 @@ export default function ModalDemo() {
           </Button>
         </Stack>
 
-        <Modal open={openMandateModal} onClose={() => setOpenMandateModal(false)} size="lg">
+        <Modal
+          open={openMandateModal}
+          onClose={() => setOpenMandateModal(false)}
+          closeLabel="Close"
+          size="lg">
           <Modal.Header
-            title="Adicionar Mandato"
-            subtitle="Atribuir um cargo e departamento a um membro"
+            title="Assign Role"
+            subtitle="Assign a role and team to a member"
+            closeLabel="Close"
             onClose={() => setOpenMandateModal(false)}
           />
           <Modal.Body>
             <Stack gap="lg">
-              <Field label="Membro">
+              <Field label="Member">
                 <MultiSelect
                   availableItems={users}
                   selectedItem={selectedUser}
                   onSelect={(user) => setSelectedUser(user as string)}
                   multiSelect={false}
-                  placeholder="Selecione ou crie um membro..."
-                  createLabel="Criar novo utilizador"
-                  mobileDrawerTitle="Membro"
+                  placeholder="Select or create a member..."
+                  createLabel="Create new user"
+                  labels={{
+                    placeholder: "Select or create a member...",
+                    searchPlaceholder: "Search members...",
+                    clearSearch: "Clear",
+                    closeLabel: "Close",
+                    toggleOptions: "Toggle options",
+                    mobileDrawerTitle: "Member",
+                    empty: "No members found",
+                  }}
                   onItemCreate={(query) => {
                     setNewIstId(query);
                     setOpenCreateUserModal(true);
@@ -80,25 +93,41 @@ export default function ModalDemo() {
                 />
               </Field>
 
-              <Field label="Departamento">
+              <Field label="Department">
                 <MultiSelect
-                  availableItems={["Dev-Team", "Divulgação", "Direção", "Contacto", "Qualidade"]}
+                  availableItems={["Engineering", "Design", "Product", "Operations"]}
                   selectedItem={selectedDept}
                   onSelect={(dept) => setSelectedDept(dept as string)}
                   multiSelect={false}
-                  placeholder="Selecione o departamento..."
-                  mobileDrawerTitle="Departamento"
+                  placeholder="Select department..."
+                  labels={{
+                    placeholder: "Select department...",
+                    searchPlaceholder: "Search departments...",
+                    clearSearch: "Clear",
+                    closeLabel: "Close",
+                    toggleOptions: "Toggle options",
+                    mobileDrawerTitle: "Department",
+                    empty: "No departments found",
+                  }}
                 />
               </Field>
 
-              <Field label="Cargo">
+              <Field label="Role">
                 <MultiSelect
-                  availableItems={["Coordenador", "Colaborador", "Vogal", "Presidente"]}
+                  availableItems={["Lead", "Contributor", "Reviewer", "Admin"]}
                   selectedItem={selectedRole}
                   onSelect={(role) => setSelectedRole(role as string)}
                   multiSelect={false}
-                  placeholder="Selecione o cargo..."
-                  mobileDrawerTitle="Cargo"
+                  placeholder="Select role..."
+                  labels={{
+                    placeholder: "Select role...",
+                    searchPlaceholder: "Search roles...",
+                    clearSearch: "Clear",
+                    closeLabel: "Close",
+                    toggleOptions: "Toggle options",
+                    mobileDrawerTitle: "Role",
+                    empty: "No roles found",
+                  }}
                 />
               </Field>
 
@@ -106,72 +135,87 @@ export default function ModalDemo() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => Alert.info("Notificação de informação dentro do modal!")}>
-                  Testar Alerta no Modal
+                  onClick={() => Alert.info("Info notification inside modal!", { closeLabel: "Close" })}>
+                  Test Modal Alert
                 </Button>
                 <Button variant="outline" size="sm" onClick={() => setOpenCreateUserModal(true)}>
-                  Abrir Sub-Modal Diretamente
+                  Open Sub-Modal
                 </Button>
               </Stack>
             </Stack>
           </Modal.Body>
           <Modal.Footer>
             <Button variant="ghost" onClick={() => setOpenMandateModal(false)}>
-              Cancelar
+              Cancel
             </Button>
             <Button
               variant="solid"
               color="primary"
               onClick={() => {
-                Alert.success(`Mandato gravado para ${selectedUser} em ${selectedDept}!`);
+                Alert.success(`Saved role for ${selectedUser} in ${selectedDept}!`, {
+                  closeLabel: "Close",
+                });
                 setOpenMandateModal(false);
               }}>
-              Guardar Mandato
+              Save Assignment
             </Button>
           </Modal.Footer>
         </Modal>
 
-        <Modal open={openCreateUserModal} onClose={handleCloseCreateUserModal} size="md">
+        <Modal
+          open={openCreateUserModal}
+          onClose={handleCloseCreateUserModal}
+          closeLabel="Close"
+          size="md">
           <Modal.Header
-            title="Criar Novo Utilizador"
-            subtitle="Registar estudante a partir de Fénix ou manual"
+            title="Create New User"
+            subtitle="Register a new team member"
+            closeLabel="Close"
             onClose={handleCloseCreateUserModal}
           />
           <Modal.Body>
             <Stack gap="md">
-              <Field label="Nome Completo">
+              <Field label="Full Name">
                 <Input
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  placeholder="Ex: Student 4"
+                  placeholder="e.g. Alice Silva"
                 />
               </Field>
 
-              <Field label="IST ID">
+              <Field label="Handle">
                 <Input
                   value={newIstId}
                   onChange={(e) => setNewIstId(e.target.value)}
-                  placeholder="Ex: ist100004"
+                  placeholder="e.g. @alice"
                 />
               </Field>
 
-              <Field label="Cursos">
+              <Field label="Tracks">
                 <MultiSelect
-                  availableItems={["LEIC-A", "LEIC-T", "MEIC-A", "MEIC-T"]}
+                  availableItems={["Frontend", "Backend", "Design", "Infra"]}
                   selectedItems={newCourses}
                   onChange={setNewCourses}
-                  placeholder="Selecione os cursos..."
-                  mobileDrawerTitle="Cursos"
+                  placeholder="Select tracks..."
+                  labels={{
+                    placeholder: "Select tracks...",
+                    searchPlaceholder: "Search tracks...",
+                    clearSearch: "Clear",
+                    closeLabel: "Close",
+                    toggleOptions: "Toggle options",
+                    mobileDrawerTitle: "Tracks",
+                    empty: "No tracks found",
+                  }}
                 />
               </Field>
             </Stack>
           </Modal.Body>
           <Modal.Footer>
             <Button variant="ghost" onClick={handleCloseCreateUserModal}>
-              Cancelar
+              Cancel
             </Button>
             <Button variant="solid" color="primary" onClick={handleCreateUser}>
-              Criar e Selecionar
+              Create & Select
             </Button>
           </Modal.Footer>
         </Modal>
@@ -182,28 +226,33 @@ export default function ModalDemo() {
         description="Modal with compound slots (Header, Body, Footer) and responsive sizing.">
         <Stack direction="row" gap="md" wrap>
           <Button variant="outline" onClick={() => setOpenBasic(true)}>
-            Abrir Modal Básico
+            Open Basic Modal
           </Button>
         </Stack>
 
-        <Modal open={openBasic} onClose={() => setOpenBasic(false)} size="lg">
+        <Modal
+          open={openBasic}
+          onClose={() => setOpenBasic(false)}
+          closeLabel="Close"
+          size="lg">
           <Modal.Header
-            title="Gestão de Sócios"
-            subtitle="Configurações e detalhes do núcleo"
+            title="Workspace Settings"
+            subtitle="Configuration and access controls"
+            closeLabel="Close"
             onClose={() => setOpenBasic(false)}
           />
           <Modal.Body>
             <Text>
-              O componente Modal suporta composição com subcomponentes e tamanhos pré-definidos (sm,
-              md, lg, xl, full, auto) para se ajustar a qualquer caso de uso na aplicação.
+              Modal supports compound slots (Header, Body, Footer) and preset sizes (sm, md, lg,
+              xl, full, auto).
             </Text>
           </Modal.Body>
           <Modal.Footer>
             <Button variant="ghost" onClick={() => setOpenBasic(false)}>
-              Fechar
+              Close
             </Button>
             <Button variant="solid" color="primary" onClick={() => setOpenBasic(false)}>
-              Confirmar
+              Confirm
             </Button>
           </Modal.Footer>
         </Modal>

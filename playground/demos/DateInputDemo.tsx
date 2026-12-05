@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { DateInput } from "@neiist/ui";
-import { Stack } from "@neiist/ui";
+import { DateInput } from "@miguelraposo/fox-ui";
+import { Stack } from "@miguelraposo/fox-ui";
 
-import { pt } from "date-fns/locale";
+import { enUS } from "date-fns/locale";
 
 export const DateInputDemo = () => {
   const [date, setDate] = useState<Date>();
@@ -22,8 +22,9 @@ export const DateInputDemo = () => {
             value={date}
             onChange={setDate}
             placeholder="DD/MM/YYYY"
-            locale={pt}
-            mobileDrawerTitle="Selecionar Data"
+            locale={enUS}
+            mobileDrawerTitle="Select Date"
+            closeLabel="Close"
           />
           <div style={{ fontSize: "0.85rem", color: "var(--ui-fg-light)" }}>
             Selected Date: {date ? date.toISOString() : "None"}

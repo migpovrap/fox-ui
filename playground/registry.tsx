@@ -1,4 +1,6 @@
 import React from "react";
+import GettingStartedPage from "./pages/GettingStartedPage";
+import ThemingPage from "./pages/ThemingPage";
 import AlertDemo from "./demos/AlertDemo";
 import AvatarDemo from "./demos/AvatarDemo";
 import BadgeDemo from "./demos/BadgeDemo";
@@ -6,7 +8,8 @@ import ButtonDemo from "./demos/ButtonDemo";
 import { CalendarDemo } from "./demos/CalendarDemo";
 import CardDemo from "./demos/CardDemo";
 import CheckboxDemo from "./demos/CheckboxDemo";
-import ColorSwatchDemo from "./demos/ColorSwatchDemo";
+import ColourSwatchDemo from "./demos/ColourSwatchDemo";
+import ColourfulTextDemo from "./demos/ColourfulTextDemo";
 import ColourPickerDemo from "./demos/ColourPickerDemo";
 import ContainerDemo from "./demos/ContainerDemo";
 import { DateInputDemo } from "./demos/DateInputDemo";
@@ -33,7 +36,7 @@ import { TableDemo } from "./demos/TableDemo";
 import { TabsDemo } from "./demos/TabsDemo";
 import { AccordionDemo } from "./demos/AccordionDemo";
 import { DropdownMenuDemo } from "./demos/DropdownMenuDemo";
-import { MemberCardDemo } from "./demos/MemberCardDemo";
+import { ProfileCardDemo } from "./demos/ProfileCardDemo";
 import { TextareaDemo } from "./demos/TextareaDemo";
 import { RadioDemo } from "./demos/RadioDemo";
 import { SkeletonDemo } from "./demos/SkeletonDemo";
@@ -47,7 +50,7 @@ import { CarouselDemo } from "./demos/CarouselDemo";
 import { BentoGridDemo } from "./demos/BentoGridDemo";
 import PageIndicatorDemo from "./demos/PageIndicatorDemo";
 
-export type ComponentCategory = "Primitives" | "Components";
+export type ComponentCategory = "Docs" | "Primitives" | "Components";
 
 export interface ComponentEntry {
   id: string;
@@ -56,9 +59,23 @@ export interface ComponentEntry {
   component: React.ReactNode;
 }
 
-export const CATEGORIES: ComponentCategory[] = ["Primitives", "Components"];
+export const CATEGORIES: ComponentCategory[] = ["Docs", "Primitives", "Components"];
 
 export const COMPONENTS: ComponentEntry[] = [
+  // Docs
+  {
+    id: "getting-started",
+    label: "Getting Started",
+    category: "Docs",
+    component: <GettingStartedPage />,
+  },
+  {
+    id: "theming",
+    label: "Theming & Tokens",
+    category: "Docs",
+    component: <ThemingPage />,
+  },
+
   // Primitives
   { id: "avatar", label: "Avatar", category: "Primitives", component: <AvatarDemo /> },
   { id: "badge", label: "Badge", category: "Primitives", component: <BadgeDemo /> },
@@ -66,10 +83,16 @@ export const COMPONENTS: ComponentEntry[] = [
   { id: "calendar", label: "Calendar", category: "Primitives", component: <CalendarDemo /> },
   { id: "checkbox", label: "Checkbox", category: "Primitives", component: <CheckboxDemo /> },
   {
-    id: "colorswatch",
-    label: "ColorSwatch",
+    id: "colourswatch",
+    label: "ColourSwatch",
     category: "Primitives",
-    component: <ColorSwatchDemo />,
+    component: <ColourSwatchDemo />,
+  },
+  {
+    id: "colourfultext",
+    label: "ColourfulText",
+    category: "Primitives",
+    component: <ColourfulTextDemo />,
   },
   { id: "container", label: "Container", category: "Primitives", component: <ContainerDemo /> },
   { id: "divider", label: "Divider", category: "Primitives", component: <DividerDemo /> },
@@ -147,10 +170,10 @@ export const COMPONENTS: ComponentEntry[] = [
     component: <InputDialogDemo />,
   },
   {
-    id: "membercard",
-    label: "Member & Detail Cards",
+    id: "profilecard",
+    label: "Profile & Detail Cards",
     category: "Components",
-    component: <MemberCardDemo />,
+    component: <ProfileCardDemo />,
   },
   {
     id: "multiselect",

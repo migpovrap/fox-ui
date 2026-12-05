@@ -2,7 +2,56 @@
   max-inline-size: 90rem;
   margin-inline: auto;
   margin-block-end: 2rem;
-  background: var(--ui-bg);
-  border: 1px solid var(--ui-bg-hover);
-  border-radius: var(--ui-radius-md);
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  overflow: hidden;
+}
+
+.codeSection {
+  border-block-start: 1px solid var(--ui-border);
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.codeLang {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--ui-radius-sm);
+  color: #e2e8f0;
+  font-size: var(--ui-font-xs);
+  padding: 0.25rem 0.625rem;
+  cursor: pointer;
+}
+
+.copyBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.codeBlock {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  line-height: 1.6;
 }

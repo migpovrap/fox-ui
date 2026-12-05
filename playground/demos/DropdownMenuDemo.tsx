@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { DropdownMenu, Button, Stack } from "@neiist/ui";
+import { DropdownMenu, Button, Stack } from "@miguelraposo/fox-ui";
 import { FiEdit2, FiTrash2, FiCopy, FiShare2, FiMoreVertical } from "react-icons/fi";
 
 interface MenuItemConfig {
@@ -46,7 +46,7 @@ export const DropdownMenuDemo = () => {
                 Ações
               </Button>
             </DropdownMenu.Trigger>
-            <DropdownMenu.Content width={220}>
+            <DropdownMenu.Content width={220} closeLabel="Close">
               {PRIMARY_MENU_ITEMS.map((item) =>
                 item.divider ? (
                   <DropdownMenu.Divider key={item.id} />
@@ -69,7 +69,7 @@ export const DropdownMenuDemo = () => {
                 <FiMoreVertical />
               </Button>
             </DropdownMenu.Trigger>
-            <DropdownMenu.Content width={180}>
+            <DropdownMenu.Content width={180} closeLabel="Close">
               {SECONDARY_MENU_ITEMS.map((item) =>
                 item.divider ? (
                   <DropdownMenu.Divider key={item.id} />
