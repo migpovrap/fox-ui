@@ -12,6 +12,7 @@ export interface ConfirmDialogProps {
   message: React.ReactNode;
   confirmLabel: string;
   cancelLabel: string;
+  closeLabel: string;
   isDestructive?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -24,6 +25,7 @@ export function ConfirmDialog({
   message,
   confirmLabel,
   cancelLabel,
+  closeLabel,
   isDestructive = false,
   onConfirm,
   onCancel,
@@ -33,6 +35,7 @@ export function ConfirmDialog({
     <Modal
       open={open}
       onClose={onCancel}
+      closeLabel={closeLabel}
       title={title}
       size="sm"
       className={cn(styles.dialog, className)}>

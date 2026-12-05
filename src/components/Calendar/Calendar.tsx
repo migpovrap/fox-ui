@@ -6,9 +6,12 @@ import "react-day-picker/dist/style.css";
 import styles from "./Calendar.module.css";
 import { cn } from "../../utils/cn";
 
+import type { Locale } from "date-fns";
+
 export type { DateRange as CalendarDateRange } from "react-day-picker";
 
 export type CalendarProps = DayPickerProps & {
+  locale: Locale;
   className?: string;
   style?: React.CSSProperties;
   ref?: React.Ref<HTMLDivElement>;

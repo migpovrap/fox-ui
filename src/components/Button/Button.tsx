@@ -57,7 +57,7 @@ export function Button({
       )}
       disabled={disabled || loading}
       {...props}>
-      {loading && <Spinner size="sm" color="current" />}
+      {loading && <Spinner size="sm" color="current" decorative />}
       {children}
     </button>
   );

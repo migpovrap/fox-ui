@@ -68,16 +68,23 @@ function hexToHsl(hex: string): HSL {
   };
 }
 
+export interface ColourPickerLabels {
+  hue: string;
+  hex: string;
+}
+
 export interface ColourPickerProps {
   value?: string;
   default_value?: string;
   onChange?: (_hexWithHash: string) => void;
+  labels: ColourPickerLabels;
 }
 
 export const ColourPicker = ({
   value,
   default_value = DEFAULT_HEX,
   onChange,
+  labels,
 }: ColourPickerProps) => {
   const normalizedProp = normalizeHex(value);
   const initialHex = (normalizedProp ?? normalizeHex(default_value) ?? DEFAULT_HEX).slice(1);
@@ -163,7 +170,7 @@ export const ColourPicker = ({
         min={0}
         max={360}
         value={color.hue}
-        aria-label="Hue"
+        aria-label={labels.hue}
         className={styles.hueSlider}
         onChange={(event) => updateHsl({ hue: event.target.valueAsNumber })}
       />
@@ -171,7 +178,7 @@ export const ColourPicker = ({
         <FiHash className={styles.hashIcon} />
         <input
           value={hexInput}
-          aria-label="Hex color"
+          aria-label={labels.hex}
           className={styles.hexInput}
           onChange={(event) => {
             const raw = sanitizeHex(event.target.value).slice(0, 6);

@@ -14,6 +14,7 @@ export interface DateInputProps {
   onChange?: (_date?: Date) => void;
   placeholder?: string;
   mobileDrawerTitle: string;
+  closeLabel: string;
   locale: Locale;
   dateFormat?: string;
   className?: string;
@@ -26,6 +27,7 @@ export function DateInput({
   onChange,
   placeholder = "",
   mobileDrawerTitle,
+  closeLabel,
   locale,
   dateFormat = "dd/MM/yyyy",
   className,
@@ -94,7 +96,8 @@ export function DateInput({
           onClose={() => setIsOpen(false)}
           anchorRef={containerRef}
           width="max-content"
-          mobileDrawerTitle={mobileDrawerTitle}>
+          mobileDrawerTitle={mobileDrawerTitle}
+          closeLabel={closeLabel}>
           <div className={styles.popoverCalendarWrapper}>{calendarElement}</div>
         </Popover>
       )}

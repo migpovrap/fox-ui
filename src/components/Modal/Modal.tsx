@@ -20,7 +20,7 @@ export interface ModalProps extends Omit<React.ComponentPropsWithRef<"dialog">, 
   children: React.ReactNode;
   className?: string;
   closeOnBackdropClick?: boolean;
-  closeLabel?: string;
+  closeLabel: string;
   showCloseButton?: boolean;
   draggable?: boolean;
 }
@@ -32,7 +32,7 @@ export interface ModalHeaderProps extends Omit<React.ComponentPropsWithRef<"head
   actions?: React.ReactNode;
   onClose?: () => void;
   showCloseButton?: boolean;
-  closeLabel?: string;
+  closeLabel: string;
 }
 
 export function ModalHeader({
@@ -44,7 +44,7 @@ export function ModalHeader({
   onClose,
   showCloseButton = true,
   className,
-  closeLabel = "Close",
+  closeLabel,
   ref,
   ...props
 }: ModalHeaderProps) {
@@ -110,7 +110,7 @@ export function ModalRoot({
   children,
   className,
   closeOnBackdropClick = true,
-  closeLabel = "Close",
+  closeLabel,
   showCloseButton = true,
   draggable = true,
   ref,

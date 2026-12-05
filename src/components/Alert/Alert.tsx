@@ -20,7 +20,7 @@ export type AlertVariant = "success" | "error" | "warning" | "info" | "loading";
 export interface AlertOptions {
   description?: string;
   duration?: number;
-  closeLabel?: string;
+  closeLabel: string;
 }
 
 export interface ToastProps {
@@ -28,7 +28,7 @@ export interface ToastProps {
   title: string;
   description?: string;
   variant: AlertVariant;
-  closeLabel?: string;
+  closeLabel: string;
 }
 
 const variantIcons: Record<
@@ -42,7 +42,7 @@ const variantIcons: Record<
   loading: FiLoader,
 };
 
-function Toast({ id, title, description, variant, closeLabel = "Close" }: ToastProps) {
+function Toast({ id, title, description, variant, closeLabel }: ToastProps) {
   const Icon = variantIcons[variant];
 
   return (
@@ -68,20 +68,20 @@ function Toast({ id, title, description, variant, closeLabel = "Close" }: ToastP
 let syncToasterHost: (() => void) | null = null;
 
 function createToast(variant: AlertVariant) {
-  return (message: string, options?: AlertOptions) => {
+  return (message: string, options: AlertOptions) => {
     syncToasterHost?.();
     return sonnerToast.custom(
       (id) => (
         <Toast
           id={id}
           title={message}
-          description={options?.description}
+          description={options.description}
           variant={variant}
-          closeLabel={options?.closeLabel}
+          closeLabel={options.closeLabel}
         />
       ),
       {
-        duration: variant === "loading" && !options?.duration ? Infinity : options?.duration,
+        duration: variant === "loading" && !options.duration ? Infinity : options.duration,
         style: { background: "transparent" },
       }
     );

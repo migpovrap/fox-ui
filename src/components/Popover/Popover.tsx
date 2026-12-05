@@ -24,6 +24,7 @@ export interface PopoverProps {
   matchAnchorWidth?: boolean;
   mobileDrawerPosition?: "bottom" | "left" | "right";
   mobileDrawerTitle?: string;
+  closeLabel: string;
   align?: "start" | "center" | "end";
 }
 
@@ -45,6 +46,7 @@ export function Popover({
   offset = 8,
   matchAnchorWidth = false,
   mobileDrawerTitle,
+  closeLabel,
   align = "start",
 }: PopoverProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -161,7 +163,7 @@ export function Popover({
 
   if (isMobile) {
     return (
-      <Modal open={isOpen} onClose={onClose} title={mobileDrawerTitle} size="auto">
+      <Modal open={isOpen} onClose={onClose} title={mobileDrawerTitle} closeLabel={closeLabel} size="auto">
         {children}
       </Modal>
     );

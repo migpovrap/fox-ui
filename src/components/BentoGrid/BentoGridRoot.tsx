@@ -15,21 +15,21 @@ function flattenBentoItems(node: React.ReactNode): React.ReactNode[] {
   return [node];
 }
 
-export interface BentoGridProps extends React.ComponentPropsWithRef<"div"> {
+export type BentoGridProps = React.ComponentPropsWithRef<"div"> & {
   gap?: "sm" | "md" | "lg";
   mode?: "reveal" | "swap";
-  initialCount?: number;
-  moreLabel?: React.ReactNode;
-  lessLabel?: React.ReactNode;
-}
+} & (
+    | { initialCount?: undefined; moreLabel?: React.ReactNode; lessLabel?: React.ReactNode }
+    | { initialCount: number; moreLabel: React.ReactNode; lessLabel: React.ReactNode }
+  );
 
 export function BentoGridRoot({
   children,
   gap = "md",
   mode = "reveal",
   initialCount,
-  moreLabel = "More",
-  lessLabel = "Show less",
+  moreLabel,
+  lessLabel,
   className,
   ref,
   ...props

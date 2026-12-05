@@ -28,6 +28,17 @@ export interface MultiSelectOption {
 
 export type MultiSelectItem = string | MultiSelectOption;
 
+export interface MultiSelectLabels {
+  placeholder?: string;
+  searchPlaceholder?: string;
+  clearSearch: string;
+  closeLabel: string;
+  toggleOptions: string;
+  mobileDrawerTitle?: string;
+  searching?: string;
+  empty: string;
+}
+
 export interface MultiSelectProps<T = MultiSelectItem> {
   availableItems?: T[];
   items?: T[];
@@ -45,14 +56,9 @@ export interface MultiSelectProps<T = MultiSelectItem> {
   label?: string;
   disabled?: boolean;
   id?: string;
-  selectLabel?: string;
-  searchPlaceholder?: string;
-  clearSearchLabel?: string;
-  noItemsLabel?: string;
-  emptyMessage?: string;
+  labels: MultiSelectLabels;
   createLabel?: string;
   noSelectionLabel?: string;
-  mobileDrawerTitle?: string;
   className?: string;
 }
 
@@ -79,18 +85,13 @@ export function MultiSelect<T = MultiSelectItem>({
   renderItem,
   getItemKey,
   getItemLabel,
-  placeholder = "Select...",
+  placeholder,
   label,
   disabled = false,
   id,
-  selectLabel,
-  searchPlaceholder,
-  clearSearchLabel,
-  noItemsLabel,
-  emptyMessage,
+  labels,
   createLabel,
   noSelectionLabel,
-  mobileDrawerTitle,
   className,
 }: MultiSelectProps<T>) {
   const initialItems = useMemo(() => items ?? availableItems ?? [], [items, availableItems]);
@@ -337,7 +338,7 @@ export function MultiSelect<T = MultiSelectItem>({
           disabled={disabled}
           className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
           value={inputValue}
-          placeholder={open ? (searchPlaceholder ?? "Type to search...") : placeholder}
+          placeholder={open ? (labels.searchPlaceholder ?? labels.placeholder ?? placeholder) : (labels.placeholder ?? placeholder)}
           onClick={openDropdown}
           onChange={(event) => {
             if (!open) setOpen(true);
@@ -356,7 +357,7 @@ export function MultiSelect<T = MultiSelectItem>({
             else openDropdown();
           }}
           disabled={disabled}
-          aria-label="Toggle options">
+          aria-label={labels.toggleOptions}>
           <FiChevronDown className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`} />
         </button>
       </div>
@@ -366,12 +367,8 @@ export function MultiSelect<T = MultiSelectItem>({
         onClose={close}
         anchorRef={triggerWrapRef}
         matchAnchorWidth
-        mobileDrawerTitle={
-          mobileDrawerTitle ??
-          label ??
-          selectLabel ??
-          (multiSelect ? "Select items" : "Select an option")
-        }>
+        closeLabel={labels.closeLabel}
+        mobileDrawerTitle={labels.mobileDrawerTitle ?? label}>
         <div className={styles.optionList}>
           <div className={styles.mobileSearchContainer}>
             <SearchInput
@@ -380,8 +377,8 @@ export function MultiSelect<T = MultiSelectItem>({
                 setActiveIndex(0);
                 setQuery(val);
               }}
-              placeholder={searchPlaceholder ?? placeholder ?? "Search..."}
-              clearLabel={clearSearchLabel}
+              placeholder={labels.searchPlaceholder ?? labels.placeholder ?? placeholder}
+              clearLabel={labels.clearSearch}
               autoFocus
             />
           </div>
@@ -389,9 +386,9 @@ export function MultiSelect<T = MultiSelectItem>({
           {options.length === 0 && !showCreateOption && (
             <div className={styles.empty}>
               {isSearching ? (
-                <span>Searching...</span>
+                <span>{labels.searching ?? "..."}</span>
               ) : (
-                (noItemsLabel ?? emptyMessage ?? "No items found")
+                labels.empty
               )}
             </div>
           )}

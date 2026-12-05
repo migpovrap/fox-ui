@@ -43,6 +43,13 @@ export function CarouselItem({ children, className, ref, ...props }: CarouselIte
   );
 }
 
+export interface CarouselLabels {
+  previous: string;
+  next: string;
+  pagination: string;
+  slide?: (_index: number) => string;
+}
+
 export interface CarouselProps extends Omit<React.ComponentPropsWithRef<"div">, "onChange"> {
   slidesPerView?: 1 | 2 | 3 | 4;
   loop?: boolean;
@@ -54,8 +61,7 @@ export interface CarouselProps extends Omit<React.ComponentPropsWithRef<"div">, 
   activeIndex?: number;
   defaultActiveIndex?: number;
   onSlideChange?: (_index: number) => void;
-  prevLabel?: string;
-  nextLabel?: string;
+  labels: CarouselLabels;
   emptyState?: React.ReactNode;
 }
 
@@ -71,8 +77,7 @@ export function CarouselRoot({
   activeIndex,
   defaultActiveIndex = 0,
   onSlideChange,
-  prevLabel = "Previous slide",
-  nextLabel = "Next slide",
+  labels,
   emptyState,
   className,
   onPointerEnter,
@@ -448,7 +453,7 @@ export function CarouselRoot({
             )}
             onClick={() => stepBy(-1)}
             disabled={!shouldLoop && currentLogicalIndex <= 0}
-            aria-label={prevLabel}>
+            aria-label={labels.previous}>
             <IoIosArrowBack size={resolvedPlacement === "inside" ? 30 : 24} aria-hidden="true" />
           </button>
         )}
@@ -488,7 +493,7 @@ export function CarouselRoot({
             )}
             onClick={() => stepBy(1)}
             disabled={!shouldLoop && currentLogicalIndex >= maxIndex}
-            aria-label={nextLabel}>
+            aria-label={labels.next}>
             <IoIosArrowForward size={resolvedPlacement === "inside" ? 30 : 24} aria-hidden="true" />
           </button>
         )}
@@ -498,8 +503,10 @@ export function CarouselRoot({
         <PageIndicator
           count={dotCount}
           activeIndex={currentLogicalIndex}
-          labelPrefix="Slide"
-          aria-label="Slide pagination"
+          labels={{
+            navigation: labels.pagination,
+            page: labels.slide ?? ((page) => String(page)),
+          }}
           onSelect={(dot) => {
             const target = shouldLoop ? nearestSlot(dot, positionRef.current, totalSlides) : dot;
             snapTo(target);

@@ -12,16 +12,17 @@ export type BadgeVariant =
   | "neutral"
   | "outline";
 
-export interface BadgeProps extends React.ComponentPropsWithRef<"span"> {
+export type BadgeProps = React.ComponentPropsWithRef<"span"> & {
   children: React.ReactNode;
   variant?: BadgeVariant;
   colour?: string;
   size?: "sm" | "md";
-  removable?: boolean;
   onRemove?: (_event: React.MouseEvent<HTMLButtonElement>) => void;
-  removeAriaLabel?: string;
   className?: string;
-}
+} & (
+    | { removable?: false; removeLabel?: string }
+    | { removable: true; removeLabel: string }
+  );
 
 export function Badge({
   children,
@@ -30,7 +31,7 @@ export function Badge({
   size = "md",
   removable,
   onRemove,
-  removeAriaLabel = "Remove",
+  removeLabel,
   className,
   style,
   ref,
@@ -55,7 +56,7 @@ export function Badge({
       {removable && (
         <button
           type="button"
-          aria-label={removeAriaLabel}
+          aria-label={removeLabel}
           className={styles.removeBtn}
           onClick={(event) => {
             event.stopPropagation();

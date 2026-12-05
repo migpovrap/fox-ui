@@ -6,7 +6,7 @@ import { cn } from "../../utils/cn";
 export type SpinnerSize = "sm" | "md" | "lg" | "xl" | number;
 export type SpinnerColor = "primary" | "secondary" | "neutral" | "current" | string;
 
-export interface SpinnerProps extends Omit<React.ComponentPropsWithRef<"div">, "title"> {
+export type SpinnerProps = Omit<React.ComponentPropsWithRef<"div">, "title"> & {
   size?: SpinnerSize;
   color?: SpinnerColor;
   state?: "loading" | "success" | "error";
@@ -15,8 +15,7 @@ export interface SpinnerProps extends Omit<React.ComponentPropsWithRef<"div">, "
   actionLabel?: string;
   actionHref?: string;
   onAction?: () => void;
-  label?: string;
-}
+} & ({ decorative: true; label?: string } | { decorative?: false; label: string });
 
 const sizeMap: Record<string, number> = {
   sm: 16,
@@ -42,6 +41,7 @@ export function Spinner({
   actionHref,
   onAction,
   label,
+  decorative,
   children,
   className,
   style,
@@ -84,8 +84,9 @@ export function Spinner({
     return (
       <div
         ref={ref}
-        role="status"
-        aria-label={label}
+        role={decorative ? undefined : "status"}
+        aria-hidden={decorative || undefined}
+        aria-label={decorative ? undefined : label}
         className={cn(styles.iconRoot, className)}
         style={style}
         {...props}>

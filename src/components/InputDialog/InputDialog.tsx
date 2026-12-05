@@ -22,6 +22,7 @@ export interface InputDialogProps {
   type?: React.HTMLInputTypeAttribute;
   confirmLabel: string;
   cancelLabel: string;
+  closeLabel: string;
   renderControl?: (_props: InputDialogControlProps) => React.ReactNode;
   onConfirm: (_value: string) => void;
   onCancel: () => void;
@@ -37,6 +38,7 @@ export function InputDialog({
   type = "text",
   confirmLabel,
   cancelLabel,
+  closeLabel,
   renderControl,
   onConfirm,
   onCancel,
@@ -67,7 +69,7 @@ export function InputDialog({
   );
 
   return (
-    <Modal open={open} onClose={onCancel} title={title}>
+    <Modal open={open} onClose={onCancel} title={title} closeLabel={closeLabel}>
       <form onSubmit={handleSubmit}>
         <div className={styles.formGroup}>
           {label || hint ? (

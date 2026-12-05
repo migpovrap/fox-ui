@@ -8,11 +8,13 @@ export interface FloatingActionBarProps extends Omit<
 > {
   countText: React.ReactNode;
   action: React.ReactNode;
+  ariaLabel: string;
 }
 
 export function FloatingActionBar({
   countText,
   action,
+  ariaLabel,
   className,
   ref,
   ...props
@@ -21,7 +23,7 @@ export function FloatingActionBar({
     <aside
       ref={ref}
       role="toolbar"
-      aria-label="Floating action bar"
+      aria-label={ariaLabel}
       className={cn(styles.floatingPill, className)}
       {...props}>
       <span className={styles.pillCount}>{countText}</span>

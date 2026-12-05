@@ -128,6 +128,7 @@ export interface DropdownMenuContentProps {
   width?: number | string;
   align?: "start" | "center" | "end";
   mobileTitle?: string;
+  closeLabel: string;
 }
 
 export function DropdownMenuContent({
@@ -135,7 +136,8 @@ export function DropdownMenuContent({
   className,
   width = 200,
   align = "start",
-  mobileTitle = "Actions",
+  mobileTitle,
+  closeLabel,
 }: DropdownMenuContentProps) {
   const ctx = use(DropdownMenuContext);
   if (!ctx) throw new Error("DropdownMenuContent must be inside DropdownMenu");
@@ -148,6 +150,7 @@ export function DropdownMenuContent({
       width={width}
       align={align}
       mobileDrawerTitle={mobileTitle}
+      closeLabel={closeLabel}
       className={className}>
       <div className={styles.menuList} role="menu">
         {children}

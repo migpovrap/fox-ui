@@ -15,7 +15,7 @@ export interface DrawerHeaderProps extends Omit<React.ComponentPropsWithRef<"hea
   badge?: React.ReactNode;
   onClose?: () => void;
   showCloseButton?: boolean;
-  closeLabel?: string;
+  closeLabel: string;
 }
 
 export function DrawerHeader({
@@ -26,7 +26,7 @@ export function DrawerHeader({
   onClose,
   showCloseButton = true,
   className,
-  closeLabel = "Close",
+  closeLabel,
   ref,
   ...props
 }: DrawerHeaderProps) {

@@ -2,18 +2,23 @@ import React from "react";
 import styles from "./PageIndicator.module.css";
 import { cn } from "../../utils/cn";
 
+export interface PageIndicatorLabels {
+  navigation: string;
+  page: (_page: number) => string;
+}
+
 export interface PageIndicatorProps extends Omit<React.ComponentPropsWithRef<"div">, "onSelect"> {
   count: number;
   activeIndex: number;
   onSelect?: (_index: number) => void;
-  labelPrefix?: string;
+  labels: PageIndicatorLabels;
 }
 
 export function PageIndicator({
   count,
   activeIndex,
   onSelect,
-  labelPrefix = "Page",
+  labels,
   className,
   ref,
   ...props
@@ -26,7 +31,7 @@ export function PageIndicator({
     <div
       ref={ref}
       role="tablist"
-      aria-label="Pagination"
+      aria-label={labels.navigation}
       className={cn(styles.dots, className)}
       {...props}>
       {pages.map((page) => {
@@ -37,7 +42,7 @@ export function PageIndicator({
             type="button"
             role="tab"
             aria-selected={isActive}
-            aria-label={`${labelPrefix} ${page + 1}`}
+            aria-label={labels.page(page + 1)}
             className={cn(styles.dot, isActive && styles.dotActive, !onSelect && styles.readonly)}
             onClick={() => onSelect?.(page)}
           />

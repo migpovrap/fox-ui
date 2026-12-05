@@ -49,10 +49,20 @@ export function parsePair(val: string | TimeRangeValue | undefined, fallback: Pa
   return [parseTime(s, fallback[0]), parseTime(e, fallback[1])];
 }
 
+export interface TimePickerLabels {
+  rangeGroup?: string;
+  start?: string;
+  end?: string;
+  hours: string;
+  minutes: string;
+  period?: string;
+}
+
 export interface BaseTimePickerProps {
   format?: "12h" | "24h";
   minuteStep?: number;
   className?: string;
+  labels: TimePickerLabels;
 }
 
 export type SingleTimePickerProps = BaseTimePickerProps & {
@@ -74,13 +84,9 @@ const HOURS = {
   "24h": Array.from({ length: 24 }, (_, i) => pad(i)),
 };
 const PERIODS = ["AM", "PM"];
-const RANGE_PARTS = [
-  { key: "start", index: 0, title: "Adjust start time" },
-  { key: "end", index: 1, title: "Adjust end time" },
-] as const;
 
 export function TimePicker(props: TimePickerProps) {
-  const { format: fmt = "24h", minuteStep = 5, className } = props;
+  const { format: fmt = "24h", minuteStep = 5, className, labels } = props;
   const [part, setPart] = useState<0 | 1>(0);
   const [draft, setDraft] = useState<Pair>(() => {
     const now = nowMinutes();
@@ -122,15 +128,15 @@ export function TimePicker(props: TimePickerProps) {
   return (
     <div className={cn(styles.container, className)}>
       {props.range && (
-        <div className={styles.rangeHeader} role="group" aria-label="Time range">
-          {RANGE_PARTS.map(({ key, index, title }) => (
-            <React.Fragment key={key}>
+        <div className={styles.rangeHeader} role="group" aria-label={labels.rangeGroup}>
+          {([0, 1] as const).map((index) => (
+            <React.Fragment key={index}>
               {index > 0 && <span className={styles.rangeArrow}>→</span>}
               <button
                 type="button"
                 className={cn(styles.rangeButton, part === index && styles.rangeButtonActive)}
                 onClick={() => setPart(index)}
-                title={title}>
+                title={index === 0 ? labels.start : labels.end}>
                 {formatTime(times[index], fmt)}
               </button>
             </React.Fragment>
@@ -143,16 +149,16 @@ export function TimePicker(props: TimePickerProps) {
         <div className={styles.vignetteTop} />
         <div className={styles.vignetteBottom} />
         <DrumWheel
-          label="Hours"
+          label={labels.hours}
           items={HOURS[fmt]}
           value={pad(is12 ? h24 % 12 || 12 : h24)}
           onChange={setHour}
         />
         <div className={styles.colonSeparator}>:</div>
-        <DrumWheel label="Minutes" items={minutes} value={pad(m)} onChange={setMinute} />
+        <DrumWheel label={labels.minutes} items={minutes} value={pad(m)} onChange={setMinute} />
         {is12 && (
           <DrumWheel
-            label="Period"
+            label={labels.period ?? "AM/PM"}
             items={PERIODS}
             value={pm ? "PM" : "AM"}
             onChange={setPeriod}

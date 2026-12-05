@@ -5,6 +5,7 @@ import { Popover } from "../Popover/Popover";
 import {
   TimePicker,
   TimeRangeValue,
+  type TimePickerLabels,
   parseTime,
   parsePair,
   formatTime,
@@ -20,7 +21,9 @@ export type { TimeRangeValue } from "../TimePicker/TimePicker";
 export interface BaseHourInputProps {
   format?: "12h" | "24h";
   placeholder?: string;
-  mobileDrawerTitle?: string;
+  mobileDrawerTitle: string;
+  closeLabel: string;
+  timePickerLabels: TimePickerLabels;
   className?: string;
   disabled?: boolean;
   minuteStep?: number;
@@ -48,7 +51,9 @@ export function HourInput(props: HourInputProps) {
     range = false,
     format: formatType = "24h",
     placeholder,
-    mobileDrawerTitle = "Select time",
+    mobileDrawerTitle,
+    closeLabel,
+    timePickerLabels,
     className,
     disabled,
     minuteStep = 5,
@@ -106,6 +111,7 @@ export function HourInput(props: HourInputProps) {
         onChange={emit}
         format={formatType}
         minuteStep={minuteStep}
+        labels={timePickerLabels}
       />
     ) : (
       <TimePicker
@@ -113,6 +119,7 @@ export function HourInput(props: HourInputProps) {
         onChange={emit}
         format={formatType}
         minuteStep={minuteStep}
+        labels={timePickerLabels}
       />
     )
   ) : null;
@@ -154,7 +161,8 @@ export function HourInput(props: HourInputProps) {
           onClose={() => setIsOpen(false)}
           anchorRef={containerRef}
           width="max-content"
-          mobileDrawerTitle={mobileDrawerTitle}>
+          mobileDrawerTitle={mobileDrawerTitle}
+          closeLabel={closeLabel}>
           <div className={styles.popoverPickerWrapper}>{pickerElement}</div>
         </Popover>
       )}

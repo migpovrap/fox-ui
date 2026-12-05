@@ -13,7 +13,7 @@ export interface SearchInputProps extends Omit<
   onChange?: (_value: string) => void;
   onClear?: () => void;
   className?: string;
-  clearLabel?: string;
+  clearLabel: string;
   action?: React.ReactNode;
 }
 
