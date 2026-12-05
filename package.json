@@ -1,41 +1,79 @@
 {
-  "name": "@neiist/ui",
+  "name": "@miguelraposo/fox-ui",
   "version": "1.0.0",
-  "private": true,
+  "description": "Standalone, domain-agnostic React 19 UI component library built with CSS Modules and CSS custom properties.",
+  "license": "MIT",
+  "author": "Miguel Raposo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/miguelraposo/fox-ui.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
-    "./tokens.css": "./src/tokens/tokens.css",
-    "./*": "./src/*"
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css"
   },
-  "peerDependencies": {
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6"
-  },
-  "dependencies": {
-    "date-fns": "^4.4.0",
-    "react-day-picker": "^10.0.1",
-    "react-icons": "^5.7.0",
-    "sonner": "^2.0.8"
-  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build:playground": "vite build --mode playground",
+    "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "type:check": "tsc --noEmit",
-    "format": "prettier --config ../../config/prettier/.prettierrc.json --ignore-path ../../config/prettier/.prettierignore --write .",
-    "format:check": "prettier --config ../../config/prettier/.prettierrc.json --ignore-path ../../config/prettier/.prettierignore --check ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "publint": "publint"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "date-fns": "^4.4.0",
+    "react-day-picker": "^10.0.2",
+    "react-icons": "^5.7.0",
+    "sonner": "^2.0.8"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@eslint-react/eslint-plugin": "^5.30.7",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
-    "vite": "^8.2.4"
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-validate-filename": "^1.2.0",
+    "postcss": "^8.5.0",
+    "prettier": "^3.10.1",
+    "publint": "^0.3.12",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rollup-plugin-preserve-directives": "^0.4.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.2.4",
+    "vite-plugin-lib-inject-css": "^2.2.2"
   }
 }

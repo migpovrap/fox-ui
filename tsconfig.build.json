@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "declarationMap": true,
+    "emitDeclarationOnly": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "incremental": false,
+    "paths": {}
+  },
+  "include": ["src", "env.d.ts"],
+  "exclude": ["node_modules", "dist", "dist-playground", "playground"]
+}

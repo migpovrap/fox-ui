@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
+    "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
     "forceConsistentCasingInFileNames": true,
@@ -16,10 +16,10 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@neiist/ui": ["./src/index.ts"]
+      "@miguelraposo/fox-ui": ["./src/index.ts"]
     },
     "ignoreDeprecations": "6.0"
   },
-  "include": ["src", "env.d.ts"],
-  "exclude": ["node_modules"]
+  "include": ["src", "playground", "env.d.ts"],
+  "exclude": ["node_modules", "dist", "dist-playground"]
 }
