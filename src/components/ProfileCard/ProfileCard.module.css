@@ -54,26 +54,10 @@
   align-items: center;
   justify-content: center;
   gap: 1.25rem;
-}
-
-.iconLink {
   color: var(--ui-text-on-colour);
-  display: inline-flex;
-  text-decoration: none;
-  transition: transform 0.2s ease;
 }
 
-.iconLink:hover,
-.iconLink:focus-visible {
-  transform: scale(1.15);
-}
-
-.icon {
-  font-size: 2rem;
-  line-height: 1;
-}
-
-.username {
+.caption {
   margin: 0;
   color: var(--ui-text-on-colour);
   font-weight: var(--ui-font-weight-bold);
@@ -84,7 +68,7 @@
   padding-inline: 0.75rem;
 }
 
-.name {
+.title {
   text-align: center;
   margin-block-start: 1rem;
   margin-block-end: 0;
@@ -94,7 +78,7 @@
   line-height: 1.25;
 }
 
-.role {
+.subtitle {
   text-align: center;
   margin: 0;
   font-weight: var(--ui-font-weight-semibold);

@@ -67,7 +67,7 @@ export * from "./components/Timeline/Timeline";
 export * from "./components/Heading/Heading";
 export * from "./components/Text/Text";
 export * from "./components/ColourfulText/ColourfulText";
-export * from "./components/MemberCard/MemberCard";
+export * from "./components/ProfileCard/ProfileCard";
 export * from "./components/DetailCard/DetailCard";
 export * from "./components/SelectableCard/SelectableCard";
 export * from "./components/Calendar/Calendar";
