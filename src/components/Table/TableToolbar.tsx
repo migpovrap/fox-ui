@@ -199,7 +199,11 @@ export function TableToolbar({ filters, selection, ariaLabel, className }: Table
                     variant="outline"
                     className={styles.pill}
                     {...(item.onRemove
-                      ? { removable: true, removeLabel: filters.removeLabel, onRemove: item.onRemove }
+                      ? {
+                          removable: true,
+                          removeLabel: filters.removeLabel,
+                          onRemove: item.onRemove,
+                        }
                       : { removable: false })}>
                     {item.label}
                   </Badge>

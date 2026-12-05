@@ -99,12 +99,7 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [
-      react(),
-      libInjectCss(),
-      preserveDirectives() as Plugin,
-      emitStandaloneCss(),
-    ],
+    plugins: [react(), libInjectCss(), preserveDirectives() as Plugin, emitStandaloneCss()],
     resolve: { alias },
     css: {
       postcss: {

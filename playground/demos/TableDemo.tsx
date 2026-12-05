@@ -137,9 +137,9 @@ export function TableDemo() {
   const multiRef = useRef<HTMLButtonElement>(null);
   const cascadeRef = useRef<HTMLButtonElement>(null);
   const dateRef = useRef<HTMLButtonElement>(null);
-  const [openPrimitive, setOpenPrimitive] = useState<"multi" | "cascade" | "date" | "drawer" | null>(
-    null
-  );
+  const [openPrimitive, setOpenPrimitive] = useState<
+    "multi" | "cascade" | "date" | "drawer" | null
+  >(null);
   const [primMulti, setPrimMulti] = useState<string[]>(["North"]);
   const [primCascade, setPrimCascade] = useState<string[]>([]);
   const [primDate, setPrimDate] = useState<{ start: Date | null; end: Date | null }>({
@@ -169,9 +169,10 @@ export function TableDemo() {
     return [...list].sort((a, b) => {
       const dir = sortDirection === "asc" ? 1 : -1;
       if (sortField === "total") return (a.total - b.total) * dir;
-      return String(a[sortField as keyof DemoRow]).localeCompare(
-        String(b[sortField as keyof DemoRow])
-      ) * dir;
+      return (
+        String(a[sortField as keyof DemoRow]).localeCompare(String(b[sortField as keyof DemoRow])) *
+        dir
+      );
     });
   }, [filterValues, sortField, sortDirection]);
 
@@ -504,11 +505,33 @@ export function TableDemo() {
         title="DataTable Props"
         props={[
           { name: "data", type: "T[]", required: true, description: "Row items to render" },
-          { name: "columns", type: "ColumnDef<T>[]", required: true, description: "Column definitions with optional filter & sortable config" },
-          { name: "labels", type: "DataTableLabels", required: true, description: "Explicit UI and ARIA strings" },
-          { name: "filterValues", type: "DataTableFilterValues", description: "Controlled filter state" },
-          { name: "onFilterChange", type: "(next: DataTableFilterValues) => void", description: "Filter change callback" },
-          { name: "rowActions", type: "DataTableRowAction<T>[] | ((row: T) => ReactNode)", description: "Declarative or custom row actions" },
+          {
+            name: "columns",
+            type: "ColumnDef<T>[]",
+            required: true,
+            description: "Column definitions with optional filter & sortable config",
+          },
+          {
+            name: "labels",
+            type: "DataTableLabels",
+            required: true,
+            description: "Explicit UI and ARIA strings",
+          },
+          {
+            name: "filterValues",
+            type: "DataTableFilterValues",
+            description: "Controlled filter state",
+          },
+          {
+            name: "onFilterChange",
+            type: "(next: DataTableFilterValues) => void",
+            description: "Filter change callback",
+          },
+          {
+            name: "rowActions",
+            type: "DataTableRowAction<T>[] | ((row: T) => ReactNode)",
+            description: "Declarative or custom row actions",
+          },
         ]}
       />
     </Stack>

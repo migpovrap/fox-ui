@@ -135,7 +135,9 @@ export default function ModalDemo() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => Alert.info("Info notification inside modal!", { closeLabel: "Close" })}>
+                  onClick={() =>
+                    Alert.info("Info notification inside modal!", { closeLabel: "Close" })
+                  }>
                   Test Modal Alert
                 </Button>
                 <Button variant="outline" size="sm" onClick={() => setOpenCreateUserModal(true)}>
@@ -230,11 +232,7 @@ export default function ModalDemo() {
           </Button>
         </Stack>
 
-        <Modal
-          open={openBasic}
-          onClose={() => setOpenBasic(false)}
-          closeLabel="Close"
-          size="lg">
+        <Modal open={openBasic} onClose={() => setOpenBasic(false)} closeLabel="Close" size="lg">
           <Modal.Header
             title="Workspace Settings"
             subtitle="Configuration and access controls"
@@ -243,8 +241,8 @@ export default function ModalDemo() {
           />
           <Modal.Body>
             <Text>
-              Modal supports compound slots (Header, Body, Footer) and preset sizes (sm, md, lg,
-              xl, full, auto).
+              Modal supports compound slots (Header, Body, Footer) and preset sizes (sm, md, lg, xl,
+              full, auto).
             </Text>
           </Modal.Body>
           <Modal.Footer>

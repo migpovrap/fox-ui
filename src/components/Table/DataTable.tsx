@@ -137,7 +137,9 @@ function FilterButton({ onClick, ariaLabel, active }: FilterButtonProps) {
       aria-label={ariaLabel}
       aria-expanded={active || undefined}
       className={
-        active ? `${styles.headerFilterBtn} ${styles.headerFilterBtnActive}` : styles.headerFilterBtn
+        active
+          ? `${styles.headerFilterBtn} ${styles.headerFilterBtnActive}`
+          : styles.headerFilterBtn
       }
       onClick={(event) => {
         event.stopPropagation();
@@ -161,10 +163,7 @@ function flattenCascadeLabels(options: CascadeFilterOption[], map = new Map<stri
   return map;
 }
 
-function resolveRowActionNodes<T>(
-  actions: DataTableRowAction<T>[],
-  row: T
-): React.ReactNode[] {
+function resolveRowActionNodes<T>(actions: DataTableRowAction<T>[], row: T): React.ReactNode[] {
   const expanded: DataTableRowAction<T>[] = [];
   for (const entry of actions) {
     if (entry.type === "divider") {
@@ -249,7 +248,10 @@ export function DataTable<T>({
   }, [columns, columnOrder]);
 
   const filterableColumns = useMemo(
-    () => orderedColumns.filter((col): col is ColumnDef<T> & { filter: DataTableColumnFilter } => Boolean(col.filter)),
+    () =>
+      orderedColumns.filter((col): col is ColumnDef<T> & { filter: DataTableColumnFilter } =>
+        Boolean(col.filter)
+      ),
     [orderedColumns]
   );
 
@@ -430,8 +432,9 @@ export function DataTable<T>({
     : undefined;
 
   const showToolbar =
-    Boolean(filterLabels && (activeFilterCount > 0 || (enableRowSelection && selectedRowIds.size > 0))) ||
-    Boolean(labels.selection && enableRowSelection && selectedRowIds.size > 0);
+    Boolean(
+      filterLabels && (activeFilterCount > 0 || (enableRowSelection && selectedRowIds.size > 0))
+    ) || Boolean(labels.selection && enableRowSelection && selectedRowIds.size > 0);
 
   const table = (
     <Table className={className} wrapperClassName={wrapperClassName} responsive={responsive}>
@@ -732,9 +735,7 @@ export function DataTable<T>({
             clearLabel={filterLabels.clear}
             applyLabel={filterLabels.apply}
             drawerTitle={
-              activeFilterCol.filter.title ??
-              filterLabels.dateTitle ??
-              filterLabels.drawerTitle
+              activeFilterCol.filter.title ?? filterLabels.dateTitle ?? filterLabels.drawerTitle
             }
             closeLabel={labels.close}
             locale={locale}

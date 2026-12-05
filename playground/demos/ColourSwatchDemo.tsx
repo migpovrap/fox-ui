@@ -48,8 +48,18 @@ export default function ColourSwatchDemo() {
       <PropsTable
         props={[
           { name: "colour", type: "string", required: true, description: "CSS colour value" },
-          { name: "active", type: "boolean", defaultValue: "false", description: "Highlights active swatch" },
-          { name: "size", type: '"sm" | "md" | "lg"', defaultValue: '"md"', description: "Swatch diameter" },
+          {
+            name: "active",
+            type: "boolean",
+            defaultValue: "false",
+            description: "Highlights active swatch",
+          },
+          {
+            name: "size",
+            type: '"sm" | "md" | "lg"',
+            defaultValue: '"md"',
+            description: "Swatch diameter",
+          },
           { name: "onClick", type: "() => void", description: "Makes the swatch interactive" },
         ]}
       />

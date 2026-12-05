@@ -3,14 +3,7 @@ import styles from "./Badge.module.css";
 import { cn } from "../../utils/cn";
 
 export type BadgeVariant =
-  | "primary"
-  | "secondary"
-  | "success"
-  | "warning"
-  | "danger"
-  | "info"
-  | "neutral"
-  | "outline";
+  "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "neutral" | "outline";
 
 export type BadgeProps = React.ComponentPropsWithRef<"span"> & {
   children: React.ReactNode;
@@ -19,10 +12,7 @@ export type BadgeProps = React.ComponentPropsWithRef<"span"> & {
   size?: "sm" | "md";
   onRemove?: (_event: React.MouseEvent<HTMLButtonElement>) => void;
   className?: string;
-} & (
-    | { removable?: false; removeLabel?: string }
-    | { removable: true; removeLabel: string }
-  );
+} & ({ removable?: false; removeLabel?: string } | { removable: true; removeLabel: string });
 
 export function Badge({
   children,

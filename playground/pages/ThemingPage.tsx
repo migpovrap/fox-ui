@@ -19,14 +19,54 @@ const PALETTE_SWATCHES = [
 ];
 
 const TOKEN_ROWS = [
-  { name: "--ui-primary", type: "color", defaultValue: "#2f5fe3", description: "Primary brand accent" },
-  { name: "--ui-primary-hover", type: "color", defaultValue: "#2450c4", description: "Primary hover state" },
-  { name: "--ui-primary-subtle", type: "color", defaultValue: "rgba(47, 95, 227, 0.1)", description: "Subtle primary surface tint" },
-  { name: "--ui-secondary", type: "color", defaultValue: "#0b1f4d", description: "Secondary navy brand accent" },
-  { name: "--ui-secondary-light", type: "color", defaultValue: "#e3e9f7", description: "Soft secondary tint" },
-  { name: "--ui-font", type: "font-family", defaultValue: '"Plus Jakarta Sans Variable", system-ui, sans-serif', description: "Default library font stack" },
-  { name: "--ui-radius-sm / md / lg", type: "length", defaultValue: "4px / 8px / 12px", description: "Corner radius scale" },
-  { name: "--ui-z-modal / popover / toast", type: "number", defaultValue: "1000 / 1100 / 1200", description: "Layering z-index scale" },
+  {
+    name: "--ui-primary",
+    type: "color",
+    defaultValue: "#2f5fe3",
+    description: "Primary brand accent",
+  },
+  {
+    name: "--ui-primary-hover",
+    type: "color",
+    defaultValue: "#2450c4",
+    description: "Primary hover state",
+  },
+  {
+    name: "--ui-primary-subtle",
+    type: "color",
+    defaultValue: "rgba(47, 95, 227, 0.1)",
+    description: "Subtle primary surface tint",
+  },
+  {
+    name: "--ui-secondary",
+    type: "color",
+    defaultValue: "#0b1f4d",
+    description: "Secondary navy brand accent",
+  },
+  {
+    name: "--ui-secondary-light",
+    type: "color",
+    defaultValue: "#e3e9f7",
+    description: "Soft secondary tint",
+  },
+  {
+    name: "--ui-font",
+    type: "font-family",
+    defaultValue: '"Plus Jakarta Sans Variable", system-ui, sans-serif',
+    description: "Default library font stack",
+  },
+  {
+    name: "--ui-radius-sm / md / lg",
+    type: "length",
+    defaultValue: "4px / 8px / 12px",
+    description: "Corner radius scale",
+  },
+  {
+    name: "--ui-z-modal / popover / toast",
+    type: "number",
+    defaultValue: "1000 / 1100 / 1200",
+    description: "Layering z-index scale",
+  },
 ];
 
 export default function ThemingPage() {
@@ -43,7 +83,10 @@ export default function ThemingPage() {
           <div className={styles.swatchGrid}>
             {PALETTE_SWATCHES.map((item) => (
               <div key={item.token} className={styles.swatchCard}>
-                <div className={styles.swatchPreview} style={{ backgroundColor: `var(${item.token})` }} />
+                <div
+                  className={styles.swatchPreview}
+                  style={{ backgroundColor: `var(${item.token})` }}
+                />
                 <div className={styles.swatchMeta}>
                   <span className={styles.tokenName}>{item.token}</span>
                   <span className={styles.tokenValue}>{item.value}</span>

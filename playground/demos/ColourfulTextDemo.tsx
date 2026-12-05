@@ -34,8 +34,18 @@ export default function ColourfulTextDemo() {
             defaultValue: '["var(--ui-primary)", "var(--ui-secondary)"]',
             description: "Colour palette applied to chunks or characters",
           },
-          { name: "chunk", type: "boolean", defaultValue: "true", description: "Split by chunks vs individual graphemes" },
-          { name: "as", type: "ElementType", defaultValue: '"h1"', description: "Rendered wrapper element" },
+          {
+            name: "chunk",
+            type: "boolean",
+            defaultValue: "true",
+            description: "Split by chunks vs individual graphemes",
+          },
+          {
+            name: "as",
+            type: "ElementType",
+            defaultValue: '"h1"',
+            description: "Rendered wrapper element",
+          },
         ]}
       />
     </Stack>

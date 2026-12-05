@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { FloatingActionBar, SelectableCard, Button, Stack, Text, Alert } from "@miguelraposo/fox-ui";
+import {
+  FloatingActionBar,
+  SelectableCard,
+  Button,
+  Stack,
+  Text,
+  Alert,
+} from "@miguelraposo/fox-ui";
 
 const CANDIDATES = [
   {

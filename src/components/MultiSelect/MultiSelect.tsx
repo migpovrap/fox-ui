@@ -340,7 +340,11 @@ export function MultiSelect<T = MultiSelectItem>({
           disabled={disabled}
           className={`${styles.trigger} ${open ? styles.triggerOpen : ""}`}
           value={inputValue}
-          placeholder={open ? (labels.searchPlaceholder ?? labels.placeholder ?? placeholder) : (labels.placeholder ?? placeholder)}
+          placeholder={
+            open
+              ? (labels.searchPlaceholder ?? labels.placeholder ?? placeholder)
+              : (labels.placeholder ?? placeholder)
+          }
           onClick={openDropdown}
           onChange={(event) => {
             if (!open) setOpen(true);
@@ -387,11 +391,7 @@ export function MultiSelect<T = MultiSelectItem>({
 
           {options.length === 0 && !showCreateOption && (
             <div className={styles.empty}>
-              {isSearching ? (
-                <span>{labels.searching ?? "..."}</span>
-              ) : (
-                labels.empty
-              )}
+              {isSearching ? <span>{labels.searching ?? "..."}</span> : labels.empty}
             </div>
           )}
 

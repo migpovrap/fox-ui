@@ -163,7 +163,12 @@ export function Popover({
 
   if (isMobile) {
     return (
-      <Modal open={isOpen} onClose={onClose} title={mobileDrawerTitle} closeLabel={closeLabel} size="auto">
+      <Modal
+        open={isOpen}
+        onClose={onClose}
+        title={mobileDrawerTitle}
+        closeLabel={closeLabel}
+        size="auto">
         {children}
       </Modal>
     );

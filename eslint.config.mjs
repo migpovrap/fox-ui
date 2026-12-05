@@ -30,7 +30,9 @@ export default defineConfig([
       parser: tseslint.parser,
       parserOptions: {
         sourceType: "module",
-        projectService: true,
+        projectService: {
+          allowDefaultProject: ["eslint.config.mjs", "vite.config.ts"],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
     },
