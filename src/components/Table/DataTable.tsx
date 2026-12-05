@@ -3,13 +3,77 @@
 import React, { useMemo, useRef, useState } from "react";
 import { FiFilter, FiMoreVertical } from "react-icons/fi";
 import { LuArrowUp, LuArrowDown, LuArrowUpDown } from "react-icons/lu";
+import type { Locale } from "date-fns";
 import { Checkbox } from "../Checkbox/Checkbox";
 import { Popover } from "../Popover/Popover";
 import { DropdownMenu } from "../DropdownMenu/DropdownMenu";
 import { Button } from "../Button/Button";
+import { Badge } from "../Badge/Badge";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
+import { TableFilterMultiSelect, type FilterOption } from "./TableFilterMultiSelect";
+import {
+  TableFilterCascade,
+  type CascadeFilterOption,
+  getCascadeLeafIds,
+} from "./TableFilterCascade";
+import { TableFilterDate, type DateRange } from "./TableFilterDate";
+import { TableFiltersDrawer, type TableFilterCategory } from "./TableFiltersDrawer";
+import { TableToolbar, type FilterGroup } from "./TableToolbar";
 import dropdownStyles from "../DropdownMenu/DropdownMenu.module.css";
 import styles from "./DataTable.module.css";
+
+export type DataTableColumnFilter =
+  | { type: "multi-select"; options: (string | FilterOption)[]; title?: string }
+  | { type: "cascade"; options: CascadeFilterOption[]; title?: string }
+  | { type: "date-range"; title?: string };
+
+export interface DataTableFilterValues {
+  categories?: Record<string, string[]>;
+  dateRange?: DateRange;
+}
+
+export type DataTableRowAction<T> =
+  | {
+      type?: "item";
+      id: string;
+      label: React.ReactNode;
+      icon?: React.ReactNode;
+      variant?: "default" | "danger";
+      onClick: (_row: T) => void;
+      hidden?: (_row: T) => boolean;
+      disabled?: (_row: T) => boolean;
+      dividerBefore?: boolean;
+    }
+  | { type: "divider"; id?: string };
+
+export interface DataTableLabels {
+  empty: React.ReactNode;
+  selectAll: string;
+  selectRow: (_rowId: string) => string;
+  filter: (_columnLabel: string) => string;
+  actions: string;
+  close: string;
+  filters?: {
+    drawerTitle: string;
+    mobileTrigger: string;
+    clear: string;
+    apply: string;
+    removeChip: string;
+    activeFilters: string;
+    collapsedFilters: (_count: number) => string;
+    back: (_parentLabel: string) => string;
+    drillDown: (_optionLabel: string) => string;
+    dateTitle?: string;
+    untilDate?: string;
+    dateRange?: string;
+    fromPrefix?: string;
+    untilPrefix?: string;
+  };
+  selection?: {
+    selected: (_count: number) => React.ReactNode;
+    clear: string;
+  };
+}
 
 export interface ColumnDef<T> {
   id: string;
@@ -17,6 +81,7 @@ export interface ColumnDef<T> {
   cell: (_row: T) => React.ReactNode;
   dataLabel?: string;
   isCardHeader?: boolean;
+  filter?: DataTableColumnFilter;
   hasFilter?: boolean;
   sortable?: boolean;
   filterButtonAriaLabel?: string;
@@ -33,19 +98,23 @@ export interface ColumnDef<T> {
 export interface DataTableProps<T> {
   data: T[];
   columns: ColumnDef<T>[];
+  labels: DataTableLabels;
+  locale?: Locale;
+  dateLocaleCode?: string;
+  filterValues?: DataTableFilterValues;
+  onFilterChange?: (_next: DataTableFilterValues) => void;
   enableRowSelection?: boolean;
   selectedRowIds?: Set<string>;
   onSelectionChange?: (_selectedIds: Set<string>) => void;
+  bulkActions?: React.ReactNode;
   getRowId?: (_row: T) => string;
   columnOrder?: string[];
   responsive?: "cards" | "scroll";
   onRowClick?: (_row: T) => void;
-  rowActions?: (_row: T) => React.ReactNode;
-  actionsTitle?: string;
+  rowActions?: DataTableRowAction<T>[] | ((_row: T) => React.ReactNode);
   sortField?: string;
   sortDirection?: "asc" | "desc";
   onSortChange?: (_field: string, _direction: "asc" | "desc") => void;
-  emptyMessage?: React.ReactNode;
   className?: string;
   wrapperClassName?: string;
 }
@@ -55,17 +124,21 @@ export interface FilterButtonProps {
     _event: React.MouseEvent<HTMLButtonElement>,
     _ref: React.RefObject<HTMLButtonElement | null>
   ) => void;
-  ariaLabel?: string;
+  ariaLabel: string;
+  active?: boolean;
 }
 
-function FilterButton({ onClick, ariaLabel = "Filter" }: FilterButtonProps) {
+function FilterButton({ onClick, ariaLabel, active }: FilterButtonProps) {
   const ref = useRef<HTMLButtonElement>(null);
   return (
     <button
       ref={ref}
       type="button"
       aria-label={ariaLabel}
-      className={styles.headerFilterBtn}
+      aria-expanded={active || undefined}
+      className={
+        active ? `${styles.headerFilterBtn} ${styles.headerFilterBtnActive}` : styles.headerFilterBtn
+      }
       onClick={(event) => {
         event.stopPropagation();
         onClick(event, ref);
@@ -77,22 +150,85 @@ function FilterButton({ onClick, ariaLabel = "Filter" }: FilterButtonProps) {
 
 const EMPTY_SET = new Set<string>();
 
+function flattenCascadeLabels(options: CascadeFilterOption[], map = new Map<string, string>()) {
+  for (const opt of options) {
+    if (!opt.children || opt.children.length === 0) {
+      map.set(opt.id, opt.label);
+    } else {
+      flattenCascadeLabels(opt.children, map);
+    }
+  }
+  return map;
+}
+
+function resolveRowActionNodes<T>(
+  actions: DataTableRowAction<T>[],
+  row: T
+): React.ReactNode[] {
+  const expanded: DataTableRowAction<T>[] = [];
+  for (const entry of actions) {
+    if (entry.type === "divider") {
+      expanded.push(entry);
+      continue;
+    }
+    if (entry.hidden?.(row)) continue;
+    if (entry.dividerBefore) {
+      expanded.push({ type: "divider", id: `${entry.id}-divider-before` });
+    }
+    expanded.push(entry);
+  }
+
+  const normalized: DataTableRowAction<T>[] = [];
+  for (const entry of expanded) {
+    if (entry.type === "divider") {
+      if (normalized.length === 0) continue;
+      if (normalized[normalized.length - 1]?.type === "divider") continue;
+      normalized.push(entry);
+    } else {
+      normalized.push(entry);
+    }
+  }
+  if (normalized[normalized.length - 1]?.type === "divider") {
+    normalized.pop();
+  }
+
+  return normalized.map((entry, idx) => {
+    if (entry.type === "divider") {
+      return <DropdownMenu.Divider key={entry.id ?? `divider-${idx}`} />;
+    }
+    return (
+      <DropdownMenu.Item
+        key={entry.id}
+        icon={entry.icon}
+        destructive={entry.variant === "danger"}
+        disabled={entry.disabled?.(row)}
+        onClick={() => entry.onClick(row)}>
+        {entry.label}
+      </DropdownMenu.Item>
+    );
+  });
+}
+
 export function DataTable<T>({
   data,
   columns,
+  labels,
+  locale,
+  dateLocaleCode = "en-US",
+  filterValues,
+  onFilterChange,
   enableRowSelection = false,
   selectedRowIds = EMPTY_SET,
   onSelectionChange,
+  bulkActions,
   getRowId,
   columnOrder,
   responsive = "cards",
   onRowClick,
   rowActions,
-  actionsTitle,
   sortField,
   sortDirection,
   onSortChange,
-  emptyMessage = "No data available",
   className,
   wrapperClassName,
 }: DataTableProps<T>) {
@@ -100,16 +236,31 @@ export function DataTable<T>({
     row: T;
     point: { x: number; y: number };
   } | null>(null);
+  const [openFilterColId, setOpenFilterColId] = useState<string | null>(null);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const activeFilterButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const orderedColumns = useMemo(() => {
+    if (!columnOrder) return columns;
+    const colMap = new Map(columns.map((col) => [col.id, col]));
+    return columnOrder
+      .map((id) => colMap.get(id))
+      .filter((col): col is ColumnDef<T> => col !== undefined);
+  }, [columns, columnOrder]);
+
+  const filterableColumns = useMemo(
+    () => orderedColumns.filter((col): col is ColumnDef<T> & { filter: DataTableColumnFilter } => Boolean(col.filter)),
+    [orderedColumns]
+  );
+
+  const renderRowActions = useMemo(() => {
+    if (!rowActions) return undefined;
+    if (typeof rowActions === "function") return rowActions;
+    return (row: T) => resolveRowActionNodes(rowActions, row);
+  }, [rowActions]);
 
   const visibleColumns = useMemo(() => {
-    let cols = columns;
-    if (columnOrder) {
-      const colMap = new Map(columns.map((col) => [col.id, col]));
-      cols = columnOrder
-        .map((id) => colMap.get(id))
-        .filter((col): col is ColumnDef<T> => col !== undefined);
-    }
-    if (!rowActions) return cols;
+    if (!renderRowActions) return orderedColumns;
 
     const actionsCol: ColumnDef<T> = {
       id: "actions",
@@ -123,20 +274,20 @@ export function DataTable<T>({
               variant="ghost"
               color="neutral"
               size="icon"
-              aria-label={actionsTitle}
+              aria-label={labels.actions}
               onClick={(e) => e.stopPropagation()}>
               <FiMoreVertical size={16} />
             </Button>
           </DropdownMenu.Trigger>
-          <DropdownMenu.Content align="end" mobileTitle={actionsTitle}>
-            {rowActions(row)}
+          <DropdownMenu.Content align="end" mobileTitle={labels.actions} closeLabel={labels.close}>
+            {renderRowActions(row)}
           </DropdownMenu.Content>
         </DropdownMenu>
       ),
     };
 
-    return [...cols, actionsCol];
-  }, [columns, columnOrder, rowActions, actionsTitle]);
+    return [...orderedColumns, actionsCol];
+  }, [orderedColumns, renderRowActions, labels.actions, labels.close]);
 
   const cardHeaderIndex = useMemo(() => {
     const idx = visibleColumns.findIndex((column) => column.isCardHeader);
@@ -167,6 +318,121 @@ export function DataTable<T>({
     onSelectionChange(next);
   };
 
+  const categoriesState = filterValues?.categories ?? {};
+  const dateRangeState = filterValues?.dateRange;
+
+  const updateCategoryFilter = (colId: string, nextValues: string[]) => {
+    onFilterChange?.({
+      ...filterValues,
+      categories: {
+        ...categoriesState,
+        [colId]: nextValues,
+      },
+    });
+  };
+
+  const updateDateFilter = (nextDateRange: DateRange) => {
+    onFilterChange?.({
+      ...filterValues,
+      dateRange: nextDateRange,
+    });
+  };
+
+  const clearAllFilters = () => {
+    const clearedCategories: Record<string, string[]> = {};
+    for (const col of filterableColumns) {
+      if (col.filter.type !== "date-range") {
+        clearedCategories[col.id] = [];
+      }
+    }
+    onFilterChange?.({
+      categories: clearedCategories,
+      dateRange: { start: null, end: null },
+    });
+  };
+
+  const activeFilterCount = useMemo(() => {
+    let count = 0;
+    for (const col of filterableColumns) {
+      if (col.filter.type === "date-range") {
+        if (dateRangeState?.start || dateRangeState?.end) count += 1;
+      } else {
+        count += (categoriesState[col.id] ?? []).length;
+      }
+    }
+    return count;
+  }, [filterableColumns, categoriesState, dateRangeState]);
+
+  const toolbarFilterGroups = useMemo<FilterGroup[]>(() => {
+    return filterableColumns
+      .filter((col) => col.filter.type !== "date-range")
+      .map((col) => {
+        const title =
+          col.filter.title ??
+          col.dataLabel ??
+          (typeof col.header === "string" ? col.header : col.id);
+        const values = categoriesState[col.id] ?? [];
+
+        let labelLookup: Map<string, string> | undefined;
+        if (col.filter.type === "multi-select") {
+          labelLookup = new Map(
+            col.filter.options.map((opt) =>
+              typeof opt === "string" ? [opt, opt] : [opt.value, opt.label]
+            )
+          );
+        } else if (col.filter.type === "cascade") {
+          labelLookup = flattenCascadeLabels(col.filter.options);
+        }
+
+        return {
+          id: col.id,
+          label: title,
+          values,
+          getDisplayValue: labelLookup ? (val) => labelLookup.get(val) ?? val : undefined,
+        };
+      })
+      .filter((group) => group.values.length > 0);
+  }, [filterableColumns, categoriesState]);
+
+  const drawerCategories = useMemo<TableFilterCategory[]>(() => {
+    return filterableColumns
+      .filter((col) => col.filter.type !== "date-range")
+      .map((col) => {
+        const title =
+          col.filter.title ??
+          col.dataLabel ??
+          (typeof col.header === "string" ? col.header : col.id);
+        const selected = categoriesState[col.id] ?? [];
+
+        if (col.filter.type === "cascade") {
+          return {
+            id: col.id,
+            title,
+            cascadeOptions: col.filter.options,
+            selected,
+          };
+        }
+
+        return {
+          id: col.id,
+          title,
+          options: col.filter.type === "multi-select" ? col.filter.options : undefined,
+          selected,
+        };
+      });
+  }, [filterableColumns, categoriesState]);
+
+  const hasDateFilter = filterableColumns.some((col) => col.filter.type === "date-range");
+  const filterLabels = labels.filters;
+
+  const activeFilterCol = openFilterColId
+    ? filterableColumns.find((col) => col.id === openFilterColId)
+    : undefined;
+
+  const showToolbar =
+    Boolean(filterLabels && (activeFilterCount > 0 || (enableRowSelection && selectedRowIds.size > 0))) ||
+    Boolean(labels.selection && enableRowSelection && selectedRowIds.size > 0);
+
   const table = (
     <Table className={className} wrapperClassName={wrapperClassName} responsive={responsive}>
       <TableHead>
@@ -176,7 +442,7 @@ export function DataTable<T>({
               className={styles.checkboxCol}
               onClick={(event) => event.stopPropagation()}>
               <Checkbox
-                aria-label="Select all rows"
+                aria-label={labels.selectAll}
                 checked={isAllSelected || isSomeSelected}
                 indeterminate={isSomeSelected}
                 onChange={handleSelectAll}
@@ -224,21 +490,38 @@ export function DataTable<T>({
               rawHeader
             );
 
+            const hasDeclarativeFilter = Boolean(column.filter);
+            const hasManualFilter = Boolean(column.hasFilter && column.onFilterClick);
+            const colLabel =
+              column.dataLabel ?? (typeof column.header === "string" ? column.header : column.id);
+            const filterAriaLabel = column.filterButtonAriaLabel ?? labels.filter(colLabel);
+            const isFilterActive = hasDeclarativeFilter
+              ? column.filter?.type === "date-range"
+                ? Boolean(dateRangeState?.start || dateRangeState?.end)
+                : (categoriesState[column.id]?.length ?? 0) > 0
+              : false;
+
             return (
               <TableHeaderCell
                 key={column.id}
                 className={column.className}
                 data-align={column.align}
                 style={colStyle}>
-                {column.hasFilter ? (
+                {hasDeclarativeFilter || hasManualFilter ? (
                   <div className={styles.headerWithFilter} data-align={column.align}>
                     {renderedHeader}
-                    {column.onFilterClick && (
-                      <FilterButton
-                        onClick={column.onFilterClick}
-                        ariaLabel={column.filterButtonAriaLabel}
-                      />
-                    )}
+                    <FilterButton
+                      active={isFilterActive}
+                      ariaLabel={filterAriaLabel}
+                      onClick={(event, ref) => {
+                        if (hasDeclarativeFilter) {
+                          activeFilterButtonRef.current = ref.current;
+                          setOpenFilterColId((prev) => (prev === column.id ? null : column.id));
+                        } else {
+                          column.onFilterClick?.(event, ref);
+                        }
+                      }}
+                    />
                   </div>
                 ) : (
                   renderedHeader
@@ -254,7 +537,7 @@ export function DataTable<T>({
             <TableCell
               className={styles.emptyStateCell}
               colSpan={visibleColumns.length + (enableRowSelection ? 1 : 0)}>
-              {emptyMessage}
+              {labels.empty}
             </TableCell>
           </TableRow>
         ) : (
@@ -268,7 +551,7 @@ export function DataTable<T>({
                 selected={isSelected}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 onContextMenu={
-                  rowActions
+                  renderRowActions
                     ? (event) => {
                         event.preventDefault();
                         setContextMenuState({
@@ -285,7 +568,7 @@ export function DataTable<T>({
                     data-selection
                     onClick={(event) => event.stopPropagation()}>
                     <Checkbox
-                      aria-label={`Select row ${rowId}`}
+                      aria-label={labels.selectRow(rowId)}
                       checked={isSelected}
                       onChange={() => handleSelectRow(rowId)}
                     />
@@ -318,26 +601,190 @@ export function DataTable<T>({
     </Table>
   );
 
-  if (!rowActions) return table;
-
   return (
-    <>
+    <div className={styles.root}>
+      {filterableColumns.length > 0 && filterLabels && (
+        <div className={styles.mobileFilterBar}>
+          <Button
+            type="button"
+            variant="outline"
+            color="neutral"
+            size="sm"
+            onClick={() => setMobileDrawerOpen(true)}>
+            <FiFilter size={14} />
+            <span>{filterLabels.mobileTrigger}</span>
+            {activeFilterCount > 0 && (
+              <Badge variant="primary" size="sm">
+                {activeFilterCount}
+              </Badge>
+            )}
+          </Button>
+        </div>
+      )}
+
+      {showToolbar && (
+        <TableToolbar
+          filters={
+            filterLabels && activeFilterCount > 0
+              ? {
+                  dateFilter:
+                    hasDateFilter && (dateRangeState?.start || dateRangeState?.end)
+                      ? {
+                          start: dateRangeState.start,
+                          end: dateRangeState.end,
+                          fromPrefix: filterLabels.fromPrefix ?? "",
+                          untilPrefix: filterLabels.untilPrefix ?? "",
+                          locale: dateLocaleCode,
+                          onRemove: () => updateDateFilter({ start: null, end: null }),
+                        }
+                      : undefined,
+                  filterGroups: toolbarFilterGroups,
+                  onRemoveValue: (groupId, value) => {
+                    const current = categoriesState[groupId] ?? [];
+                    updateCategoryFilter(
+                      groupId,
+                      current.filter((item) => item !== value)
+                    );
+                  },
+                  onClearAll: clearAllFilters,
+                  label: filterLabels.activeFilters,
+                  clearLabel: filterLabels.clear,
+                  removeLabel: filterLabels.removeChip,
+                  closeLabel: labels.close,
+                  collapsedLabel: filterLabels.collapsedFilters,
+                }
+              : undefined
+          }
+          selection={
+            enableRowSelection && selectedRowIds.size > 0 && labels.selection
+              ? {
+                  count: selectedRowIds.size,
+                  label: labels.selection.selected(selectedRowIds.size),
+                  clearLabel: labels.selection.clear,
+                  onClear: () => onSelectionChange?.(new Set()),
+                  actions: bulkActions,
+                }
+              : undefined
+          }
+        />
+      )}
+
       {table}
-      {contextMenuState && (
+
+      {activeFilterCol && filterLabels && activeFilterCol.filter.type === "multi-select" && (
+        <TableFilterMultiSelect
+          isOpen
+          onClose={() => setOpenFilterColId(null)}
+          buttonRef={activeFilterButtonRef}
+          title={
+            activeFilterCol.filter.title ??
+            activeFilterCol.dataLabel ??
+            (typeof activeFilterCol.header === "string"
+              ? activeFilterCol.header
+              : activeFilterCol.id)
+          }
+          options={activeFilterCol.filter.options}
+          selected={categoriesState[activeFilterCol.id] ?? []}
+          onChange={(next) => updateCategoryFilter(activeFilterCol.id, next)}
+          clearLabel={filterLabels.clear}
+          applyLabel={filterLabels.apply}
+          closeLabel={labels.close}
+          showFooter
+        />
+      )}
+
+      {activeFilterCol && filterLabels && activeFilterCol.filter.type === "cascade" && (
+        <TableFilterCascade
+          isOpen
+          onClose={() => setOpenFilterColId(null)}
+          buttonRef={activeFilterButtonRef}
+          title={
+            activeFilterCol.filter.title ??
+            activeFilterCol.dataLabel ??
+            (typeof activeFilterCol.header === "string"
+              ? activeFilterCol.header
+              : activeFilterCol.id)
+          }
+          options={activeFilterCol.filter.options}
+          selected={categoriesState[activeFilterCol.id] ?? []}
+          onChange={(next) => updateCategoryFilter(activeFilterCol.id, next)}
+          labels={{
+            back: filterLabels.back,
+            drillDown: filterLabels.drillDown,
+            close: labels.close,
+          }}
+        />
+      )}
+
+      {activeFilterCol &&
+        filterLabels &&
+        locale &&
+        activeFilterCol.filter.type === "date-range" && (
+          <TableFilterDate
+            isOpen
+            onClose={() => setOpenFilterColId(null)}
+            buttonRef={activeFilterButtonRef}
+            dateRange={dateRangeState ?? { start: null, end: null }}
+            onChange={updateDateFilter}
+            titleLabel={filterLabels.dateTitle ?? activeFilterCol.filter.title ?? ""}
+            untilDateLabel={filterLabels.untilDate ?? ""}
+            rangeLabel={filterLabels.dateRange ?? ""}
+            clearLabel={filterLabels.clear}
+            applyLabel={filterLabels.apply}
+            drawerTitle={
+              activeFilterCol.filter.title ??
+              filterLabels.dateTitle ??
+              filterLabels.drawerTitle
+            }
+            closeLabel={labels.close}
+            locale={locale}
+            showFooter
+          />
+        )}
+
+      {filterableColumns.length > 0 && filterLabels && locale && (
+        <TableFiltersDrawer
+          isOpen={mobileDrawerOpen}
+          onClose={() => setMobileDrawerOpen(false)}
+          title={filterLabels.drawerTitle}
+          closeAriaLabel={labels.close}
+          dateRange={hasDateFilter ? (dateRangeState ?? { start: null, end: null }) : undefined}
+          dateFilterTitle={filterLabels.dateTitle}
+          untilDateLabel={filterLabels.untilDate}
+          rangeLabel={filterLabels.dateRange}
+          clearLabel={filterLabels.clear}
+          applyLabel={filterLabels.apply}
+          locale={locale}
+          backAriaLabel={filterLabels.back}
+          drillDownAriaLabel={filterLabels.drillDown}
+          categories={drawerCategories}
+          onApply={(result) => {
+            onFilterChange?.({
+              categories: result.categories,
+              dateRange: result.dateRange,
+            });
+          }}
+        />
+      )}
+
+      {renderRowActions && contextMenuState && (
         <Popover
-          isOpen={true}
+          isOpen
           onClose={() => setContextMenuState(null)}
           anchorPoint={contextMenuState.point}
-          mobileDrawerTitle={actionsTitle}
+          mobileDrawerTitle={labels.actions}
+          closeLabel={labels.close}
           width="auto">
           <div
             role="menu"
             className={dropdownStyles.menuList}
             onClick={() => setContextMenuState(null)}>
-            {rowActions(contextMenuState.row)}
+            {renderRowActions(contextMenuState.row)}
           </div>
         </Popover>
       )}
-    </>
+    </div>
   );
 }
+
+export { getCascadeLeafIds };

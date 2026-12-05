@@ -38,6 +38,8 @@ export interface TableToolbarFiltersProps {
   onClearAll: () => void;
   label: string;
   clearLabel: string;
+  removeLabel: string;
+  closeLabel: string;
   collapsedLabel: (_count: number) => string;
   maxVisible?: number;
 }
@@ -165,7 +167,11 @@ export function TableToolbar({ filters, selection, ariaLabel, className }: Table
                     <FiChevronDown size={14} />
                   </Button>
                 </DropdownMenu.Trigger>
-                <DropdownMenu.Content align="start" width="auto" mobileTitle={filters.label}>
+                <DropdownMenu.Content
+                  align="start"
+                  width="auto"
+                  mobileTitle={filters.label}
+                  closeLabel={filters.closeLabel}>
                   {filterItems.map((item) => (
                     <DropdownMenu.Item
                       key={item.id}
@@ -192,8 +198,9 @@ export function TableToolbar({ filters, selection, ariaLabel, className }: Table
                     key={item.id}
                     variant="outline"
                     className={styles.pill}
-                    removable={Boolean(item.onRemove)}
-                    onRemove={item.onRemove}>
+                    {...(item.onRemove
+                      ? { removable: true, removeLabel: filters.removeLabel, onRemove: item.onRemove }
+                      : { removable: false })}>
                     {item.label}
                   </Badge>
                 ))}

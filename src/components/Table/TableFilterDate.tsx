@@ -24,6 +24,7 @@ export interface TableFilterDateProps {
   clearLabel: string;
   applyLabel: string;
   drawerTitle: string;
+  closeLabel: string;
   locale: Locale;
   showFooter?: boolean;
 }
@@ -40,6 +41,7 @@ export function TableFilterDate({
   clearLabel,
   applyLabel,
   drawerTitle,
+  closeLabel,
   locale,
   showFooter = false,
 }: TableFilterDateProps) {
@@ -54,7 +56,8 @@ export function TableFilterDate({
       width="max-content"
       align="end"
       mobileDrawerPosition="right"
-      mobileDrawerTitle={drawerTitle}>
+      mobileDrawerTitle={drawerTitle}
+      closeLabel={closeLabel}>
       <header className={styles.header}>
         <h3 className={styles.title}>{titleLabel}</h3>
       </header>

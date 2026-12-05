@@ -9,10 +9,15 @@ import { Popover } from "../Popover/Popover";
 export interface CascadeFilterOption {
   id: string;
   label: string;
-  price?: number;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   levelLabel?: string;
   children?: CascadeFilterOption[];
+}
+
+export interface TableFilterCascadeLabels {
+  back: (_parentLabel: string) => string;
+  drillDown: (_optionLabel: string) => string;
+  close: string;
 }
 
 export interface TableFilterCascadeProps {
@@ -23,7 +28,7 @@ export interface TableFilterCascadeProps {
   selected: string[];
   onChange: (_selected: string[]) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
-  formatPrice?: (_price: number) => string;
+  labels: TableFilterCascadeLabels;
   className?: string;
 }
 
@@ -56,7 +61,7 @@ export function TableFilterCascade({
   selected,
   onChange,
   buttonRef,
-  formatPrice,
+  labels,
   className,
 }: TableFilterCascadeProps) {
   const [navStack, setNavStack] = useState<CascadeFilterOption[]>([]);
@@ -103,7 +108,8 @@ export function TableFilterCascade({
       width="max-content"
       align="end"
       mobileDrawerPosition="right"
-      mobileDrawerTitle={title}>
+      mobileDrawerTitle={title}
+      closeLabel={labels.close}>
       <div className={styles.dropdown}>
         {navStack.length === 0 ? (
           <header className={styles.header}>
@@ -115,7 +121,7 @@ export function TableFilterCascade({
               type="button"
               className={styles.cascadeHeader}
               onClick={handleGoBack}
-              aria-label={`Voltar de ${currentParent?.label}`}>
+              aria-label={labels.back(currentParent?.label ?? "")}>
               <MdChevronLeft size={20} className={styles.backIcon} />
               <span className={styles.cascadeHeaderText}>{currentParent?.label}</span>
             </button>
@@ -141,16 +147,6 @@ export function TableFilterCascade({
                   label={
                     <span className={styles.cascadeItemContent}>
                       <span className={styles.cascadeItemLabel}>{option.label}</span>
-                      {option.price != null && (
-                        <span className={styles.cascadeSubtitle}>
-                          {formatPrice
-                            ? formatPrice(option.price)
-                            : new Intl.NumberFormat(undefined, {
-                                style: "currency",
-                                currency: "EUR",
-                              }).format(option.price)}
-                        </span>
-                      )}
                       {option.subtitle && (
                         <span className={styles.cascadeSubtitle}>{option.subtitle}</span>
                       )}
@@ -162,7 +158,7 @@ export function TableFilterCascade({
                   <button
                     type="button"
                     className={styles.drillDownBtn}
-                    aria-label={`View ${option.label}`}
+                    aria-label={labels.drillDown(option.label)}
                     onClick={() => handleDrillDown(option)}>
                     <MdChevronRight className={styles.cascadeArrow} size={18} />
                   </button>

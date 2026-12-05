@@ -46,7 +46,8 @@ export interface TableFiltersDrawerProps {
   clearLabel: string;
   applyLabel: string;
   locale: Locale;
-  drillDownAriaLabel?: (_label: string) => string;
+  backAriaLabel: (_label: string) => string;
+  drillDownAriaLabel: (_label: string) => string;
   categories: TableFilterCategory[];
   onApply: (_result: { dateRange: DateFilterRange; categories: Record<string, string[]> }) => void;
 }
@@ -64,6 +65,7 @@ function TableFiltersDrawerContent({
   clearLabel,
   applyLabel,
   locale,
+  backAriaLabel,
   drillDownAriaLabel,
   categories,
   onApply,
@@ -262,7 +264,7 @@ function TableFiltersDrawerContent({
                             type="button"
                             className={styles.cascadeHeader}
                             onClick={() => handleCascadeBack(category.id)}
-                            aria-label={`Voltar de ${currentParent.label}`}>
+                            aria-label={backAriaLabel(currentParent.label)}>
                             <MdChevronLeft size={20} />
                             <span>{currentParent.label}</span>
                           </button>
@@ -296,11 +298,7 @@ function TableFiltersDrawerContent({
                                 <button
                                   type="button"
                                   className={styles.drillDownBtn}
-                                  aria-label={
-                                    drillDownAriaLabel
-                                      ? drillDownAriaLabel(option.label)
-                                      : `View ${option.label}`
-                                  }
+                                  aria-label={drillDownAriaLabel(option.label)}
                                   onClick={() => handleCascadeDrillDown(category.id, option)}>
                                   <MdChevronRight size={20} />
                                 </button>

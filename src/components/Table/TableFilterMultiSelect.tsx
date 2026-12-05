@@ -6,10 +6,15 @@ import { Checkbox } from "../Checkbox/Checkbox";
 import { Popover } from "../Popover/Popover";
 import { Button } from "../Button/Button";
 
+export interface FilterOption {
+  label: string;
+  value: string;
+}
+
 export interface TableFilterMultiSelectProps {
   isOpen: boolean;
   onClose: () => void;
-  options: string[];
+  options: (string | FilterOption)[];
   selected: string[];
   onChange: (_selected: string[]) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
@@ -17,6 +22,7 @@ export interface TableFilterMultiSelectProps {
   getLabel?: (_option: string) => string;
   clearLabel: string;
   applyLabel: string;
+  closeLabel: string;
   showFooter?: boolean;
 }
 
@@ -31,6 +37,7 @@ export function TableFilterMultiSelect({
   getLabel,
   clearLabel,
   applyLabel,
+  closeLabel,
   showFooter = false,
 }: TableFilterMultiSelectProps) {
   const selectedSet = useMemo(() => new Set(selected), [selected]);
@@ -54,20 +61,24 @@ export function TableFilterMultiSelect({
       width="max-content"
       align="end"
       mobileDrawerPosition="right"
-      mobileDrawerTitle={title}>
+      mobileDrawerTitle={title}
+      closeLabel={closeLabel}>
       <header className={styles.header}>
         <h3 className={styles.title}>{title}</h3>
       </header>
       <div className={styles.list} role="group" aria-label={title}>
         {options.map((option) => {
-          const isSelected = selectedSet.has(option);
+          const value = typeof option === "string" ? option : option.value;
+          const label =
+            typeof option === "string" ? (getLabel ? getLabel(option) : option) : option.label;
+          const isSelected = selectedSet.has(value);
           return (
-            <div key={option} className={styles.listItem}>
+            <div key={value} className={styles.listItem}>
               <Checkbox
                 className={styles.checkboxFull}
-                label={getLabel ? getLabel(option) : option}
+                label={label}
                 checked={isSelected}
-                onChange={() => toggleOption(option)}
+                onChange={() => toggleOption(value)}
               />
             </div>
           );

@@ -135,7 +135,6 @@
   .table[data-responsive="cards"] .tr .td[data-actions] {
     position: absolute;
     inset-block-start: 0;
-    inset-inline-end: 0;
     inline-size: var(--_card-action-size);
     block-size: 3rem;
     min-block-size: 3rem;
@@ -147,8 +146,12 @@
     z-index: 2;
   }
 
-  .table[data-responsive="cards"] .tr:has([data-actions]) .td[data-selection] {
-    inset-inline-end: var(--_card-action-size);
+  .table[data-responsive="cards"] .tr .td[data-selection] {
+    inset-inline-start: 0;
+  }
+
+  .table[data-responsive="cards"] .tr .td[data-actions] {
+    inset-inline-end: 0;
   }
 
   .table[data-responsive="cards"] .td:not(.cardHeaderCell)[data-label]::before {
@@ -176,12 +179,11 @@
     background: var(--ui-bg);
   }
 
-  .table[data-responsive="cards"] .tr:has([data-actions]) .cardHeaderCell,
   .table[data-responsive="cards"] .tr:has([data-selection]) .cardHeaderCell {
-    padding-inline-end: calc(var(--_card-action-size) + 0.25rem);
+    padding-inline-start: calc(var(--_card-action-size) + 0.25rem);
   }
 
-  .table[data-responsive="cards"] .tr:has([data-actions]):has([data-selection]) .cardHeaderCell {
-    padding-inline-end: calc(var(--_card-action-size) * 2 + 0.25rem);
+  .table[data-responsive="cards"] .tr:has([data-actions]) .cardHeaderCell {
+    padding-inline-end: calc(var(--_card-action-size) + 0.25rem);
   }
 }

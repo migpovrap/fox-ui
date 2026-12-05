@@ -1,3 +1,22 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  inline-size: 100%;
+}
+
+.mobileFilterBar {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .mobileFilterBar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
 .rowClickable {
   cursor: pointer;
 }
@@ -55,6 +74,11 @@
 .headerFilterBtn:focus-visible {
   outline: 2px solid var(--ui-primary);
   outline-offset: 2px;
+}
+
+.headerFilterBtnActive {
+  color: var(--ui-primary);
+  background-color: var(--ui-primary-subtle);
 }
 
 .headerSortBtn {
