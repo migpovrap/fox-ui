@@ -1,17 +1,17 @@
 import { ComponentPropsWithRef, Ref } from "react";
-import styles from "./ColorSwatch.module.css";
+import styles from "./ColourSwatch.module.css";
 import { cn } from "../../utils/cn";
 
-export interface ColorSwatchProps extends Omit<ComponentPropsWithRef<"button">, "ref"> {
-  color: string;
+export interface ColourSwatchProps extends Omit<ComponentPropsWithRef<"button">, "ref"> {
+  colour: string;
   active?: boolean;
   size?: "sm" | "md" | "lg";
   ariaLabel?: string;
   ref?: Ref<HTMLButtonElement | HTMLSpanElement>;
 }
 
-export function ColorSwatch({
-  color,
+export function ColourSwatch({
+  colour,
   active,
   size = "md",
   onClick,
@@ -21,10 +21,10 @@ export function ColorSwatch({
   title,
   ref,
   ...props
-}: ColorSwatchProps) {
+}: ColourSwatchProps) {
   const classes = cn(styles.swatch, styles[size], active && styles.active, className);
-  const mergedStyle = { ...style, backgroundColor: color };
-  const label = ariaLabel || color;
+  const mergedStyle = { ...style, backgroundColor: colour };
+  const label = ariaLabel || colour;
 
   if (!onClick)
     return (

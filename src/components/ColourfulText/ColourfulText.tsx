@@ -1,8 +1,8 @@
-import React, { ElementType } from "react";
+import { ElementType, ComponentPropsWithRef } from "react";
 
-export interface ColorfulTextProps extends React.ComponentPropsWithRef<"span"> {
+export interface ColourfulTextProps extends ComponentPropsWithRef<"span"> {
   text: string;
-  colors?: string[];
+  colours?: string[];
   chunk?: boolean;
   as?: ElementType;
 }
@@ -10,8 +10,10 @@ export interface ColorfulTextProps extends React.ComponentPropsWithRef<"span"> {
 interface TextSegment {
   id: string;
   text: string;
-  color: string;
+  colour: string;
 }
+
+const DEFAULT_COLOURS = ["var(--ui-primary)", "var(--ui-secondary)"];
 
 const getGraphemes = (str: string): string[] => {
   if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
@@ -21,42 +23,38 @@ const getGraphemes = (str: string): string[] => {
   return [...str];
 };
 
-export function ColorfulText({
+export function ColourfulText({
   text,
-  colors = [
-    "var(--ui-primary)",
-    "var(--ui-secondary)",
-    "var(--ui-tertiary)",
-    "var(--ui-quaternary)",
-  ],
+  colours = DEFAULT_COLOURS,
   chunk = true,
   as: Component = "h1",
   className,
   style,
   ref,
   ...props
-}: ColorfulTextProps) {
+}: ColourfulTextProps) {
+  const palette = colours.length > 0 ? colours : DEFAULT_COLOURS;
   const chars = getGraphemes(text);
   const segments: TextSegment[] = [];
 
   if (chunk) {
-    const chunkSize = Math.ceil(chars.length / colors.length);
-    let colorIdx = 0;
+    const chunkSize = Math.max(1, Math.ceil(chars.length / palette.length));
+    let colourIdx = 0;
     for (let charIndex = 0; charIndex < chars.length; charIndex += chunkSize) {
       const segText = chars.slice(charIndex, charIndex + chunkSize).join("");
       segments.push({
         id: `chunk-${charIndex}-${segText}`,
         text: segText,
-        color: colors[colorIdx % colors.length],
+        colour: palette[colourIdx % palette.length],
       });
-      colorIdx++;
+      colourIdx++;
     }
   } else {
     chars.forEach((char, charIndex) => {
       segments.push({
         id: `char-${charIndex}-${char}`,
         text: char,
-        color: colors[charIndex % colors.length],
+        colour: palette[charIndex % palette.length],
       });
     });
   }
@@ -64,7 +62,7 @@ export function ColorfulText({
   return (
     <Component ref={ref} className={className} style={style} {...props}>
       {segments.map((segment) => (
-        <span key={segment.id} style={{ color: segment.color }}>
+        <span key={segment.id} style={{ color: segment.colour }}>
           {segment.text}
         </span>
       ))}

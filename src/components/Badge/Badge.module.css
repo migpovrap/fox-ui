@@ -31,18 +31,28 @@
   color: var(--ui-text-on-colour);
 }
 
-.tertiary {
-  background: var(--ui-tertiary);
+.success {
+  background: var(--ui-success);
   color: var(--ui-text-on-colour);
 }
 
-.quaternary {
-  background: var(--ui-quaternary);
+.warning {
+  background: var(--ui-warning);
   color: var(--ui-text-on-colour);
 }
 
 .danger {
   background: var(--ui-danger);
+  color: var(--ui-text-on-colour);
+}
+
+.info {
+  background: var(--ui-info);
+  color: var(--ui-text-on-colour);
+}
+
+.neutral {
+  background: var(--ui-neutral);
   color: var(--ui-text-on-colour);
 }
 
