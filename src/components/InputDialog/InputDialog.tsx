@@ -5,10 +5,12 @@ import { Modal } from "../Modal/Modal";
 import { Button } from "../Button/Button";
 import { Input } from "../Input/Input";
 import { Field } from "../Field/Field";
-import { DateInput } from "../Input/DateInput";
-import { format, parse } from "date-fns";
-import type { Locale } from "date-fns";
 import styles from "./InputDialog.module.css";
+
+export interface InputDialogControlProps {
+  value: string;
+  onChange: (_nextValue: string) => void;
+}
 
 export interface InputDialogProps {
   open: boolean;
@@ -17,16 +19,13 @@ export interface InputDialogProps {
   hint?: string;
   initialValue?: string;
   placeholder?: string;
-  locale?: Locale;
-  mobileDrawerTitle?: string;
   type?: React.HTMLInputTypeAttribute;
   confirmLabel: string;
   cancelLabel: string;
+  renderControl?: (_props: InputDialogControlProps) => React.ReactNode;
   onConfirm: (_value: string) => void;
   onCancel: () => void;
 }
-
-const REFERENCE_DATE = new Date(0);
 
 export function InputDialog({
   open,
@@ -35,17 +34,15 @@ export function InputDialog({
   hint,
   initialValue = "",
   placeholder,
-  locale,
-  mobileDrawerTitle,
   type = "text",
   confirmLabel,
   cancelLabel,
+  renderControl,
   onConfirm,
   onCancel,
 }: InputDialogProps) {
   const [value, setValue] = useState(initialValue);
 
-  // Reset value when dialog opens
   useEffect(() => {
     if (open) {
       setValue(initialValue);
@@ -57,24 +54,17 @@ export function InputDialog({
     onConfirm(value);
   };
 
-  const inputControl =
-    type === "date" ? (
-      <DateInput
-        value={value ? parse(value, "yyyy-MM-dd", REFERENCE_DATE) : undefined}
-        onChange={(date) => setValue(date ? format(date, "yyyy-MM-dd") : "")}
-        placeholder={placeholder}
-        mobileDrawerTitle={mobileDrawerTitle ?? label ?? title}
-        locale={locale!}
-      />
-    ) : (
-      <Input
-        type={type}
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        placeholder={placeholder}
-        autoFocus
-      />
-    );
+  const inputControl = renderControl ? (
+    renderControl({ value, onChange: setValue })
+  ) : (
+    <Input
+      type={type}
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      placeholder={placeholder}
+      autoFocus
+    />
+  );
 
   return (
     <Modal open={open} onClose={onCancel} title={title}>

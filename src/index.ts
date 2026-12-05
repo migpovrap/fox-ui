@@ -49,7 +49,6 @@ export * from "./components/Popover/Popover";
 export * from "./components/Tooltip/Tooltip";
 export * from "./components/ConfirmDialog/ConfirmDialog";
 export * from "./components/InputDialog/InputDialog";
-export * from "./components/InputDateDialog/InputDateDialog";
 export * from "./components/DropdownMenu/DropdownMenu";
 export * from "./components/ContextMenu/ContextMenu";
 
