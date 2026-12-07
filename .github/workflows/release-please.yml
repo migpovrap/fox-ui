@@ -71,8 +71,8 @@ jobs:
       - name: Verify Package Exports
         run: pnpm publint
 
-      - name: Publish to npm (OIDC)
-        run: pnpm publish --access public --provenance --no-git-checks
+      - name: Stage Package on npm (OIDC)
+        run: npm stage publish --access public --provenance
 
   deploy-playground:
     needs: publish
