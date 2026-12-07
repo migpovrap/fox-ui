@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { ColourPicker, Stack } from "@miguelraposo/fox-ui";
+import { ColourPicker, Stack } from "@migpovrap/fox-ui";
 
 export default function ColourPickerDemo() {
   return (

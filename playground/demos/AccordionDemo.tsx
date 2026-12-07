@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Accordion } from "@miguelraposo/fox-ui";
+import { Accordion } from "@migpovrap/fox-ui";
 
 interface AccordionItemData {
   value: string;

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Textarea, Stack } from "@miguelraposo/fox-ui";
+import { Textarea, Stack } from "@migpovrap/fox-ui";
 
 export const TextareaDemo = () => {
   const [val, setVal] = useState("");

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Calendar, Stack, Button, type CalendarDateRange } from "@miguelraposo/fox-ui";
+import { Calendar, Stack, Button, type CalendarDateRange } from "@migpovrap/fox-ui";
 import { pt } from "date-fns/locale";
 
 export const CalendarDemo = () => {

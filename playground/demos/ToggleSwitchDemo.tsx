@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { ToggleSwitch, Stack } from "@miguelraposo/fox-ui";
+import { ToggleSwitch, Stack } from "@migpovrap/fox-ui";
 
 export default function ToggleSwitchDemo() {
   const [checked1, setChecked1] = React.useState(true);

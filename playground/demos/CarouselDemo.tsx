@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Badge, Button, Card, Carousel, Stack, Text } from "@miguelraposo/fox-ui";
+import { Badge, Button, Card, Carousel, Stack, Text } from "@migpovrap/fox-ui";
 import { FiArrowRight, FiCalendar, FiExternalLink } from "react-icons/fi";
 
 const ACTIVITIES = [
@@ -184,7 +184,7 @@ export const CarouselDemo = () => {
 
       <DemoCard
         title="Generic Component Carousel (4 per row)"
-        description="Wrap any @miguelraposo/fox-ui components (such as Card) inside Carousel or Carousel.Item.">
+        description="Wrap any @migpovrap/fox-ui components (such as Card) inside Carousel or Carousel.Item.">
         <Carousel
           slidesPerView={4}
           showDots={true}

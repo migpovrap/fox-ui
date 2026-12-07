@@ -1,5 +1,5 @@
 {
-  "name": "@miguelraposo/fox-ui",
+  "name": "@migpovrap/fox-ui",
   "version": "1.0.0",
   "packageManager": "pnpm@12.26.0",
   "description": "Standalone, domain-agnostic React 19 UI component library built with CSS Modules and CSS custom properties.",
@@ -7,7 +7,7 @@
   "author": "Miguel Raposo",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/miguelraposo/fox-ui.git"
+    "url": "git+https://github.com/migpovrap/fox-ui.git"
   },
   "publishConfig": {
     "access": "public"

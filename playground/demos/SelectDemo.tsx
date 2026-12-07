@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Select, Stack } from "@miguelraposo/fox-ui";
+import { Select, Stack } from "@migpovrap/fox-ui";
 
 export default function SelectDemo() {
   return (

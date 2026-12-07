@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Divider, Button, Stack } from "@miguelraposo/fox-ui";
+import { Divider, Button, Stack } from "@migpovrap/fox-ui";
 
 const BREADCRUMB_ITEMS = ["Home", "Projects", "Settings"];
 

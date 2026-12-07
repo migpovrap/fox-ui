@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { SearchInput, Text, Stack } from "@miguelraposo/fox-ui";
+import { SearchInput, Text, Stack } from "@migpovrap/fox-ui";
 
 export const SearchInputDemo = () => {
   const [value, setValue] = useState("");

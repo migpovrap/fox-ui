@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Card, Heading, Stack, Text } from "@miguelraposo/fox-ui";
+import { Card, Heading, Stack, Text } from "@migpovrap/fox-ui";
 import { FiCheck, FiCopy } from "react-icons/fi";
 import { PageHeader } from "../components/PageHeader";
 import styles from "./DocsPage.module.css";
 
-const INSTALL_CMD = "pnpm add @miguelraposo/fox-ui";
+const INSTALL_CMD = "pnpm add @migpovrap/fox-ui";
 
-const QUICK_START_CODE = `import { Button, Badge, Stack } from "@miguelraposo/fox-ui";
+const QUICK_START_CODE = `import { Button, Badge, Stack } from "@migpovrap/fox-ui";
 
 export function Example() {
   return (
@@ -76,8 +76,8 @@ export default function GettingStartedPage() {
               <code>{QUICK_START_CODE}</code>
             </pre>
             <Text size="sm" variant="muted" style={{ margin: 0 }}>
-              Optional global imports: <code>@miguelraposo/fox-ui/styles.css</code> or{" "}
-              <code>@miguelraposo/fox-ui/tokens.css</code>.
+              Optional global imports: <code>@migpovrap/fox-ui/styles.css</code> or{" "}
+              <code>@migpovrap/fox-ui/tokens.css</code>.
             </Text>
           </Stack>
         </Card.Body>

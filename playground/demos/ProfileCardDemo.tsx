@@ -1,4 +1,4 @@
-import { ProfileCard, DetailCard, Badge, DropdownMenu, Button, Stack } from "@miguelraposo/fox-ui";
+import { ProfileCard, DetailCard, Badge, DropdownMenu, Button, Stack } from "@migpovrap/fox-ui";
 import { FiEdit, FiMail, FiMoreHorizontal, FiShare2 } from "react-icons/fi";
 import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
@@ -76,7 +76,7 @@ export function ProfileCardDemo() {
       <DemoCard title="DetailCard" description="Horizontal detail card with actions menu.">
         <DetailCard
           title="Design System Core"
-          identifier="@miguelraposo/fox-ui"
+          identifier="@migpovrap/fox-ui"
           badge={<Badge variant="primary">Active</Badge>}
           image={<GeometricArtwork from="#ea580c" to="#c2410c" initials="FX" />}
           actions={

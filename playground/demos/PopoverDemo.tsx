@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Popover, Button, Text, Heading, Stack, Input, Badge } from "@miguelraposo/fox-ui";
+import { Popover, Button, Text, Heading, Stack, Input, Badge } from "@migpovrap/fox-ui";
 
 const ALIGNMENT_ITEMS: Array<{
   align: "start" | "center" | "end";

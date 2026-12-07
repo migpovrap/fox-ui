@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Field, Stack, Input, Select } from "@miguelraposo/fox-ui";
+import { Field, Stack, Input, Select } from "@migpovrap/fox-ui";
 
 interface FieldItemConfig {
   label: string;

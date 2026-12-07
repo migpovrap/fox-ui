@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { BentoGrid, Button, Stack, Text } from "@miguelraposo/fox-ui";
+import { BentoGrid, Button, Stack, Text } from "@migpovrap/fox-ui";
 import { FiArrowRight, FiExternalLink, FiLink } from "react-icons/fi";
 
 const BENTO_ITEMS = [

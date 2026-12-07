@@ -1,4 +1,4 @@
-import { ColourfulText, Stack } from "@miguelraposo/fox-ui";
+import { ColourfulText, Stack } from "@migpovrap/fox-ui";
 import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
 import { PropsTable } from "../components/PropsTable";

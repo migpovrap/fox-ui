@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { EmptyState, Button } from "@miguelraposo/fox-ui";
+import { EmptyState, Button } from "@migpovrap/fox-ui";
 
 export default function EmptyStateDemo() {
   return (

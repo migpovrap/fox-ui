@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Radio, RadioGroup } from "@miguelraposo/fox-ui";
+import { Radio, RadioGroup } from "@migpovrap/fox-ui";
 
 const PLANS: Array<{
   value: string;

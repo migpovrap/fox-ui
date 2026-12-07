@@ -1,4 +1,4 @@
-import { Heading, Text } from "@miguelraposo/fox-ui";
+import { Heading, Text } from "@migpovrap/fox-ui";
 import styles from "./PageHeader.module.css";
 
 interface PageHeaderProps {

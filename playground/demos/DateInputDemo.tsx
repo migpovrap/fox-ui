@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { DateInput } from "@miguelraposo/fox-ui";
-import { Stack } from "@miguelraposo/fox-ui";
+import { DateInput } from "@migpovrap/fox-ui";
+import { Stack } from "@migpovrap/fox-ui";
 
 import { enUS } from "date-fns/locale";
 

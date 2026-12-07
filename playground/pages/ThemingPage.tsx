@@ -1,4 +1,4 @@
-import { Card, Stack, Text } from "@miguelraposo/fox-ui";
+import { Card, Stack, Text } from "@migpovrap/fox-ui";
 import { PageHeader } from "../components/PageHeader";
 import { PropsTable } from "../components/PropsTable";
 import styles from "./DocsPage.module.css";

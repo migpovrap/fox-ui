@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, Stack } from "@miguelraposo/fox-ui";
+import { Button, Stack } from "@migpovrap/fox-ui";
 import { FiTrash2, FiDownload, FiSettings } from "react-icons/fi";
 
 const VARIANTS = ["solid", "outline", "ghost"] as const;

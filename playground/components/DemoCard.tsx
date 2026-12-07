@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Card, Button } from "@miguelraposo/fox-ui";
+import { Card, Button } from "@migpovrap/fox-ui";
 import { FiCheck, FiCode, FiCopy } from "react-icons/fi";
 import styles from "./DemoCard.module.css";
 

@@ -79,7 +79,7 @@ const EXTERNAL_PACKAGES = [
 
 export default defineConfig(({ mode }) => {
   const alias = {
-    "@miguelraposo/fox-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+    "@migpovrap/fox-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
   };
 
   if (mode === "playground" || mode === "development") {

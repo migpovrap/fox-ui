@@ -2,7 +2,7 @@
 
 ## 1.0.0 (2026-12-07)
 
-Initial public release of `@miguelraposo/fox-ui`.
+Initial public release of `@migpovrap/fox-ui`.
 
 ### Features
 

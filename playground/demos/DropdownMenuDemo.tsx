@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { DropdownMenu, Button, Stack } from "@miguelraposo/fox-ui";
+import { DropdownMenu, Button, Stack } from "@migpovrap/fox-ui";
 import { FiEdit2, FiTrash2, FiCopy, FiShare2, FiMoreVertical } from "react-icons/fi";
 
 interface MenuItemConfig {

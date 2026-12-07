@@ -19,7 +19,7 @@ import {
   Stack,
   Button,
   Alert,
-} from "@miguelraposo/fox-ui";
+} from "@migpovrap/fox-ui";
 import { FiEdit2, FiEye, FiFilter, FiMail, FiTrash2 } from "react-icons/fi";
 import { enUS } from "date-fns/locale";
 

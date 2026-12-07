@@ -1,4 +1,4 @@
-import { Badge, Stack, Text } from "@miguelraposo/fox-ui";
+import { Badge, Stack, Text } from "@migpovrap/fox-ui";
 import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
 import { PropsTable } from "../components/PropsTable";

@@ -1,4 +1,4 @@
-import { Badge } from "@miguelraposo/fox-ui";
+import { Badge } from "@migpovrap/fox-ui";
 import styles from "./PropsTable.module.css";
 
 export interface PropRow {

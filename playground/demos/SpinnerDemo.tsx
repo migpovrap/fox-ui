@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Spinner, Stack, Button } from "@miguelraposo/fox-ui";
+import { Spinner, Stack, Button } from "@migpovrap/fox-ui";
 
 export const SpinnerDemo = () => {
   const [cardState, setCardState] = useState<"loading" | "success" | "error">("loading");

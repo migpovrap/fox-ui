@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Heading, Text, SearchInput, Drawer } from "@miguelraposo/fox-ui";
+import { Heading, Text, SearchInput, Drawer } from "@migpovrap/fox-ui";
 import { COMPONENTS, CATEGORIES } from "./registry";
 import { FiMenu } from "react-icons/fi";
 import styles from "./App.module.css";
@@ -32,7 +32,7 @@ function SidebarContent({
               Fox UI
             </Heading>
             <Text variant="muted" className={styles.sidebarSubtitle}>
-              @miguelraposo/fox-ui
+              @migpovrap/fox-ui
             </Text>
           </div>
         </div>

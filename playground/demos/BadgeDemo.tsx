@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Badge, Stack, type BadgeVariant } from "@miguelraposo/fox-ui";
+import { Badge, Stack, type BadgeVariant } from "@migpovrap/fox-ui";
 
 const BADGES: Array<{
   variant: BadgeVariant;

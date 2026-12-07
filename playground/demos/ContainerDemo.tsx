@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Container, Stack } from "@miguelraposo/fox-ui";
+import { Container, Stack } from "@migpovrap/fox-ui";
 
 export default function ContainerDemo() {
   const sizes = ["sm", "md", "lg", "xl"] as const;

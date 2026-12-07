@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, Drawer, Badge, Stack, Text } from "@miguelraposo/fox-ui";
+import { Button, Drawer, Badge, Stack, Text } from "@migpovrap/fox-ui";
 
 const DRAWER_SIZES: Array<{
   size: "sm" | "md" | "lg";

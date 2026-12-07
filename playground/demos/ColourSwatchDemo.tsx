@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ColourSwatch, Stack, Text } from "@miguelraposo/fox-ui";
+import { ColourSwatch, Stack, Text } from "@migpovrap/fox-ui";
 import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
 import { PropsTable } from "../components/PropsTable";

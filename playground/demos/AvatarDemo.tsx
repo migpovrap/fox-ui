@@ -1,7 +1,7 @@
 import React from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Avatar, Stack } from "@miguelraposo/fox-ui";
+import { Avatar, Stack } from "@migpovrap/fox-ui";
 
 const BASIC_AVATARS: Array<{ fallback: string; style?: React.CSSProperties }> = [
   { fallback: "IU" },

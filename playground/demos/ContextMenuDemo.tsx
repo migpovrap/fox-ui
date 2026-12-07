@@ -9,7 +9,7 @@ import {
   Text,
   Alert,
   useKeyboardShortcut,
-} from "@miguelraposo/fox-ui";
+} from "@migpovrap/fox-ui";
 import {
   FiEdit2,
   FiCopy,

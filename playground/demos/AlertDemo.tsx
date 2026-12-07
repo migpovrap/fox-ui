@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Alert, Button, Stack } from "@miguelraposo/fox-ui";
+import { Alert, Button, Stack } from "@migpovrap/fox-ui";
 
 export default function AlertDemo() {
   const alerts = [

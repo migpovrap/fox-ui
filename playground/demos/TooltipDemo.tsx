@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Tooltip, Button, Stack } from "@miguelraposo/fox-ui";
+import { Tooltip, Button, Stack } from "@migpovrap/fox-ui";
 
 export const TooltipDemo = () => {
   const positions = ["top", "bottom", "left", "right"] as const;

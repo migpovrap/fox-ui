@@ -16,7 +16,7 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@miguelraposo/fox-ui": ["./src/index.ts"]
+      "@migpovrap/fox-ui": ["./src/index.ts"]
     },
     "ignoreDeprecations": "6.0"
   },

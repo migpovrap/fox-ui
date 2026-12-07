@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Button, PageIndicator, Stack, Text } from "@miguelraposo/fox-ui";
+import { Button, PageIndicator, Stack, Text } from "@migpovrap/fox-ui";
 
 export default function PageIndicatorDemo() {
   const [activeIndex, setActiveIndex] = useState(0);

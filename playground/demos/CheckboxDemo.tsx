@@ -1,6 +1,6 @@
 import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
-import { Checkbox, Stack } from "@miguelraposo/fox-ui";
+import { Checkbox, Stack } from "@migpovrap/fox-ui";
 
 const CHECKBOX_STATES = [
   { label: "I accept the terms and conditions", props: {} },
