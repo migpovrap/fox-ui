@@ -5,13 +5,15 @@
   background: var(--ui-bg);
   border: 1px solid var(--ui-bg-hover);
   border-radius: var(--ui-radius-md);
-  overflow: hidden;
 }
 
 .codeSection {
   border-block-start: 1px solid var(--ui-border);
+  border-end-start-radius: var(--ui-radius-md);
+  border-end-end-radius: var(--ui-radius-md);
   background: #0f172a;
   color: #e2e8f0;
+  overflow: hidden;
 }
 
 .codeHeader {
