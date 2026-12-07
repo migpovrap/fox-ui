@@ -35,7 +35,7 @@ export default function PageIndicatorDemo() {
               disabled={activeIndex === 0}>
               Previous
             </Button>
-            <Text size="sm" variant="muted">
+            <Text size="sm" variant="muted" style={{ margin: 0 }}>
               Page {activeIndex + 1} of {total}
             </Text>
             <Button

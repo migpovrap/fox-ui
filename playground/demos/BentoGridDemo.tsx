@@ -6,12 +6,12 @@ import { FiArrowRight, FiExternalLink, FiLink } from "react-icons/fi";
 const BENTO_ITEMS = [
   {
     id: "item-1",
-    title: "Hackaton",
+    title: "Hackathon",
     description: (
       <>
         <Text size="sm" variant="muted">
-          Annual technology hackaton geared twoards the development of sulutions to support local
-          ONG.
+          Annual technology hackathon geared towards the development of solutions to support
+          community projects.
         </Text>
         <Text size="sm" variant="muted">
           See the <a href="#sinfo-schedule">event schedule</a> or review{" "}

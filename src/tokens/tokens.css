@@ -19,10 +19,10 @@
   /* Typography */
   --ui-font: "Rubik Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ui-font-weight-regular: 400;
-  --ui-font-weight-medium: 500;
-  --ui-font-weight-semibold: 600;
-  --ui-font-weight-bold: 700;
-  --ui-font-weight-extrabold: 800;
+  --ui-font-weight-medium: 450;
+  --ui-font-weight-semibold: 500;
+  --ui-font-weight-bold: 600;
+  --ui-font-weight-extrabold: 700;
 
   /* Font Sizes */
   --ui-font-xs: 0.75rem;
