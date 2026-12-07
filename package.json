@@ -1,6 +1,7 @@
 {
   "name": "@miguelraposo/fox-ui",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.26.0",
   "description": "Standalone, domain-agnostic React 19 UI component library built with CSS Modules and CSS custom properties.",
   "license": "MIT",
   "author": "Miguel Raposo",
