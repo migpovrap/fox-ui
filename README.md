@@ -1,4 +1,4 @@
-# `@miguelraposo/fox-ui`
+# Fox UI
 
 Standalone, domain-agnostic React 19 UI component library built with **pure CSS Modules** and **CSS custom properties** wrapped in `@layer ui`
 

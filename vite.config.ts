@@ -84,6 +84,7 @@ export default defineConfig(({ mode }) => {
 
   if (mode === "playground" || mode === "development") {
     return {
+      base: process.env.VITE_BASE_PATH || "/",
       plugins: [react()],
       resolve: { alias },
       css: {

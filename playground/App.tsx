@@ -26,7 +26,7 @@ function SidebarContent({
     <>
       <div className={styles.sidebarHeader}>
         <div className={styles.brandRow}>
-          <img src="/fox-icon.png" alt="Fox UI" className={styles.brandLogo} />
+          <img src="./fox-icon.png" alt="Fox UI" className={styles.brandLogo} />
           <div>
             <Heading level={2} className={styles.sidebarTitle}>
               Fox UI
@@ -135,7 +135,7 @@ export default function App() {
           <FiMenu />
         </button>
         <div className={styles.mobileBrand}>
-          <img src="/fox-icon.png" alt="Fox UI" className={styles.mobileLogo} />
+          <img src="./fox-icon.png" alt="Fox UI" className={styles.mobileLogo} />
           <Heading level={2} className={styles.mobileTitle}>
             Fox UI
           </Heading>
