@@ -4,14 +4,14 @@ import { PropsTable } from "../components/PropsTable";
 import styles from "./DocsPage.module.css";
 
 const PALETTE_SWATCHES = [
-  { token: "--ui-primary", value: "#2863fd" },
-  { token: "--ui-primary-hover", value: "#258be3" },
-  { token: "--ui-secondary", value: "#258be3" },
-  { token: "--ui-secondary-light", value: "#d4e6f6" },
-  { token: "--ui-info", value: "#3b82f6" },
+  { token: "--ui-primary", value: "#ea580c" },
+  { token: "--ui-primary-hover", value: "#c2410c" },
+  { token: "--ui-secondary", value: "#27272a" },
+  { token: "--ui-secondary-light", value: "#ffedd5" },
+  { token: "--ui-info", value: "#2563eb" },
   { token: "--ui-success", value: "#10b981" },
-  { token: "--ui-warning", value: "#f59e0b" },
-  { token: "--ui-danger", value: "#ef4444" },
+  { token: "--ui-warning", value: "#eab308" },
+  { token: "--ui-danger", value: "#dc2626" },
   { token: "--ui-neutral", value: "#64748b" },
   { token: "--ui-bg", value: "#f2f2f7" },
   { token: "--ui-surface", value: "#ffffff" },
@@ -22,32 +22,32 @@ const TOKEN_ROWS = [
   {
     name: "--ui-primary",
     type: "color",
-    defaultValue: "#2863fd",
-    description: "Primary brand accent",
+    defaultValue: "#ea580c",
+    description: "Primary Fox orange accent",
   },
   {
     name: "--ui-primary-hover",
     type: "color",
-    defaultValue: "#258be3",
+    defaultValue: "#c2410c",
     description: "Primary hover state",
   },
   {
     name: "--ui-primary-subtle",
     type: "color",
-    defaultValue: "rgba(40, 99, 253, 0.1)",
+    defaultValue: "rgba(234, 88, 12, 0.1)",
     description: "Subtle primary surface tint",
   },
   {
     name: "--ui-secondary",
     type: "color",
-    defaultValue: "#258be3",
-    description: "Secondary brand accent",
+    defaultValue: "#27272a",
+    description: "Secondary charcoal brand accent",
   },
   {
     name: "--ui-secondary-light",
     type: "color",
-    defaultValue: "#d4e6f6",
-    description: "Soft secondary tint",
+    defaultValue: "#ffedd5",
+    description: "Soft warm peach tint",
   },
   {
     name: "--ui-font",
@@ -78,7 +78,10 @@ export default function ThemingPage() {
       />
 
       <Card variant="flat">
-        <Card.Header title="Default Palette" description="Light-mode palette." />
+        <Card.Header
+          title="Default Palette"
+          description="Fox orange & charcoal light-mode palette."
+        />
         <Card.Body>
           <div className={styles.swatchGrid}>
             {PALETTE_SWATCHES.map((item) => (

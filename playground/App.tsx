@@ -25,12 +25,17 @@ function SidebarContent({
   return (
     <>
       <div className={styles.sidebarHeader}>
-        <Heading level={2} className={styles.sidebarTitle}>
-          Fox UI
-        </Heading>
-        <Text variant="muted" className={styles.sidebarSubtitle}>
-          @miguelraposo/fox-ui
-        </Text>
+        <div className={styles.brandRow}>
+          <img src="/fox-icon.png" alt="Fox UI" className={styles.brandLogo} />
+          <div>
+            <Heading level={2} className={styles.sidebarTitle}>
+              Fox UI
+            </Heading>
+            <Text variant="muted" className={styles.sidebarSubtitle}>
+              @miguelraposo/fox-ui
+            </Text>
+          </div>
+        </div>
       </div>
 
       <div className={styles.sidebarSearch}>
@@ -129,9 +134,12 @@ export default function App() {
           aria-label="Open menu">
           <FiMenu />
         </button>
-        <Heading level={2} className={styles.mobileTitle}>
-          Fox UI
-        </Heading>
+        <div className={styles.mobileBrand}>
+          <img src="/fox-icon.png" alt="Fox UI" className={styles.mobileLogo} />
+          <Heading level={2} className={styles.mobileTitle}>
+            Fox UI
+          </Heading>
+        </div>
       </header>
 
       <aside className={styles.sidebar}>

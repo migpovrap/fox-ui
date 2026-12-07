@@ -8,11 +8,11 @@
   --ui-border: #d1d5db;
 
   /* Brand Palette */
-  --ui-primary: #2863fd;
-  --ui-primary-hover: #258be3;
-  --ui-primary-subtle: rgba(40, 99, 253, 0.1);
-  --ui-secondary: #258be3;
-  --ui-secondary-light: #d4e6f6;
+  --ui-primary: #ea580c;
+  --ui-primary-hover: #c2410c;
+  --ui-primary-subtle: rgba(234, 88, 12, 0.1);
+  --ui-secondary: #27272a;
+  --ui-secondary-light: #ffedd5;
 
   --ui-hover: rgba(0, 0, 0, 0.05);
 
@@ -48,18 +48,18 @@
   --ui-z-tooltip: 1300;
 
   /* Semantic Feedback Colours */
-  --ui-danger: #ef4444;
-  --ui-danger-hover: #dc2626;
-  --ui-danger-subtle: rgba(239, 68, 68, 0.1);
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
+  --ui-danger-subtle: rgba(220, 38, 38, 0.1);
   --ui-success: #10b981;
   --ui-success-hover: #059669;
   --ui-success-subtle: rgba(16, 185, 129, 0.1);
-  --ui-warning: #f59e0b;
-  --ui-warning-hover: #d97706;
-  --ui-warning-subtle: rgba(245, 158, 11, 0.1);
-  --ui-info: #3b82f6;
-  --ui-info-hover: #2563eb;
-  --ui-info-subtle: rgba(59, 130, 246, 0.1);
+  --ui-warning: #eab308;
+  --ui-warning-hover: #ca8a04;
+  --ui-warning-subtle: rgba(234, 179, 8, 0.12);
+  --ui-info: #2563eb;
+  --ui-info-hover: #1d4ed8;
+  --ui-info-subtle: rgba(37, 99, 235, 0.1);
   --ui-neutral: #64748b;
   --ui-neutral-hover: #475569;
   --ui-text-on-colour: #ffffff;
@@ -71,7 +71,7 @@
   --ui-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
   --ui-shadow-popover: 0 10px 40px rgba(0, 0, 0, 0.1);
   --ui-ring-danger: 0 0 0 3px rgba(239, 68, 68, 0.2);
-  --ui-ring-primary: 0 0 0 3px rgba(40, 99, 253, 0.1);
+  --ui-ring-primary: 0 0 0 3px rgba(234, 88, 12, 0.2);
   --ui-overlay-dark: rgba(0, 0, 0, 0.2);
   --ui-shimmer-highlight: rgba(255, 255, 255, 0.15);
 }

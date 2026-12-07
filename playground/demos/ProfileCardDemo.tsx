@@ -52,7 +52,7 @@ export function ProfileCardDemo() {
           <ProfileCard
             title="Alice Silva"
             subtitle="Product Designer"
-            image={<GeometricArtwork from="#2863fd" to="#258be3" initials="AS" />}
+            image={<GeometricArtwork from="#ea580c" to="#fb923c" initials="AS" />}
             overlayActions={
               <>
                 <Button variant="ghost" size="icon" aria-label="Send email">
@@ -78,7 +78,7 @@ export function ProfileCardDemo() {
           title="Design System Core"
           identifier="@miguelraposo/fox-ui"
           badge={<Badge variant="primary">Active</Badge>}
-          image={<GeometricArtwork from="#2863fd" to="#6366f1" initials="FX" />}
+          image={<GeometricArtwork from="#ea580c" to="#c2410c" initials="FX" />}
           actions={
             <DropdownMenu align="end">
               <DropdownMenu.Trigger>

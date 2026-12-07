@@ -4,7 +4,7 @@ import { DemoCard } from "../components/DemoCard";
 import { PageHeader } from "../components/PageHeader";
 import { PropsTable } from "../components/PropsTable";
 
-const SWATCH_COLOURS = ["#2f5fe3", "#0b1f4d", "#0891b2", "#10b981", "#f59e0b", "#ef4444"];
+const SWATCH_COLOURS = ["#ea580c", "#27272a", "#2563eb", "#10b981", "#eab308", "#dc2626"];
 
 export default function ColourSwatchDemo() {
   const [selected, setSelected] = useState(SWATCH_COLOURS[0]);
@@ -19,7 +19,7 @@ export default function ColourSwatchDemo() {
       <DemoCard
         title="Selectable Swatches"
         description="Renders as a button when onClick is provided, or a span[role=img] otherwise."
-        code={`<ColourSwatch colour="#2f5fe3" active={selected === "#2f5fe3"} onClick={() => setSelected("#2f5fe3")} />`}>
+        code={`<ColourSwatch colour="#ea580c" active={selected === "#ea580c"} onClick={() => setSelected("#ea580c")} />`}>
         <Stack gap="md">
           <Stack direction="row" gap="sm" align="center" wrap>
             {SWATCH_COLOURS.map((colour) => (
@@ -40,7 +40,7 @@ export default function ColourSwatchDemo() {
       <DemoCard title="Sizes (Read-only)" description="sm, md, and lg swatch sizes.">
         <Stack direction="row" gap="md" align="center">
           {(["sm", "md", "lg"] as const).map((size) => (
-            <ColourSwatch key={size} colour="#2f5fe3" size={size} />
+            <ColourSwatch key={size} colour="#ea580c" size={size} />
           ))}
         </Stack>
       </DemoCard>

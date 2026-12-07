@@ -109,6 +109,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: "dist",
       emptyOutDir: true,
+      copyPublicDir: false,
       cssCodeSplit: true,
       lib: {
         entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),

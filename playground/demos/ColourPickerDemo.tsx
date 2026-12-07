@@ -12,7 +12,7 @@ export default function ColourPickerDemo() {
 
       <DemoCard title="Basic">
         <Stack style={{ maxWidth: "18.75rem" }}>
-          <ColourPicker default_value="#2f5fe3" labels={{ hue: "Hue", hex: "Hex colour" }} />
+          <ColourPicker default_value="#ea580c" labels={{ hue: "Hue", hex: "Hex colour" }} />
         </Stack>
       </DemoCard>
     </>
