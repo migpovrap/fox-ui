@@ -36,7 +36,6 @@
     "dev": "vite",
     "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
     "build:playground": "vite build --mode playground",
-    "preview": "vite preview",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
     "type:check": "tsc --noEmit",

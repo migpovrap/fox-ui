@@ -1,20 +1,14 @@
 # Changelog
 
-All notable changes to `@miguelraposo/fox-ui` will be documented in this file.
+## 1.0.0 (2026-12-07)
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Initial public release of `@miguelraposo/fox-ui`.
 
-## [1.0.0] - 2026-12-05
+### Features
 
-### Added
-- Standalone `@miguelraposo/fox-ui` package with RSC-safe `preserveModules` ESM build, `.d.ts` declarations, automatic per-component CSS imports, and `@layer ui` cascade wrapping.
-- `--ui-*` token palette with bundled `@fontsource-variable/rubik` typography and `--ui-z-*` scale.
-- Declarative controlled `DataTable<T>` with column filter orchestration (`multi-select`, `cascade`, `date-range`), `TableToolbar`, `TableFiltersDrawer`, and `DataTableRowAction<T>[]`.
-- Upgraded playground with Getting Started, Theming & Tokens docs, `PropsTable`, and collapsible code snippets.
-- GitHub Actions CI (`lint`, `format:check`, `type:check`, `build`, `publint`, `build:playground`), Dependabot, and Release Please automated npm publishing with provenance.
-
-### Changed
-- Standardized British English colour naming (`ColourPicker`, `ColourSwatch`, `ColourfulText`) and semantic `Badge` variants.
-- Generalized `MemberCard` into domain-agnostic `ProfileCard`.
-- Decoupled `InputDialog` via `renderControl` slot and removed `InputDateDialog`.
-- Enforced compile-time explicit `labels` and `date-fns` `Locale` props across interactive components.
+- **Form Controls & Inputs**: `Button`, `Input`, `DateInput`, `HourInput`, `Textarea`, `Select`, `MultiSelect`, `SearchInput`, `Checkbox`, `Radio`, `RadioGroup`, `ToggleSwitch`, `ColourPicker`, `ColourSwatch`, `Field`, `Calendar`, and `TimePicker`.
+- **Layout & Data Display**: `Container`, `Stack`, `Card`, `Divider`, `Tabs`, `Accordion`, `BentoGrid`, `Carousel`, `PageIndicator`, `Badge`, `Avatar`, `Heading`, `Text`, `ColourfulText`, `Timeline`, `ProfileCard`, `DetailCard`, and `SelectableCard`.
+- **Tables**: `Table` primitives, `TableToolbar`, `TableFilterMultiSelect`, `TableFilterCascade`, `TableFilterDate`, `TableFiltersDrawer`, and controlled `DataTable` with declarative column filters, sorting, row selection, and `rowActions` menu/context-menu support.
+- **Overlays & Feedback**: `Modal`, `Drawer`, `Popover`, `Tooltip`, `ConfirmDialog`, `InputDialog` (with `renderControl` slot), `DropdownMenu`, `ContextMenu`, `FloatingActionBar`, `Alert`, `Spinner`, `Skeleton`, `Progress`, and `EmptyState`.
+- **Utilities & Hooks**: `cn`, `useMergedRef`, `useControllableState`, `useKeyboardShortcut`, and `useRequiredValidation`.
+- **Theming & Packaging**: Pure `--ui-*` CSS custom properties wrapped in `@layer ui`, bundled `@fontsource-variable/rubik` typography, automatic per-component CSS imports (plus optional `./styles.css` and `./tokens.css`), RSC-safe `preserveModules` ESM build, and compile-time required `labels` / `Locale` props.
