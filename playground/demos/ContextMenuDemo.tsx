@@ -23,27 +23,27 @@ interface SampleRow {
   id: string;
   name: string;
   type: string;
-  status: "Ativo" | "Terminado" | "Rascunho";
+  status: "Active" | "Completed" | "Draft";
   votes: number;
 }
 
 const SAMPLE_ROWS: SampleRow[] = [
   {
     id: "1",
-    name: "Eleição Direção 2026/2027",
-    type: "Órgãos Sociais",
-    status: "Ativo",
+    name: "Q4 Roadmap Vote",
+    type: "Planning",
+    status: "Active",
     votes: 342,
   },
   {
     id: "2",
-    name: "Votação Regulamento RCM",
-    type: "Regulamento",
-    status: "Terminado",
+    name: "API v2 Spec Review",
+    type: "Engineering",
+    status: "Completed",
     votes: 128,
   },
-  { id: "3", name: "Aprovação Orçamento Anual", type: "Financeiro", status: "Rascunho", votes: 0 },
-  { id: "4", name: "Escolha Tema Semana Informática", type: "Geral", status: "Ativo", votes: 512 },
+  { id: "3", name: "Annual Budget Approval", type: "Finance", status: "Draft", votes: 0 },
+  { id: "4", name: "Design System Summit", type: "General", status: "Active", votes: 512 },
 ];
 
 export const ContextMenuDemo = () => {
@@ -54,29 +54,29 @@ export const ContextMenuDemo = () => {
     Alert.info(action, { closeLabel: "Close" });
   };
 
-  useKeyboardShortcut("Mod+E", () => handleAction("Atalho de teclado acionado: ⌘E (Editar)"));
-  useKeyboardShortcut("Mod+D", () => handleAction("Atalho de teclado acionado: ⌘D (Duplicar)"));
+  useKeyboardShortcut("Mod+E", () => handleAction("Keyboard shortcut: ⌘E (Edit)"));
+  useKeyboardShortcut("Mod+D", () => handleAction("Keyboard shortcut: ⌘D (Duplicate)"));
 
   const columns: ColumnDef<SampleRow>[] = [
     {
       id: "name",
-      header: "Sessão de Voto",
+      header: "Session",
       cell: (row) => <strong>{row.name}</strong>,
     },
     {
       id: "type",
-      header: "Tipo",
+      header: "Category",
       cell: (row) => row.type,
     },
     {
       id: "status",
-      header: "Estado",
+      header: "Status",
       cell: (row) => (
         <Badge
           variant={
-            row.status === "Ativo"
+            row.status === "Active"
               ? "primary"
-              : row.status === "Terminado"
+              : row.status === "Completed"
                 ? "secondary"
                 : "outline"
           }>
@@ -86,8 +86,8 @@ export const ContextMenuDemo = () => {
     },
     {
       id: "votes",
-      header: "Votos",
-      cell: (row) => `${row.votes} votos`,
+      header: "Votes",
+      cell: (row) => `${row.votes} votes`,
       align: "end",
     },
   ];
@@ -108,7 +108,7 @@ export const ContextMenuDemo = () => {
             border: "1px solid var(--ui-border)",
           }}>
           <Text size="sm" style={{ margin: 0 }}>
-            <strong>Última ação:</strong> {lastAction}
+            <strong>Last action:</strong> {lastAction}
           </Text>
         </div>
       )}
@@ -124,27 +124,27 @@ export const ContextMenuDemo = () => {
               <ContextMenu.Item
                 icon={<FiEdit2 />}
                 shortcut="⌘E"
-                onClick={() => handleAction("Editar item selecionado")}>
-                Editar
+                onClick={() => handleAction("Edit selected item")}>
+                Edit
               </ContextMenu.Item>
               <ContextMenu.Item
                 icon={<FiCopy />}
                 shortcut="⌘D"
-                onClick={() => handleAction("Duplicar item selecionado")}>
-                Duplicar
+                onClick={() => handleAction("Duplicate selected item")}>
+                Duplicate
               </ContextMenu.Item>
               <ContextMenu.Item
                 icon={<FiExternalLink />}
-                onClick={() => handleAction("Abrir numa nova aba")}>
-                Abrir numa nova aba
+                onClick={() => handleAction("Open in new tab")}>
+                Open in new tab
               </ContextMenu.Item>
               <ContextMenu.Divider />
               <ContextMenu.Item
                 destructive
                 icon={<FiTrash2 />}
                 shortcut="⌫"
-                onClick={() => handleAction("Eliminar item selecionado")}>
-                Eliminar
+                onClick={() => handleAction("Delete selected item")}>
+                Delete
               </ContextMenu.Item>
             </>
           }>
@@ -159,10 +159,10 @@ export const ContextMenuDemo = () => {
               userSelect: "none",
             }}>
             <Text style={{ margin: 0, fontWeight: 500 }}>
-              Clica com o botão direito aqui (ou prime continuamente no telemóvel)
+              Right-click here (or long-press on touch devices)
             </Text>
             <Text variant="muted" size="sm" style={{ margin: "0.5rem 0 0" }}>
-              Posiciona o menu popover exatamente nas coordenadas do rato.
+              Positions the popover menu at the exact pointer coordinates.
             </Text>
           </div>
         </ContextMenu>

@@ -11,36 +11,36 @@ interface AccordionItemData {
 const SINGLE_ACCORDION_ITEMS: AccordionItemData[] = [
   {
     value: "item-1",
-    trigger: "O que é o NEIIST?",
+    trigger: "What is Fox UI?",
     content:
-      "O Núcleo de Estudantes de Informática do Instituto Superior Técnico representa os estudantes de LEIC e MEIC.",
+      "Fox UI is a standalone React 19 component library built with CSS Modules and CSS custom properties.",
   },
   {
     value: "item-2",
-    trigger: "Como me posso tornar sócio?",
+    trigger: "How do I customize the theme?",
     content:
-      "Podes inscrever-te diretamente na nossa plataforma online ou presencialmente na sala do núcleo no Taguspark ou Alameda.",
+      "Override any --ui-* CSS variable in your unlayered globals.css — @layer ui guarantees your overrides win.",
   },
   {
     value: "item-3",
-    trigger: "Quais as vantagens de ser sócio?",
+    trigger: "Does it support React Server Components?",
     content:
-      "Descontos em merchandising, acesso prioritário a workshops e eventos de recrutamento, e impressão gratuita.",
+      "Yes. Pure presentational primitives emit zero 'use client' directives so they render directly on the server.",
   },
 ];
 
 const MULTIPLE_ACCORDION_ITEMS: AccordionItemData[] = [
   {
     value: "m-1",
-    trigger: "Iniciativas e Hackathons",
+    trigger: "Accessible Keyboard Navigation",
     content:
-      "Organizamos eventos anuais como o HackIST, workshops técnicos e sessões de esclarecimento com empresas parceiras.",
+      "Built on native details/summary semantics with smooth CSS Grid row height transitions.",
   },
   {
     value: "m-2",
-    trigger: "Departamentos do Núcleo",
+    trigger: "Zero Runtime CSS-in-JS",
     content:
-      "Direção, Departamento Pedagógico, Departamento de Informática, Departamento de Imagem e Comunicação, e Relações Externas.",
+      "Styles are compiled to static CSS Modules wrapped in @layer ui for predictable cascade order.",
   },
 ];
 

@@ -1,23 +1,23 @@
 :root {
   /* Surfaces & Neutrals */
-  --ui-bg: #f5f6fa;
+  --ui-bg: #f2f2f7;
   --ui-surface: #ffffff;
-  --ui-bg-hover: #eaedf5;
-  --ui-fg: #181c24;
-  --ui-fg-light: #5c6475;
-  --ui-border: #d5dbe5;
+  --ui-bg-hover: #e7e7ee;
+  --ui-fg: #333333;
+  --ui-fg-light: #7b7b8b;
+  --ui-border: #d1d5db;
 
   /* Brand Palette */
-  --ui-primary: #2f5fe3;
-  --ui-primary-hover: #2450c4;
-  --ui-primary-subtle: rgba(47, 95, 227, 0.1);
-  --ui-secondary: #0b1f4d;
-  --ui-secondary-light: #e3e9f7;
+  --ui-primary: #2863fd;
+  --ui-primary-hover: #258be3;
+  --ui-primary-subtle: rgba(40, 99, 253, 0.1);
+  --ui-secondary: #258be3;
+  --ui-secondary-light: #d4e6f6;
 
-  --ui-hover: rgba(15, 23, 42, 0.05);
+  --ui-hover: rgba(0, 0, 0, 0.05);
 
   /* Typography */
-  --ui-font: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --ui-font: "Rubik Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ui-font-weight-regular: 400;
   --ui-font-weight-medium: 500;
   --ui-font-weight-semibold: 600;
@@ -57,23 +57,23 @@
   --ui-warning: #f59e0b;
   --ui-warning-hover: #d97706;
   --ui-warning-subtle: rgba(245, 158, 11, 0.1);
-  --ui-info: #0891b2;
-  --ui-info-hover: #0e7490;
-  --ui-info-subtle: rgba(8, 145, 178, 0.1);
+  --ui-info: #3b82f6;
+  --ui-info-hover: #2563eb;
+  --ui-info-subtle: rgba(59, 130, 246, 0.1);
   --ui-neutral: #64748b;
   --ui-neutral-hover: #475569;
   --ui-text-on-colour: #ffffff;
 
   /* Overlays, Shadows & Rings */
-  --ui-backdrop: rgba(11, 31, 77, 0.45);
-  --ui-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --ui-shadow-md: 0 3px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
-  --ui-shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.16);
-  --ui-shadow-popover: 0 10px 40px rgba(15, 23, 42, 0.12);
+  --ui-backdrop: rgba(0, 0, 0, 0.5);
+  --ui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --ui-shadow-md: 0 3px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --ui-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.2);
+  --ui-shadow-popover: 0 10px 40px rgba(0, 0, 0, 0.1);
   --ui-ring-danger: 0 0 0 3px rgba(239, 68, 68, 0.2);
-  --ui-ring-primary: 0 0 0 3px rgba(47, 95, 227, 0.2);
-  --ui-overlay-dark: rgba(11, 31, 77, 0.2);
-  --ui-shimmer-highlight: rgba(255, 255, 255, 0.18);
+  --ui-ring-primary: 0 0 0 3px rgba(40, 99, 253, 0.1);
+  --ui-overlay-dark: rgba(0, 0, 0, 0.2);
+  --ui-shimmer-highlight: rgba(255, 255, 255, 0.15);
 }
 
 /* Fox UI Scrollbar */

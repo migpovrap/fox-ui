@@ -12,23 +12,22 @@ interface OptionItem {
 
 const SINGLE_OPTIONS: OptionItem[] = [
   {
-    id: "lista-a",
-    title: "Lista A",
+    id: "plan-a",
+    title: "Track A",
     description:
-      "Por um futuro de inovação e proximidade com a comunidade académica. Inclui plano de requalificação de salas de estudo e novas parcerias empresariais.",
+      "Focus on developer experience, automated tooling, and rapid iteration across core packages.",
     hasDetails: true,
   },
   {
-    id: "lista-b",
-    title: "Lista B",
-    description:
-      "Foco na representação estudantil, novos projetos e workshops técnicos. Proposta de ciclos de formação contínua em engenharia e ciência.",
+    id: "plan-b",
+    title: "Track B",
+    description: "Focus on visual polish, accessibility audits, and comprehensive documentation.",
     hasDetails: true,
   },
   {
-    id: "branco",
-    title: "Voto em Branco",
-    description: "Abstenção formal e voto em branco.",
+    id: "abstain",
+    title: "Skip",
+    description: "No preference for this cycle.",
     hasDetails: false,
   },
 ];
@@ -36,34 +35,32 @@ const SINGLE_OPTIONS: OptionItem[] = [
 const MULTI_OPTIONS: OptionItem[] = [
   {
     id: "opt-1",
-    title: "Opção 1",
-    description:
-      "Alargamento do horário de funcionamento do polo de estudos 24h durante épocas de exames com reforço de segurança.",
+    title: "Option 1",
+    description: "Expand automated CI checks with visual regression snapshots.",
     hasDetails: true,
   },
   {
     id: "opt-2",
-    title: "Opção 2",
-    description: "Criação de novos núcleos temáticos para inteligência artificial.",
+    title: "Option 2",
+    description: "Add new interactive chart and visualization primitives.",
     hasDetails: false,
   },
   {
     id: "opt-3",
-    title: "Opção 3",
-    description:
-      "Organização de maratona de programação anual aberta ao campus com mentoria de empresas parceiras.",
+    title: "Option 3",
+    description: "Host quarterly design system workshops with external contributors.",
     hasDetails: true,
   },
   {
     id: "opt-4",
-    title: "Opção 4",
-    description: "Aquisição de novo equipamento para o laboratório de eletrónica.",
+    title: "Option 4",
+    description: "Upgrade playground search with fuzzy matching.",
     hasDetails: false,
   },
 ];
 
 export const SelectableCardDemo = () => {
-  const [singleSelected, setSingleSelected] = useState<string>("lista-a");
+  const [singleSelected, setSingleSelected] = useState<string>("plan-a");
   const [multiSelected, setMultiSelected] = useState<string[]>(["opt-1", "opt-2"]);
   const [modalOption, setModalOption] = useState<{
     item: OptionItem;
@@ -136,13 +133,13 @@ export const SelectableCardDemo = () => {
         <Stack gap="md">
           <div style={{ display: "flex", gap: "0.5rem" }}>
             <Button size="sm" variant="outline" onClick={() => setMultiSelected([])}>
-              Desmarcar Todos
+              Clear All
             </Button>
             <Button
               size="sm"
               variant="outline"
               onClick={() => setMultiSelected(MULTI_OPTIONS.map((o) => o.id))}>
-              Selecionar Todos
+              Select All
             </Button>
           </div>
 
@@ -161,9 +158,9 @@ export const SelectableCardDemo = () => {
                   multiple
                   selected={isSelected}
                   hasDetails={option.hasDetails}
-                  detailsLabel="Ver detalhes"
-                  selectedLabel="Remover"
-                  unselectedLabel="Selecionar"
+                  detailsLabel="View details"
+                  selectedLabel="Remove"
+                  unselectedLabel="Select"
                   onClick={() => handleMultiClick(option)}
                   title={option.title}
                   media={
@@ -193,8 +190,8 @@ export const SelectableCardDemo = () => {
             {modalOption.mode === "single" ? (
               <SelectableCard.Action
                 selected={singleSelected === modalOption.item.id}
-                selectedLabel="Manter Voto"
-                unselectedLabel="Votar"
+                selectedLabel="Keep Choice"
+                unselectedLabel="Select"
                 onClick={() => {
                   setSingleSelected(modalOption.item.id);
                   setModalOption(null);
@@ -203,8 +200,8 @@ export const SelectableCardDemo = () => {
             ) : (
               <SelectableCard.Action
                 selected={multiSelected.includes(modalOption.item.id)}
-                selectedLabel="Remover"
-                unselectedLabel="Selecionar"
+                selectedLabel="Remove"
+                unselectedLabel="Select"
                 onClick={() => {
                   toggleMulti(modalOption.item.id);
                   setModalOption(null);

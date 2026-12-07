@@ -86,23 +86,23 @@ export const SpinnerDemo = () => {
             label="Payment status"
             title={
               cardState === "loading"
-                ? "A processar pagamento..."
+                ? "Processing payment..."
                 : cardState === "success"
-                  ? "Pagamento Concluído!"
-                  : "Erro no Pagamento"
+                  ? "Payment Complete!"
+                  : "Payment Failed"
             }
             subtitle={
               cardState === "loading"
-                ? "Por favor aguarde a confirmação dos detalhes."
+                ? "Please wait while we confirm the details."
                 : cardState === "success"
-                  ? "A tua encomenda foi processada com sucesso."
-                  : "Não foi possível processar a transação. Por favor tenta novamente."
+                  ? "Your order has been processed successfully."
+                  : "Unable to process transaction. Please try again."
             }
             actionLabel={
               cardState === "success"
-                ? "Voltar ao Início"
+                ? "Back to Home"
                 : cardState === "error"
-                  ? "Tentar Novamente"
+                  ? "Try Again"
                   : undefined
             }
             onAction={() => {}}
@@ -124,7 +124,7 @@ export const SpinnerDemo = () => {
             onClick={() => setCardState("error")}>
             Error
           </Button>
-          <Button onClick={() => setCardState(cycleState)}>Alternar Estado ({cardState})</Button>
+          <Button onClick={() => setCardState(cycleState)}>Cycle State ({cardState})</Button>
         </Stack>
       </DemoCard>
     </>

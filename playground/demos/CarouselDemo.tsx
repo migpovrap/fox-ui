@@ -6,52 +6,49 @@ import { FiArrowRight, FiCalendar, FiExternalLink } from "react-icons/fi";
 
 const ACTIVITIES = [
   {
-    id: "sweats",
-    title: "Sweats EIC",
+    id: "design-tokens",
+    title: "Design Tokens",
     description:
-      "E o que achas de teres uma sweat com o nome do teu curso? O NEIIST dá-te a oportunidade de teres a sweat do melhor curso!",
+      "Pure --ui-* CSS custom properties wrapped in @layer ui for effortless brand theming.",
   },
   {
-    id: "layout",
-    title: "Concurso de Layout de Sweats",
-    description:
-      "Liberta a tua criatividade e desenha o próximo layout oficial das sweats de Engenharia Informática e de Computadores.",
+    id: "data-table",
+    title: "Declarative DataTable",
+    description: "Controlled table with column filters, sorting, row selection, and context menus.",
   },
   {
-    id: "churrasco",
-    title: "Churrasco EIC",
+    id: "rsc-ready",
+    title: "React Server Components",
     description:
-      "Traz os teus amigos para uma tarde de convívio, matraquilhos e comida no campus para começar o semestre.",
+      "Presentational primitives ship without client directives for zero-overhead server rendering.",
   },
   {
-    id: "esports",
-    title: "E-Sports Tournament",
-    description:
-      "Compete com a tua equipa nos torneios universitários de gaming organizados pelo núcleo.",
+    id: "accessibility",
+    title: "Keyboard & Touch Ready",
+    description: "Full keyboard navigation, focus-visible rings, and responsive mobile drawers.",
   },
   {
-    id: "aoc",
-    title: "Advent of Code",
+    id: "type-safe",
+    title: "Strict TypeScript i18n",
     description:
-      "Desafios diários de programação em dezembro com leaderboard exclusiva para Informática do Técnico.",
+      "Compile-time label props ensure every interactive control has explicit translations.",
   },
 ];
 
 const FEATURE_HIGHLIGHTS = [
   {
-    id: "neiist-hackthon",
-    badge: <Badge variant="primary">Annual Event</Badge>,
-    subtitle: "Hackthon",
-    title: "Solidarity Hackthon",
+    id: "annual-release",
+    badge: <Badge variant="primary">v1.0 Release</Badge>,
+    subtitle: "Architecture",
+    title: "Standalone Component Suite",
     description: (
       <>
         <Text variant="muted">
-          Annual technology hackaton geared twoards the development of sulutions to support local
-          ONG.
+          Modular React 19 primitives engineered with CSS Modules and zero Tailwind runtime.
         </Text>
         <Text variant="muted">
-          Explore the full schedule on the <a href="#sinfo-schedule">conference schedule</a> or
-          review <a href="#sinfo-partners">partner opportunities</a> for next edition.
+          Explore the <a href="#getting-started">getting started guide</a> or review{" "}
+          <a href="#theming">token overrides</a> for your app.
         </Text>
       </>
     ),
@@ -89,17 +86,17 @@ const FEATURE_HIGHLIGHTS = [
   {
     id: "merch",
     badge: <Badge variant="info">Store</Badge>,
-    subtitle: "Course Identity",
-    title: "Official EIC Sweats & Merch",
+    subtitle: "Brand Kit",
+    title: "Custom Themes & Presets",
     description: (
       <>
         <Text variant="muted">
-          Every academic year students submit and vote on new course sweater designs, hoodies, and
-          limited-run accessories available in our online shop.
+          Override primary, secondary, surface, and radius tokens in seconds with clean CSS
+          variables.
         </Text>
         <Text variant="muted">
-          Check current stock in the <a href="#shop-catalog">shop catalog</a> or read sizing tips in
-          our <a href="#size-guide">size guide</a>.
+          Check the <a href="#theming">theming guide</a> or inspect{" "}
+          <a href="#getting-started">installation steps</a>.
         </Text>
       </>
     ),

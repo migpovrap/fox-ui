@@ -26,8 +26,8 @@ const DEMO_FIELDS: FieldItemConfig[] = [
 ];
 
 const CAMPUS_OPTIONS = [
-  { label: "Alameda", value: "alameda" },
-  { label: "Taguspark", value: "taguspark" },
+  { label: "North Office", value: "north" },
+  { label: "South Office", value: "south" },
 ];
 
 const PREFERENCE_OPTIONS = [
@@ -60,12 +60,12 @@ export default function FieldDemo() {
 
       <DemoCard title="With Select">
         <Stack gap="lg" style={{ maxWidth: "25rem" }}>
-          <Field label="Campus" required description="Required selection.">
+          <Field label="Office" required description="Required selection.">
             <Select
               options={CAMPUS_OPTIONS}
               value={campus}
               onChange={setCampus}
-              placeholder="Select a campus"
+              placeholder="Select an office"
               closeLabel="Close"
             />
           </Field>

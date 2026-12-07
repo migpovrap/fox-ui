@@ -13,27 +13,27 @@ import {
 const CANDIDATES = [
   {
     id: "1",
-    title: "Candidato A",
-    role: "Presidência",
-    description: "Propostas para melhoria de infraestruturas e representação estudantil.",
+    title: "Option A",
+    role: "Product Lead",
+    description: "Roadmap prioritization, customer discovery, and release planning.",
   },
   {
     id: "2",
-    title: "Candidato B",
-    role: "Vice-Presidência",
-    description: "Coordenação pedagógica e ligação com docentes e conselho diretivo.",
+    title: "Option B",
+    role: "Engineering Lead",
+    description: "Architecture decisions, code quality, and infrastructure reliability.",
   },
   {
     id: "3",
-    title: "Candidato C",
-    role: "Tesouraria",
-    description: "Gestão orçamental transparente e apoio financeiro aos projetos autónomos.",
+    title: "Option C",
+    role: "Design Lead",
+    description: "Design tokens, accessibility standards, and component ergonomics.",
   },
   {
     id: "4",
-    title: "Candidato D",
-    role: "Vogal de Comunicação",
-    description: "Dinamização das redes sociais, eventos e presença digital do núcleo.",
+    title: "Option D",
+    role: "Operations Lead",
+    description: "Documentation, community outreach, and release automation.",
   },
 ];
 
@@ -59,7 +59,7 @@ export const FloatingActionBarDemo = () => {
 
       <DemoCard
         title="Floating Action Bar"
-        description="Sticky bottom pill toolbar matching the voting grid layout. Clica nas opções abaixo para adicionar escolhas e interagir com a barra flutuante.">
+        description="Sticky bottom pill toolbar. Click cards below to select items and interact with the floating bar.">
         <Stack gap="md">
           <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
             <Button
@@ -67,19 +67,19 @@ export const FloatingActionBarDemo = () => {
               variant="outline"
               onClick={() => setSelectedIds([])}
               disabled={selectedIds.length === 0}>
-              Limpar Seleção
+              Clear Selection
             </Button>
             <Button
               size="sm"
               variant="outline"
               onClick={() => setSelectedIds(CANDIDATES.map((c) => c.id))}
               disabled={selectedIds.length === CANDIDATES.length}>
-              Selecionar Todos
+              Select All
             </Button>
             <Text variant="muted" size="sm" style={{ margin: 0, marginInlineStart: "auto" }}>
               {selectedIds.length === 0
-                ? "Nenhuma opção selecionada (barra oculta)"
-                : `${selectedIds.length} de ${CANDIDATES.length} selecionadas`}
+                ? "No items selected (bar hidden)"
+                : `${selectedIds.length} of ${CANDIDATES.length} selected`}
             </Text>
           </div>
 
@@ -97,7 +97,7 @@ export const FloatingActionBarDemo = () => {
                   key={candidate.id}
                   multiple
                   selected={isSelected}
-                  overlayText={isSelected ? "Remover" : "Selecionar"}
+                  overlayText={isSelected ? "Remove" : "Select"}
                   onClick={() => toggleSelect(candidate.id)}
                   title={candidate.title}
                   media={

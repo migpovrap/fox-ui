@@ -3,7 +3,7 @@ import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
 import { Divider, Button, Stack } from "@miguelraposo/fox-ui";
 
-const BREADCRUMB_ITEMS = ["Início", "Atividades", "Sócios"];
+const BREADCRUMB_ITEMS = ["Home", "Projects", "Settings"];
 
 export const DividerDemo = () => {
   return (
@@ -18,11 +18,11 @@ export const DividerDemo = () => {
         description="Clean separators with optional middle text label.">
         <Stack style={{ maxWidth: 400 }}>
           <Button fullWidth variant="solid" color="primary">
-            Entrar com Fénix Edu
+            Continue with SSO
           </Button>
-          <Divider label="OU" />
+          <Divider label="OR" />
           <Button fullWidth variant="outline">
-            Entrar com Email e Palavra-passe
+            Sign in with Email and Password
           </Button>
         </Stack>
       </DemoCard>

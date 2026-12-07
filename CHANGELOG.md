@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - Standalone `@miguelraposo/fox-ui` package with RSC-safe `preserveModules` ESM build, `.d.ts` declarations, automatic per-component CSS imports, and `@layer ui` cascade wrapping.
-- Cobalt & navy `--ui-*` token palette with bundled `@fontsource-variable/plus-jakarta-sans` typography and `--ui-z-*` scale.
+- `--ui-*` token palette with bundled `@fontsource-variable/rubik` typography and `--ui-z-*` scale.
 - Declarative controlled `DataTable<T>` with column filter orchestration (`multi-select`, `cascade`, `date-range`), `TableToolbar`, `TableFiltersDrawer`, and `DataTableRowAction<T>[]`.
 - Upgraded playground with Getting Started, Theming & Tokens docs, `PropsTable`, and collapsible code snippets.
 - GitHub Actions CI (`lint`, `format:check`, `type:check`, `build`, `publint`, `build:playground`), Dependabot, and Release Please automated npm publishing with provenance.

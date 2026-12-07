@@ -81,7 +81,7 @@ export const PopoverDemo = () => {
             variant="solid"
             color="primary"
             onClick={() => setBasicOpen((prev) => !prev)}>
-            {basicOpen ? "Fechar Popover" : "Abrir Popover"}
+            {basicOpen ? "Close Popover" : "Open Popover"}
           </Button>
 
           <Popover
@@ -94,15 +94,15 @@ export const PopoverDemo = () => {
             <div style={{ padding: "1.25rem" }}>
               <Stack gap="sm">
                 <Heading level={4} style={{ margin: 0 }}>
-                  Dica Rápida
+                  Quick Tip
                 </Heading>
                 <Text variant="muted" style={{ margin: 0, fontSize: "0.875rem" }}>
-                  Os popovers adaptam-se dinamicamente ao ecrã: em ecrãs móveis transformam-se
-                  automaticamente numa gaveta inferior.
+                  Popovers adapt dynamically to screen size: on mobile viewports they render inside
+                  a modal dialog.
                 </Text>
                 <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "0.5rem" }}>
                   <Button size="sm" variant="outline" onClick={() => setBasicOpen(false)}>
-                    Entendido
+                    Got it
                   </Button>
                 </div>
               </Stack>
@@ -129,7 +129,7 @@ export const PopoverDemo = () => {
             ref={formAnchorRef}
             variant="outline"
             onClick={() => setFormOpen((prev) => !prev)}>
-            Adicionar Etiqueta{" "}
+            Add Tag{" "}
             {tag && (
               <Badge variant="primary" size="sm" style={{ marginLeft: "0.5rem" }}>
                 {tag}
@@ -147,23 +147,23 @@ export const PopoverDemo = () => {
             <div style={{ padding: "1.25rem" }}>
               <Stack gap="sm">
                 <Heading level={4} style={{ margin: 0 }}>
-                  Nova Etiqueta
+                  New Tag
                 </Heading>
                 <Input
-                  placeholder="Ex: Urgente"
+                  placeholder="e.g. Urgent"
                   value={tag}
                   onChange={(e) => setTag(e.target.value)}
                 />
                 <Stack direction="row" gap="sm" justify="end" style={{ marginTop: "0.5rem" }}>
                   <Button size="sm" variant="ghost" onClick={() => setFormOpen(false)}>
-                    Cancelar
+                    Cancel
                   </Button>
                   <Button
                     size="sm"
                     variant="solid"
                     color="primary"
                     onClick={() => setFormOpen(false)}>
-                    Guardar
+                    Save
                   </Button>
                 </Stack>
               </Stack>

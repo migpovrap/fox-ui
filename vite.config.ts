@@ -74,7 +74,7 @@ const EXTERNAL_PACKAGES = [
   /^react-day-picker($|\/)/,
   /^react-icons($|\/)/,
   /^sonner($|\/)/,
-  /^@fontsource-variable\/plus-jakarta-sans($|\/)/,
+  /^@fontsource-variable\/rubik($|\/)/,
 ];
 
 export default defineConfig(({ mode }) => {

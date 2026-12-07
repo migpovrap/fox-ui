@@ -3,20 +3,20 @@ import { PageHeader } from "../components/PageHeader";
 import { DemoCard } from "../components/DemoCard";
 import { Radio, RadioGroup } from "@miguelraposo/fox-ui";
 
-const CAMPUSES: Array<{
+const PLANS: Array<{
   value: string;
   label: string;
   description: string;
 }> = [
   {
-    value: "alameda",
-    label: "Campus Alameda",
-    description: "Pavilhão de Informática III",
+    value: "starter",
+    label: "Starter Plan",
+    description: "Everything you need for small projects",
   },
   {
-    value: "taguspark",
-    label: "Campus Taguspark",
-    description: "Edifício de Apoio às Aulas",
+    value: "pro",
+    label: "Pro Plan",
+    description: "Advanced analytics and team collaboration",
   },
 ];
 
@@ -24,14 +24,14 @@ const PAYMENT_METHODS: Array<{
   value: string;
   label: string;
 }> = [
-  { value: "mbway", label: "MB WAY" },
-  { value: "multibanco", label: "Referência Multibanco" },
-  { value: "numerario", label: "Numerário (Na Sala)" },
+  { value: "card", label: "Credit Card" },
+  { value: "transfer", label: "Bank Transfer" },
+  { value: "invoice", label: "Monthly Invoice" },
 ];
 
 export const RadioDemo = () => {
-  const [selectedCampus, setSelectedCampus] = useState("alameda");
-  const [paymentMethod, setPaymentMethod] = useState("mbway");
+  const [selectedPlan, setSelectedPlan] = useState("starter");
+  const [paymentMethod, setPaymentMethod] = useState("card");
 
   return (
     <>
@@ -43,11 +43,8 @@ export const RadioDemo = () => {
       <DemoCard
         title="Radio Group (Column)"
         description="Controlled radio selection with descriptive subtitles.">
-        <RadioGroup
-          label="Seleciona o teu Campus Principal"
-          value={selectedCampus}
-          onChange={setSelectedCampus}>
-          {CAMPUSES.map(({ value, label, description }) => (
+        <RadioGroup label="Select your Plan" value={selectedPlan} onChange={setSelectedPlan}>
+          {PLANS.map(({ value, label, description }) => (
             <Radio key={value} value={value} label={label} description={description} />
           ))}
         </RadioGroup>
@@ -56,7 +53,7 @@ export const RadioDemo = () => {
       <DemoCard title="Radio Group (Row)" description="Horizontal layout for compact forms.">
         <RadioGroup
           direction="row"
-          label="Método de Pagamento"
+          label="Payment Method"
           value={paymentMethod}
           onChange={setPaymentMethod}>
           {PAYMENT_METHODS.map(({ value, label }) => (

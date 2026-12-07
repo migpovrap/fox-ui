@@ -1,5 +1,5 @@
 // Typography & Tokens
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/rubik";
 import "./tokens/tokens.css";
 
 // Utils

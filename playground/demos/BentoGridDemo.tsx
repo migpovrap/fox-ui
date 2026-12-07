@@ -35,8 +35,8 @@ const BENTO_ITEMS = [
     title: "Technical Workshops",
     description: (
       <Text size="sm" variant="muted">
-        Hands-on sessions covering Python, C, Rust, and systems engineering across{" "}
-        <a href="#workshops-alameda">Alameda</a> and <a href="#workshops-tagus">Taguspark</a>.
+        Hands-on sessions covering TypeScript, Rust, and systems engineering across{" "}
+        <a href="#workshops-north">North</a> and <a href="#workshops-remote">Remote</a> tracks.
       </Text>
     ),
     actions: (
@@ -47,10 +47,10 @@ const BENTO_ITEMS = [
   },
   {
     id: "item-3",
-    title: "Merch & Sweats",
+    title: "Merch & Apparel",
     description: (
       <Text size="sm" variant="muted">
-        Official EIC sweaters, hoodies, and limited student-designed editions in the{" "}
+        Custom team sweaters, hoodies, and limited-edition accessories in the{" "}
         <a href="#shop-merch">online store</a>.
       </Text>
     ),

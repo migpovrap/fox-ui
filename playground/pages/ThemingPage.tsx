@@ -4,55 +4,55 @@ import { PropsTable } from "../components/PropsTable";
 import styles from "./DocsPage.module.css";
 
 const PALETTE_SWATCHES = [
-  { token: "--ui-primary", value: "#2f5fe3" },
-  { token: "--ui-primary-hover", value: "#2450c4" },
-  { token: "--ui-secondary", value: "#0b1f4d" },
-  { token: "--ui-secondary-light", value: "#e3e9f7" },
-  { token: "--ui-info", value: "#0891b2" },
+  { token: "--ui-primary", value: "#2863fd" },
+  { token: "--ui-primary-hover", value: "#258be3" },
+  { token: "--ui-secondary", value: "#258be3" },
+  { token: "--ui-secondary-light", value: "#d4e6f6" },
+  { token: "--ui-info", value: "#3b82f6" },
   { token: "--ui-success", value: "#10b981" },
   { token: "--ui-warning", value: "#f59e0b" },
   { token: "--ui-danger", value: "#ef4444" },
   { token: "--ui-neutral", value: "#64748b" },
-  { token: "--ui-bg", value: "#f5f6fa" },
+  { token: "--ui-bg", value: "#f2f2f7" },
   { token: "--ui-surface", value: "#ffffff" },
-  { token: "--ui-fg", value: "#181c24" },
+  { token: "--ui-fg", value: "#333333" },
 ];
 
 const TOKEN_ROWS = [
   {
     name: "--ui-primary",
     type: "color",
-    defaultValue: "#2f5fe3",
+    defaultValue: "#2863fd",
     description: "Primary brand accent",
   },
   {
     name: "--ui-primary-hover",
     type: "color",
-    defaultValue: "#2450c4",
+    defaultValue: "#258be3",
     description: "Primary hover state",
   },
   {
     name: "--ui-primary-subtle",
     type: "color",
-    defaultValue: "rgba(47, 95, 227, 0.1)",
+    defaultValue: "rgba(40, 99, 253, 0.1)",
     description: "Subtle primary surface tint",
   },
   {
     name: "--ui-secondary",
     type: "color",
-    defaultValue: "#0b1f4d",
-    description: "Secondary navy brand accent",
+    defaultValue: "#258be3",
+    description: "Secondary brand accent",
   },
   {
     name: "--ui-secondary-light",
     type: "color",
-    defaultValue: "#e3e9f7",
+    defaultValue: "#d4e6f6",
     description: "Soft secondary tint",
   },
   {
     name: "--ui-font",
     type: "font-family",
-    defaultValue: '"Plus Jakarta Sans Variable", system-ui, sans-serif',
+    defaultValue: '"Rubik Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif',
     description: "Default library font stack",
   },
   {
@@ -78,7 +78,7 @@ export default function ThemingPage() {
       />
 
       <Card variant="flat">
-        <Card.Header title="Default Palette" description="Cobalt & navy light-mode palette." />
+        <Card.Header title="Default Palette" description="Light-mode palette." />
         <Card.Body>
           <div className={styles.swatchGrid}>
             {PALETTE_SWATCHES.map((item) => (

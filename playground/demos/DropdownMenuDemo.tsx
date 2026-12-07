@@ -14,18 +14,18 @@ interface MenuItemConfig {
 }
 
 const PRIMARY_MENU_ITEMS: MenuItemConfig[] = [
-  { id: "edit", icon: <FiEdit2 />, label: "Editar Perfil" },
-  { id: "duplicate", icon: <FiCopy />, label: "Duplicar", shortcut: "⌘C" },
-  { id: "share", icon: <FiShare2 />, label: "Partilhar" },
+  { id: "edit", icon: <FiEdit2 />, label: "Edit Profile" },
+  { id: "duplicate", icon: <FiCopy />, label: "Duplicate", shortcut: "⌘C" },
+  { id: "share", icon: <FiShare2 />, label: "Share" },
   { id: "divider-1", divider: true },
-  { id: "delete", icon: <FiTrash2 />, label: "Eliminar Conta", destructive: true },
+  { id: "delete", icon: <FiTrash2 />, label: "Delete Account", destructive: true },
 ];
 
 const SECONDARY_MENU_ITEMS: MenuItemConfig[] = [
-  { id: "details", label: "Ver Detalhes" },
-  { id: "invoice", label: "Descarregar Fatura" },
+  { id: "details", label: "View Details" },
+  { id: "invoice", label: "Download Invoice" },
   { id: "divider-2", divider: true },
-  { id: "cancel", label: "Cancelar Subscrição", destructive: true },
+  { id: "cancel", label: "Cancel Subscription", destructive: true },
 ];
 
 export const DropdownMenuDemo = () => {
@@ -43,7 +43,7 @@ export const DropdownMenuDemo = () => {
           <DropdownMenu>
             <DropdownMenu.Trigger>
               <Button variant="solid" color="primary">
-                Ações
+                Actions
               </Button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Content width={220} closeLabel="Close">
@@ -65,7 +65,7 @@ export const DropdownMenuDemo = () => {
 
           <DropdownMenu>
             <DropdownMenu.Trigger>
-              <Button variant="ghost" size="icon" aria-label="Mais opções">
+              <Button variant="ghost" size="icon" aria-label="More options">
                 <FiMoreVertical />
               </Button>
             </DropdownMenu.Trigger>

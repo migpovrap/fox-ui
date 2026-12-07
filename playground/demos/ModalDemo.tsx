@@ -9,16 +9,16 @@ export default function ModalDemo() {
   const [openCreateUserModal, setOpenCreateUserModal] = useState(false);
 
   const [users, setUsers] = useState<string[]>([
-    "Student 1 (ist100001)",
-    "Student 2 (ist100002)",
-    "Student 3 (ist100003)",
+    "Alice Silva (@alice)",
+    "Bruno Costa (@bruno)",
+    "Clara Martins (@clara)",
   ]);
-  const [selectedUser, setSelectedUser] = useState<string>("Student 1 (ist100001)");
-  const [selectedDept, setSelectedDept] = useState<string>("Dev-Team");
-  const [selectedRole, setSelectedRole] = useState<string>("Coordenador");
+  const [selectedUser, setSelectedUser] = useState<string>("Alice Silva (@alice)");
+  const [selectedDept, setSelectedDept] = useState<string>("Engineering");
+  const [selectedRole, setSelectedRole] = useState<string>("Lead");
   const [newName, setNewName] = useState("");
   const [newIstId, setNewIstId] = useState("");
-  const [newCourses, setNewCourses] = useState<string[]>(["MEIC-T"]);
+  const [newCourses, setNewCourses] = useState<string[]>(["Frontend"]);
 
   const handleCloseCreateUserModal = () => {
     setNewName("");
@@ -52,7 +52,7 @@ export default function ModalDemo() {
         description="Simulates the management console flow with nested sub-modals, mobile select drawers, and toasts rendering on top of modals.">
         <Stack direction="row" gap="md" wrap>
           <Button variant="solid" color="primary" onClick={() => setOpenMandateModal(true)}>
-            Adicionar Mandato (Abrir Modal Principal)
+            Assign Role (Open Main Modal)
           </Button>
         </Stack>
 
