@@ -9,13 +9,7 @@
   block-size: calc(var(--wheel-item-height) * 5);
   overflow: hidden;
   user-select: none;
-  mask-image: linear-gradient(
-      to bottom,
-      transparent,
-      black 28%,
-      black 72%,
-      transparent
-  );
+  mask-image: linear-gradient(to bottom, transparent, black 28%, black 72%, transparent);
 }
 
 .wheelPicker::before {

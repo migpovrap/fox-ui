@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast as sonnerToast, Toaster as SonnerToaster } from "sonner";
 import styles from "./Alert.module.css";
 import { cn } from "../../utils/cn";
+import { useIsHydrated } from "../../utils/useIsHydrated";
 
 import {
   FiCheckCircle,
@@ -103,14 +104,8 @@ export interface ToasterProps {
   offset?: string | number | { top?: string; right?: string; bottom?: string; left?: string };
 }
 
-const emptySubscribe = () => () => {};
-
 export function Toaster({ position = "top-right", offset }: ToasterProps) {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
+  const isHydrated = useIsHydrated();
   const [host] = useState<HTMLDivElement | null>(() => {
     if (typeof document === "undefined") return null;
     const el = document.createElement("div");
@@ -151,7 +146,7 @@ export function Toaster({ position = "top-right", offset }: ToasterProps) {
     };
   }, [host]);
 
-  if (!isClient || !host) return null;
+  if (!isHydrated || !host) return null;
 
   return createPortal(<SonnerToaster position={position} offset={offset} />, host);
 }

@@ -1,18 +1,208 @@
 .calendar {
+  --cal-cell: 44px;
+  --cal-range-bg: var(--ui-primary-subtle);
+
   display: inline-block;
-  background: transparent;
-}
-
-.calendar :global(.rdp-root) {
-  --rdp-accent-color: var(--ui-primary);
-  --rdp-accent-background-color: color-mix(in srgb, var(--ui-primary) 12%, transparent);
-  --rdp-today-color: var(--ui-primary);
-  --rdp-selected-border: 2px solid var(--ui-primary);
-  font-family: inherit;
+  inline-size: calc(var(--cal-cell) * 7);
   color: var(--ui-fg);
+  user-select: none;
 }
 
-.calendar :global(.rdp-dropdown:focus-visible) {
+.calendar[data-dragging] {
+  cursor: grabbing;
+}
+
+@keyframes calFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeIn {
+  animation: calFadeIn var(--ui-transition);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 1rem;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  text-transform: capitalize;
+}
+
+.captionTrigger {
+  font-size: var(--ui-font-lg);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+.captionTrigger[data-active] {
+  background: var(--ui-hover);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--ui-primary);
+  transition: transform var(--ui-transition);
+}
+
+.chevron[data-open] {
+  transform: rotate(180deg);
+}
+
+.pickerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 0.5rem;
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, var(--cal-cell));
+}
+
+.weekdays {
+  margin-block-end: 0.25rem;
+}
+
+.weekday {
+  display: grid;
+  place-items: center;
+  block-size: 2rem;
+  font-size: var(--ui-font-sm);
+  color: var(--ui-fg-light);
+}
+
+.grid {
+  isolation: isolate;
+  row-gap: 2px;
+}
+
+.day,
+.pickerCell {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ui-font-md);
+}
+
+.calendar:not([data-dragging]) :is(.day, .pickerCell):not(:disabled) {
+  cursor: pointer;
+  transition:
+    background-color var(--ui-transition),
+    color var(--ui-transition);
+}
+
+.pickerCell,
+.day:not([data-state="middle"]) {
+  border-radius: var(--ui-radius-full);
+}
+
+.pickerCell {
+  block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+
+.day {
+  position: relative;
+  inline-size: var(--cal-cell);
+  block-size: var(--cal-cell);
+}
+
+.day[data-col="2"] {
+  grid-column-start: 2;
+}
+.day[data-col="3"] {
+  grid-column-start: 3;
+}
+.day[data-col="4"] {
+  grid-column-start: 4;
+}
+.day[data-col="5"] {
+  grid-column-start: 5;
+}
+.day[data-col="6"] {
+  grid-column-start: 6;
+}
+.day[data-col="7"] {
+  grid-column-start: 7;
+}
+
+.day:focus-visible,
+.pickerCell:focus-visible {
   outline: 2px solid var(--ui-primary);
   outline-offset: 2px;
+}
+
+.day:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+:is(.day, .pickerCell)[data-state="today"] {
+  color: var(--ui-primary);
+}
+
+.day[data-state="outline"] {
+  box-shadow: inset 0 0 0 2px var(--ui-primary);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+:is(.day, .pickerCell)[data-state="filled"] {
+  background: var(--ui-primary);
+  color: var(--ui-text-on-colour);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+.day[data-state="middle"] {
+  background: var(--cal-range-bg);
+  font-weight: var(--ui-font-weight-extrabold);
+}
+
+.day[data-range]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inline-size: 50%;
+  background: var(--cal-range-bg);
+  z-index: -1;
+}
+
+.day[data-range="start"]::before {
+  inset-inline-end: 0;
+}
+
+.day[data-range="end"]::before {
+  inset-inline-start: 0;
+}
+
+.calendar:not([data-dragging])
+  :is(.day, .pickerCell):not(:disabled):not([data-state="filled"]):not(
+    [data-state="middle"]
+  ):hover {
+  background: var(--ui-hover);
+}
+
+.calendar:not([data-dragging]) :is(.day, .pickerCell)[data-state="filled"]:not(:disabled):hover {
+  background: var(--ui-primary-hover);
 }

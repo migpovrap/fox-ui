@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Drawer.module.css";
 import { cn } from "../../utils/cn";
+import { useIsHydrated } from "../../utils/useIsHydrated";
 import { FiX } from "react-icons/fi";
 
 export type DrawerPosition = "left" | "right";
@@ -112,13 +113,8 @@ export function DrawerRoot({
 }: DrawerProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
-  const [target, setTarget] = useState<Element | null>(null);
-
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      setTarget(document.querySelector("dialog[open]") || document.body);
-    }
-  }, [open]);
+  const isHydrated = useIsHydrated();
+  const target = isHydrated ? document.querySelector("dialog[open]") || document.body : null;
 
   // Close on Escape
   useEffect(() => {

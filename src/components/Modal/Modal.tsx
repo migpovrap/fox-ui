@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import styles from "./Modal.module.css";
 import { cn } from "../../utils/cn";
 import { useMergedRef } from "../../utils/useMergedRef";
+import { useIsHydrated } from "../../utils/useIsHydrated";
+import { useMediaQuery } from "../../utils/useMediaQuery";
 import { FiX } from "react-icons/fi";
 
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "full" | "auto";
@@ -116,7 +118,8 @@ export function ModalRoot({
   ref,
   ...props
 }: ModalProps) {
-  const [mounted, setMounted] = useState(false);
+  const isHydrated = useIsHydrated();
+  const isMobile = useMediaQuery("(max-width: 48rem)");
   const [prevOpen, setPrevOpen] = useState(open);
   const [isClosing, setIsClosing] = useState(false);
 
@@ -138,10 +141,6 @@ export function ModalRoot({
   const isVisible = open || isClosing;
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
     const dialog = internalDialogRef.current;
     if (!dialog) return;
 
@@ -157,14 +156,14 @@ export function ModalRoot({
       }, 200);
       return () => clearTimeout(timer);
     }
-  }, [open, isClosing, mounted]);
+  }, [open, isClosing, isHydrated]);
 
   useEffect(() => {
     const dialog = internalDialogRef.current;
     return () => {
       if (dialog?.open) dialog.close();
     };
-  }, [mounted, isVisible]);
+  }, [isHydrated, isVisible]);
 
   useEffect(() => {
     const dialog = internalDialogRef.current;
@@ -177,7 +176,7 @@ export function ModalRoot({
 
     dialog.addEventListener("cancel", handleCancel);
     return () => dialog.removeEventListener("cancel", handleCancel);
-  }, [onClose, mounted, isVisible]);
+  }, [onClose, isHydrated, isVisible]);
 
   const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
     event.stopPropagation();
@@ -185,13 +184,7 @@ export function ModalRoot({
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (
-      !draggable ||
-      isClosing ||
-      e.button !== 0 ||
-      !window.matchMedia("(max-width: 48rem)").matches
-    )
-      return;
+    if (!draggable || isClosing || e.button !== 0 || !isMobile) return;
 
     const target = e.target as HTMLElement;
     if (target.closest("button, a, input, select, textarea, [role='button'], [data-no-drag]"))
@@ -271,7 +264,7 @@ export function ModalRoot({
     }
   };
 
-  if (!mounted || typeof document === "undefined" || !isVisible) return null;
+  if (!isHydrated || !isVisible) return null;
 
   return createPortal(
     <dialog

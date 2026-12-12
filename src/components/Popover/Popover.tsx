@@ -1,16 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Popover.module.css";
 import { cn } from "../../utils/cn";
+import { useIsHydrated } from "../../utils/useIsHydrated";
+import { useMediaQuery } from "../../utils/useMediaQuery";
 import { Modal } from "../Modal/Modal";
-
-const subscribeMobile = (callback: () => void) => {
-  const mql = window.matchMedia("(max-width: 48rem)");
-  mql.addEventListener("change", callback);
-  return () => mql.removeEventListener("change", callback);
-};
 
 export interface PopoverProps {
   isOpen: boolean;
@@ -49,13 +45,10 @@ export function Popover({
   closeLabel,
   align = "start",
 }: PopoverProps) {
+  const isHydrated = useIsHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<PopoverPosition | null>(null);
-  const isMobile = useSyncExternalStore(
-    subscribeMobile,
-    () => window.matchMedia("(max-width: 48rem)").matches,
-    () => false
-  );
+  const isMobile = useMediaQuery("(max-width: 48rem)");
 
   useEffect(() => {
     if (!isOpen || isMobile) {
@@ -159,7 +152,7 @@ export function Popover({
     };
   }, [isOpen, isMobile, anchorRef, onClose]);
 
-  if (typeof document === "undefined") return null;
+  if (!isHydrated) return null;
 
   if (isMobile) {
     return (
