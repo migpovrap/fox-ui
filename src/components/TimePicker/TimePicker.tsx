@@ -2,7 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import { cn } from "../../utils/cn";
-import { DrumWheel } from "./DrumWheel";
+import { Button } from "../Button/Button";
+import { WheelPicker, WheelPickerColumn } from "../WheelPicker/WheelPicker";
 import styles from "./TimePicker.module.css";
 
 export interface TimeRangeValue {
@@ -23,24 +24,18 @@ export const nowMinutes = () => {
 export function formatTime(minutes: number, fmt: "12h" | "24h" = "24h"): string {
   const h = Math.floor(minutes / 60) % 24;
   const m = pad(minutes % 60);
-  if (fmt === "12h") {
-    const period = h >= 12 ? "PM" : "AM";
-    const h12 = pad(h % 12 || 12);
-    return `${h12}:${m} ${period}`;
-  }
-  return `${pad(h)}:${m}`;
+  if (fmt === "24h") return `${pad(h)}:${m}`;
+  return `${pad(h % 12 || 12)}:${m} ${h >= 12 ? "PM" : "AM"}`;
 }
 
 export function parseTime(text?: string, fallback = 0): number {
-  if (!text?.trim()) return fallback;
-  const match = text.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  const match = text?.trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
   if (!match) return fallback;
   let h = Number(match[1]);
-  const m = Number(match[2]);
   const period = match[3]?.toUpperCase();
   if (period === "PM" && h < 12) h += 12;
   if (period === "AM" && h === 12) h = 0;
-  return (h % 24) * 60 + (m % 60);
+  return (h % 24) * 60 + (Number(match[2]) % 60);
 }
 
 export function parsePair(val: string | TimeRangeValue | undefined, fallback: Pair): Pair {
@@ -79,11 +74,13 @@ export type RangeTimePickerProps = BaseTimePickerProps & {
 
 export type TimePickerProps = SingleTimePickerProps | RangeTimePickerProps;
 
+const options = (values: string[]) => values.map((value) => ({ value, label: value }));
+
 const HOURS = {
-  "12h": Array.from({ length: 12 }, (_, i) => pad(i + 1)),
-  "24h": Array.from({ length: 24 }, (_, i) => pad(i)),
+  "12h": options(Array.from({ length: 12 }, (_, i) => pad(i + 1))),
+  "24h": options(Array.from({ length: 24 }, (_, i) => pad(i))),
 };
-const PERIODS = ["AM", "PM"];
+const PERIODS = options(["AM", "PM"]);
 
 export function TimePicker(props: TimePickerProps) {
   const { format: fmt = "24h", minuteStep = 5, className, labels } = props;
@@ -94,78 +91,87 @@ export function TimePicker(props: TimePickerProps) {
   });
 
   const step = Math.max(1, Math.min(30, minuteStep));
-  const minutes = useMemo(() => {
-    const list: string[] = [];
-    for (let m = 0; m < 60; m += step) list.push(pad(m));
-    return list;
-  }, [step]);
+  const minuteOptions = useMemo(
+    () => options(Array.from({ length: Math.ceil(60 / step) }, (_, i) => pad(i * step))),
+    [step]
+  );
 
-  const times = parsePair(props.value, draft);
+  const parsed = parsePair(props.value, draft);
+  const times: Pair = [
+    (Math.round(parsed[0] / step) * step) % DAY,
+    (Math.round(parsed[1] / step) * step) % DAY,
+  ];
   const t = times[part];
   const h24 = Math.floor(t / 60);
-  const m = (Math.round((t % 60) / step) * step) % 60;
+  const m = t % 60;
   const is12 = fmt === "12h";
-  const pm = t >= DAY / 2;
+  const pm = h24 >= 12;
 
   const commit = (value: number) => {
     const next: Pair = part ? [times[0], value] : [value, times[1]];
     const [start, end] = next.map((x) => formatTime(x, fmt));
     setDraft(next);
-    if (props.range) {
-      (props.onChange as ((_timeRange: TimeRangeValue) => void) | undefined)?.({
-        start,
-        end,
-      });
-    } else {
-      (props.onChange as ((_time: string) => void) | undefined)?.(start);
-    }
+    if (props.range) props.onChange?.({ start, end });
+    else props.onChange?.(start);
   };
 
-  const setHour = (h: string) => commit((is12 ? (+h % 12) + (pm ? 12 : 0) : +h) * 60 + m);
-  const setMinute = (v: string) => commit(h24 * 60 + +v);
-  const setPeriod = (p: string) => commit((t % 720) + (p === "PM" ? 720 : 0));
+  const columns: WheelPickerColumn<string>[] = [
+    {
+      key: "hours",
+      ariaLabel: labels.hours,
+      loop: true,
+      value: pad(is12 ? h24 % 12 || 12 : h24),
+      options: HOURS[fmt],
+      onChange: (h) => commit((is12 ? (+h % 12) + (pm ? 12 : 0) : +h) * 60 + m),
+    },
+    {
+      key: "minutes",
+      ariaLabel: labels.minutes,
+      loop: true,
+      value: pad(m),
+      options: minuteOptions,
+      onChange: (min) => commit(h24 * 60 + +min),
+    },
+  ];
+  if (is12) {
+    columns.push({
+      key: "period",
+      ariaLabel: labels.period ?? "AM/PM",
+      value: pm ? "PM" : "AM",
+      options: PERIODS,
+      onChange: (p) => commit((t % 720) + (p === "PM" ? 720 : 0)),
+    });
+  }
+
+  if (!props.range) {
+    return <WheelPicker columns={columns} separator=":" className={className} />;
+  }
 
   return (
     <div className={cn(styles.container, className)}>
-      {props.range && (
-        <div className={styles.rangeHeader} role="group" aria-label={labels.rangeGroup}>
-          {([0, 1] as const).map((index) => (
-            <React.Fragment key={index}>
-              {index > 0 && <span className={styles.rangeArrow}>→</span>}
-              <button
-                type="button"
-                className={cn(styles.rangeButton, part === index && styles.rangeButtonActive)}
-                onClick={() => setPart(index)}
-                title={index === 0 ? labels.start : labels.end}>
-                {formatTime(times[index], fmt)}
-              </button>
-            </React.Fragment>
-          ))}
-        </div>
-      )}
+      <header className={styles.rangeHeader} role="group" aria-label={labels.rangeGroup}>
+        {([0, 1] as const).map((index) => (
+          <React.Fragment key={index}>
+            {index > 0 && (
+              <span className={styles.rangeArrow} aria-hidden="true">
+                →
+              </span>
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-pressed={part === index}
+              className={styles.rangeButton}
+              onClick={() => setPart(index)}
+              title={index === 0 ? labels.start : labels.end}>
+              {formatTime(times[index], fmt)}
+            </Button>
+          </React.Fragment>
+        ))}
+      </header>
 
-      <div className={styles.wheelBelt}>
-        <div className={styles.selectionHighlight} />
-        <div className={styles.vignetteTop} />
-        <div className={styles.vignetteBottom} />
-        <DrumWheel
-          label={labels.hours}
-          items={HOURS[fmt]}
-          value={pad(is12 ? h24 % 12 || 12 : h24)}
-          onChange={setHour}
-        />
-        <div className={styles.colonSeparator}>:</div>
-        <DrumWheel label={labels.minutes} items={minutes} value={pad(m)} onChange={setMinute} />
-        {is12 && (
-          <DrumWheel
-            label={labels.period ?? "AM/PM"}
-            items={PERIODS}
-            value={pm ? "PM" : "AM"}
-            onChange={setPeriod}
-            loop={false}
-          />
-        )}
-      </div>
+      <WheelPicker columns={columns} separator=":" />
     </div>
   );
 }
