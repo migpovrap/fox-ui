@@ -146,7 +146,8 @@ export function useDrum(initialIndex: number, config: DrumConfig) {
     const current = stateRef.current;
     if (!current.dragging) return;
     current.dragging = false;
-    const v = performance.now() - current.lastT > 60 ? 0 : Math.max(-1.5, Math.min(1.5, current.velocity));
+    const v =
+      performance.now() - current.lastT > 60 ? 0 : Math.max(-1.5, Math.min(1.5, current.velocity));
     snapTo(
       clamp(slotOf(current.rot + v * 90) * ITEM_ANGLE),
       Math.min(380, Math.max(180, Math.abs(v) * 160))
