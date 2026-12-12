@@ -1,0 +1,93 @@
+.wheelPicker {
+  --wheel-item-height: 38px;
+  --wheel-radius: 86px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  block-size: calc(var(--wheel-item-height) * 5);
+  overflow: hidden;
+  user-select: none;
+  mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 28%,
+      black 72%,
+      transparent
+  );
+}
+
+.wheelPicker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin-block: auto;
+  z-index: -1;
+  block-size: var(--wheel-item-height);
+  background-color: color-mix(in srgb, var(--ui-primary) 6%, transparent);
+  border-block: 1px solid color-mix(in srgb, var(--ui-border) 65%, transparent);
+  border-radius: var(--ui-radius-sm);
+  pointer-events: none;
+}
+
+.separator {
+  align-self: center;
+  flex-shrink: 0;
+  padding-inline: 0.25rem;
+  color: var(--ui-fg-light);
+  font-size: var(--ui-font-xl);
+  font-weight: var(--ui-font-weight-bold);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.column {
+  position: relative;
+  min-inline-size: 52px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.column:not([data-fixed]) {
+  flex: 1 1 0;
+}
+
+.column:active {
+  cursor: grabbing;
+}
+
+.column:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: -2px;
+  border-radius: var(--ui-radius-sm);
+}
+
+.item {
+  position: absolute;
+  inset: 0;
+  margin-block: auto;
+  display: grid;
+  place-items: center;
+  block-size: var(--wheel-item-height);
+  padding-inline: 0.75rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ui-font-lg);
+  font-weight: var(--ui-font-weight-medium);
+  color: var(--ui-fg-light);
+  white-space: nowrap;
+  cursor: pointer;
+  backface-visibility: hidden;
+  transform: perspective(1000px) rotateX(var(--rot)) translateZ(var(--wheel-radius));
+  opacity: max(0.08, pow(cos(var(--rot)), 2.2));
+  transition: color var(--ui-transition);
+}
+
+.item[data-active] {
+  color: var(--ui-primary);
+  font-weight: var(--ui-font-weight-bold);
+}
