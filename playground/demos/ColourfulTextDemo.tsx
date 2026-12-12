@@ -1,17 +1,13 @@
 import { ColourfulText, Stack } from "@migpovrap/fox-ui";
-import { DemoCard } from "../components/DemoCard";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 
 export default function ColourfulTextDemo() {
   return (
-    <Stack gap="lg">
-      <PageHeader
-        title="ColourfulText"
-        description="Splits text into grapheme chunks or characters across a configurable colour palette."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="ColourfulText"
+      description="Splits text into grapheme chunks or characters across a configurable colour palette.">
+      <DemoPage.Card
         title="Default & Custom Palettes"
         code={`<ColourfulText text="Fox UI Design System" />\n<ColourfulText text="Custom Palette" colours={["#2f5fe3", "#0891b2", "#10b981"]} chunk={false} />`}>
         <Stack gap="md">
@@ -23,7 +19,7 @@ export default function ColourfulTextDemo() {
             chunk={false}
           />
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
       <PropsTable
         props={[
@@ -48,6 +44,6 @@ export default function ColourfulTextDemo() {
           },
         ]}
       />
-    </Stack>
+    </DemoPage>
   );
 }

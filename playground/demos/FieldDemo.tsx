@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Field, Stack, Input, Select } from "@migpovrap/fox-ui";
 
 interface FieldItemConfig {
@@ -40,10 +39,8 @@ export default function FieldDemo() {
   const [preference, setPreference] = useState("");
 
   return (
-    <>
-      <PageHeader title="Field" description="Documentation and examples for the Field component." />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Field" description="Documentation and examples for the Field component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="lg" style={{ maxWidth: "25rem" }}>
           {DEMO_FIELDS.map(({ label, required, description, error, input }) => (
             <Field
@@ -56,9 +53,9 @@ export default function FieldDemo() {
             </Field>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="With Select">
+      <DemoPage.Card title="With Select">
         <Stack gap="lg" style={{ maxWidth: "25rem" }}>
           <Field label="Office" required description="Required selection.">
             <Select
@@ -81,7 +78,7 @@ export default function FieldDemo() {
             />
           </Field>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

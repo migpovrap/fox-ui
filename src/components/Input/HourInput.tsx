@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Popover } from "../Popover/Popover";
 import {
   TimePicker,
@@ -69,11 +69,14 @@ export function HourInput(props: HourInputProps) {
   const displayInputValue =
     typeof value === "string" ? value : value?.start ? `${value.start} – ${value.end}` : "";
 
-  const [inputRawValue, setInputRawValue] = useState(displayInputValue);
-
-  useEffect(() => {
-    setInputRawValue(displayInputValue);
-  }, [displayInputValue]);
+  const [rawOverride, setRawOverride] = useState<{
+    base: string;
+    value: string;
+  } | null>(null);
+  const inputRawValue =
+    rawOverride?.base === displayInputValue ? rawOverride.value : displayInputValue;
+  const setInputRawValue = (next: string) =>
+    setRawOverride({ base: displayInputValue, value: next });
 
   const commitInputRawValue = () => {
     const trimmed = inputRawValue.trim();

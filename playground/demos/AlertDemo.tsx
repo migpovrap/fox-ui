@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Alert, Button, Stack } from "@migpovrap/fox-ui";
 
 export default function AlertDemo() {
@@ -27,13 +26,10 @@ export default function AlertDemo() {
   ] as const;
 
   return (
-    <>
-      <PageHeader
-        title="Alert"
-        description="A utility wrapper for Sonner toasts, used to display global notifications."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Alert"
+      description="A utility wrapper for Sonner toasts, used to display global notifications.">
+      <DemoPage.Card
         title="Basic Toasts"
         description="Click the buttons below to trigger the different toast variants.">
         <Stack gap="md" direction="row" wrap>
@@ -43,7 +39,7 @@ export default function AlertDemo() {
             </Button>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

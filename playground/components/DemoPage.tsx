@@ -1,7 +1,25 @@
 import React, { useState } from "react";
-import { Card, Button } from "@migpovrap/fox-ui";
+import { Card, Button, Heading } from "@migpovrap/fox-ui";
 import { FiCheck, FiCode, FiCopy } from "react-icons/fi";
-import styles from "./DemoCard.module.css";
+import styles from "./DemoPage.module.css";
+
+interface DemoPageProps {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}
+
+export function DemoPage({ title, description, children }: DemoPageProps) {
+  return (
+    <div className={styles.page}>
+      <header>
+        <Heading level={1}>{title}</Heading>
+        <p className={styles.description}>{description}</p>
+      </header>
+      {children}
+    </div>
+  );
+}
 
 interface DemoCardProps {
   title: string;
@@ -10,7 +28,7 @@ interface DemoCardProps {
   children: React.ReactNode;
 }
 
-export function DemoCard({ title, description, code, children }: DemoCardProps) {
+function DemoCard({ title, description, code, children }: DemoCardProps) {
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -22,7 +40,7 @@ export function DemoCard({ title, description, code, children }: DemoCardProps) 
   };
 
   return (
-    <Card variant="flat" className={styles.demoCard}>
+    <Card variant="flat" className={styles.card}>
       <Card.Header
         title={title}
         description={description}
@@ -40,7 +58,7 @@ export function DemoCard({ title, description, code, children }: DemoCardProps) 
           ) : undefined
         }
       />
-      <Card.Body>{children}</Card.Body>
+      <Card.Body className={styles.body}>{children}</Card.Body>
       {code && showCode && (
         <div className={styles.codeSection}>
           <div className={styles.codeHeader}>
@@ -58,3 +76,19 @@ export function DemoCard({ title, description, code, children }: DemoCardProps) 
     </Card>
   );
 }
+
+interface DemoResultProps {
+  label: string;
+  children: React.ReactNode;
+}
+
+function DemoResult({ label, children }: DemoResultProps) {
+  return (
+    <p className={styles.result}>
+      {label} <strong>{children}</strong>
+    </p>
+  );
+}
+
+DemoPage.Card = DemoCard;
+DemoPage.Result = DemoResult;

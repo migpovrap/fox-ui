@@ -1,7 +1,6 @@
 import { ProfileCard, DetailCard, Badge, DropdownMenu, Button, Stack } from "@migpovrap/fox-ui";
 import { FiEdit, FiMail, FiMoreHorizontal, FiShare2 } from "react-icons/fi";
-import { DemoCard } from "../components/DemoCard";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 
 function GeometricArtwork({ from, to, initials }: { from: string; to: string; initials: string }) {
@@ -32,13 +31,10 @@ function GeometricArtwork({ from, to, initials }: { from: string; to: string; in
 
 export function ProfileCardDemo() {
   return (
-    <Stack gap="lg">
-      <PageHeader
-        title="ProfileCard & DetailCard"
-        description="Domain-agnostic profile card primitive with image-agnostic ReactNode support and hover overlay slots."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="ProfileCard & DetailCard"
+      description="Domain-agnostic profile card primitive with image-agnostic ReactNode support and hover overlay slots.">
+      <DemoPage.Card
         title="ProfileCard"
         description="Pass any ReactNode (such as <img>, <svg>, or next/image) to image, plus optional overlayActions and overlayCaption."
         code={`<ProfileCard
@@ -50,7 +46,7 @@ export function ProfileCardDemo() {
 />`}>
         <Stack direction="row" gap="lg" wrap>
           <ProfileCard
-            title="Alice Silva"
+            title="Inês Costa"
             subtitle="Product Designer"
             image={<GeometricArtwork from="#ea580c" to="#fb923c" initials="AS" />}
             overlayActions={
@@ -63,17 +59,17 @@ export function ProfileCardDemo() {
                 </Button>
               </>
             }
-            overlayCaption="@alice"
+            overlayCaption="@costa"
           />
           <ProfileCard
-            title="Bruno Costa"
+            title="Lara"
             subtitle="Frontend Engineer"
             image={<GeometricArtwork from="#0891b2" to="#10b981" initials="BC" />}
           />
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="DetailCard" description="Horizontal detail card with actions menu.">
+      <DemoPage.Card title="DetailCard" description="Horizontal detail card with actions menu.">
         <DetailCard
           title="Design System Core"
           identifier="@migpovrap/fox-ui"
@@ -92,7 +88,7 @@ export function ProfileCardDemo() {
             </DropdownMenu>
           }
         />
-      </DemoCard>
+      </DemoPage.Card>
 
       <PropsTable
         props={[
@@ -119,6 +115,6 @@ export function ProfileCardDemo() {
           },
         ]}
       />
-    </Stack>
+    </DemoPage>
   );
 }

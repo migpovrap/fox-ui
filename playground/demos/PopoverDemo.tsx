@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Popover, Button, Text, Heading, Stack, Input, Badge } from "@migpovrap/fox-ui";
 
 const ALIGNMENT_ITEMS: Array<{
@@ -66,13 +65,8 @@ export const PopoverDemo = () => {
   const [tag, setTag] = useState("");
 
   return (
-    <>
-      <PageHeader
-        title="Popover"
-        description="Documentation and examples for the Popover component."
-      />
-
-      <DemoCard
+    <DemoPage title="Popover" description="Documentation and examples for the Popover component.">
+      <DemoPage.Card
         title="Basic Popover"
         description="Floating contextual container anchored to a trigger element on desktop, and rendered as a Drawer on mobile.">
         <Stack direction="row" gap="md" align="center" wrap>
@@ -109,9 +103,9 @@ export const PopoverDemo = () => {
             </div>
           </Popover>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Alignment Options"
         description="Controls how the popover aligns relative to the anchor trigger element (start, center, end).">
         <Stack direction="row" gap="md" align="center" wrap>
@@ -119,9 +113,9 @@ export const PopoverDemo = () => {
             <AlignmentPopoverItem key={item.align} {...item} />
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Interactive Popover Form"
         description="Popovers can host interactive controls, forms, or filter panels.">
         <Stack direction="row" gap="md" align="center" wrap>
@@ -170,7 +164,7 @@ export const PopoverDemo = () => {
             </div>
           </Popover>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Button, Drawer, Badge, Stack, Text } from "@migpovrap/fox-ui";
 
 const DRAWER_SIZES: Array<{
@@ -21,13 +20,8 @@ export const DrawerDemo = () => {
   const [size, setSize] = useState<"sm" | "md" | "lg">("md");
 
   return (
-    <>
-      <PageHeader
-        title="Drawer"
-        description="Documentation and examples for the Drawer component."
-      />
-
-      <DemoCard
+    <DemoPage title="Drawer" description="Documentation and examples for the Drawer component.">
+      <DemoPage.Card
         title="Responsive Drawer / Slide-Over"
         description="Responsive panel that slides in from the edge with compound Header, Body, and Footer sub-components.">
         <Stack direction="row" gap="md" wrap>
@@ -76,9 +70,9 @@ export const DrawerDemo = () => {
             </Button>
           </Drawer.Footer>
         </Drawer>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Left Navigation Drawer">
+      <DemoPage.Card title="Left Navigation Drawer">
         <Stack direction="row" gap="md" wrap>
           <Button variant="outline" onClick={() => setOpenLeft(true)}>
             Open Left Drawer
@@ -105,7 +99,7 @@ export const DrawerDemo = () => {
             </Stack>
           </Drawer.Body>
         </Drawer>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

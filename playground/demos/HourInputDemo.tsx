@@ -1,21 +1,16 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { HourInput, Stack } from "@migpovrap/fox-ui";
-import styles from "./HourInputDemo.module.css";
 
 export const HourInputDemo = () => {
   const [time, setTime] = useState<string>("14:30");
 
   return (
-    <>
-      <PageHeader
-        title="HourInput"
-        description="Documentation and examples for the HourInput component."
-      />
-
-      <DemoCard title="HourInput (Keyboard & Time Belt Popover)">
-        <Stack gap="md" className={styles.container}>
+    <DemoPage
+      title="HourInput"
+      description="Documentation and examples for the HourInput component.">
+      <DemoPage.Card title="HourInput (Keyboard & Time Belt Popover)">
+        <Stack gap="md" align="center">
           <HourInput
             value={time}
             onChange={setTime}
@@ -24,10 +19,10 @@ export const HourInputDemo = () => {
             closeLabel="Close"
             timePickerLabels={{ hours: "Hours", minutes: "Minutes" }}
           />
-          <div className={styles.resultText}>Selected Time: {time || "None"}</div>
+          <DemoPage.Result label="Selected Time:">{time || "None"}</DemoPage.Result>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };
 

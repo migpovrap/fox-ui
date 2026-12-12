@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, ComponentPropsWithRef } from "react";
+import { useState, useRef, ComponentPropsWithRef } from "react";
 import styles from "./Select.module.css";
 import { cn } from "../../utils/cn";
 import { Popover } from "../Popover/Popover";
@@ -43,14 +43,9 @@ export function Select({
   const backupRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useMergedRef(ref, backupRef);
   const [isOpen, setIsOpen] = useState(false);
-
-  const [internalValue, setInternalValue] = useState(value || "");
-
-  useEffect(() => {
-    if (value !== undefined) {
-      setInternalValue(value);
-    }
-  }, [value]);
+  const [uncontrolledValue, setUncontrolledValue] = useState(value || "");
+  const internalValue = value !== undefined ? value : uncontrolledValue;
+  const setInternalValue = setUncontrolledValue;
 
   const handleSelect = (selectedVal: string) => {
     setInternalValue(selectedVal);

@@ -60,7 +60,6 @@ export function TableFilterMultiSelect({
       className={styles.dropdown}
       width="max-content"
       align="end"
-      mobileDrawerPosition="right"
       mobileDrawerTitle={title}
       closeLabel={closeLabel}>
       <header className={styles.header}>

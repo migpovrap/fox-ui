@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Button, InputDialog, DateInput, Stack } from "@migpovrap/fox-ui";
 import { format, parse } from "date-fns";
 import { enUS } from "date-fns/locale";
@@ -12,13 +11,10 @@ export const InputDialogDemo = () => {
   const [dateValue, setDateValue] = useState("");
 
   return (
-    <>
-      <PageHeader
-        title="InputDialog"
-        description="Modal prompt dialog with a default Input or a custom renderControl slot."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="InputDialog"
+      description="Modal prompt dialog with a default Input or a custom renderControl slot.">
+      <DemoPage.Card
         title="Text Input Dialog"
         code={`<InputDialog
   open={open}
@@ -48,9 +44,9 @@ export const InputDialogDemo = () => {
             setOpenText(false);
           }}
         />
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Custom Control Slot (DateInput)"
         description="Compose any control such as DateInput inside InputDialog via renderControl."
         code={`<InputDialog
@@ -99,7 +95,7 @@ export const InputDialogDemo = () => {
             setOpenDate(false);
           }}
         />
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

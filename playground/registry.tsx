@@ -15,6 +15,7 @@ import ContainerDemo from "./demos/ContainerDemo";
 import { DateInputDemo } from "./demos/DateInputDemo";
 import { HourInputDemo } from "./demos/HourInputDemo";
 import { TimePickerDemo } from "./demos/TimePickerDemo";
+import { WheelPickerDemo } from "./demos/WheelPickerDemo";
 import EmptyStateDemo from "./demos/EmptyStateDemo";
 import FieldDemo from "./demos/FieldDemo";
 import HeadingDemo from "./demos/HeadingDemo";
@@ -122,6 +123,12 @@ export const COMPONENTS: ComponentEntry[] = [
   },
   { id: "tooltip", label: "Tooltip", category: "Primitives", component: <TooltipDemo /> },
   { id: "timepicker", label: "TimePicker", category: "Primitives", component: <TimePickerDemo /> },
+  {
+    id: "wheelpicker",
+    label: "WheelPicker",
+    category: "Primitives",
+    component: <WheelPickerDemo />,
+  },
 
   // Components
   { id: "accordion", label: "Accordion", category: "Components", component: <AccordionDemo /> },

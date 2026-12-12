@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Checkbox, Input, Stack } from "@migpovrap/fox-ui";
 
 const INPUT_STATES = [
@@ -14,18 +13,16 @@ export default function InputDemo() {
   const [phone, setPhone] = useState("");
 
   return (
-    <>
-      <PageHeader title="Input" description="Documentation and examples for the Input component." />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Input" description="Documentation and examples for the Input component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="md" style={{ maxWidth: "25rem" }}>
           {INPUT_STATES.map((state) => (
             <Input key={state.placeholder} placeholder={state.placeholder} {...state.props} />
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Required Validation"
         description="Shows primary * indicator and validates on blur or when required toggles on dynamically.">
         <Stack gap="md" style={{ maxWidth: "25rem" }}>
@@ -50,7 +47,7 @@ export default function InputDemo() {
             requiredMessage="Enter a phone number to continue."
           />
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

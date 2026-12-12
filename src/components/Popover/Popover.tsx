@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import styles from "./Popover.module.css";
 import { cn } from "../../utils/cn";
@@ -18,17 +18,29 @@ export interface PopoverProps {
   width?: number | string;
   offset?: number;
   matchAnchorWidth?: boolean;
-  mobileDrawerPosition?: "bottom" | "left" | "right";
   mobileDrawerTitle?: string;
   closeLabel: string;
   align?: "start" | "center" | "end";
 }
 
-export interface PopoverPosition {
-  top: number;
-  left: number;
-  width?: string | number;
-  maxHeight?: number;
+const VIEWPORT_PADDING = 16;
+
+function getAnchorRect(
+  anchorRef?: React.RefObject<HTMLElement | null>,
+  anchorPoint?: { x: number; y: number } | null
+) {
+  if (anchorRef?.current) return anchorRef.current.getBoundingClientRect();
+  if (anchorPoint) {
+    return {
+      top: anchorPoint.y,
+      bottom: anchorPoint.y,
+      left: anchorPoint.x,
+      right: anchorPoint.x,
+      width: 0,
+      height: 0,
+    };
+  }
+  return null;
 }
 
 export function Popover({
@@ -47,45 +59,22 @@ export function Popover({
 }: PopoverProps) {
   const isHydrated = useIsHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState<PopoverPosition | null>(null);
   const isMobile = useMediaQuery("(max-width: 48rem)");
+  const isDesktopOpen = isHydrated && isOpen && !isMobile;
 
-  useEffect(() => {
-    if (!isOpen || isMobile) {
-      if (!isOpen) setPosition(null);
-      return;
-    }
+  useLayoutEffect(() => {
+    if (!isDesktopOpen) return;
 
     const updatePosition = () => {
-      let rect: {
-        top: number;
-        bottom: number;
-        left: number;
-        right: number;
-        width: number;
-        height: number;
-      };
-      if (anchorRef?.current) {
-        rect = anchorRef.current.getBoundingClientRect();
-      } else if (anchorPoint) {
-        rect = {
-          top: anchorPoint.y,
-          bottom: anchorPoint.y,
-          left: anchorPoint.x,
-          right: anchorPoint.x,
-          width: 0,
-          height: 0,
-        };
-      } else {
-        return;
-      }
+      const el = containerRef.current;
+      const rect = getAnchorRect(anchorRef, anchorPoint);
+      if (!el || !rect) return;
 
-      const shouldMatchWidth = matchAnchorWidth && Boolean(anchorRef?.current);
-      const targetWidth = shouldMatchWidth ? rect.width : width;
-      const actualWidth = shouldMatchWidth
-        ? rect.width
-        : containerRef.current?.offsetWidth ||
-          (typeof targetWidth === "number" ? targetWidth : rect.width);
+      const targetWidth = matchAnchorWidth && anchorRef?.current ? rect.width : width;
+      el.style.width = typeof targetWidth === "number" ? `${targetWidth}px` : targetWidth;
+
+      const actualWidth = el.offsetWidth;
+      const height = el.offsetHeight;
 
       const desiredLeft =
         align === "end"
@@ -94,63 +83,59 @@ export function Popover({
             ? rect.left + (rect.width - actualWidth) / 2
             : rect.left;
 
-      const clampedLeft = Math.max(16, Math.min(desiredLeft, window.innerWidth - actualWidth - 16));
+      const left = Math.max(
+        VIEWPORT_PADDING,
+        Math.min(desiredLeft, window.innerWidth - actualWidth - VIEWPORT_PADDING)
+      );
 
-      const height = containerRef.current?.offsetHeight || 0;
-      const spaceBelow = window.innerHeight - rect.bottom - offset - 16;
-      const spaceAbove = rect.top - offset - 16;
+      const spaceBelow = window.innerHeight - rect.bottom - offset - VIEWPORT_PADDING;
+      const spaceAbove = rect.top - offset - VIEWPORT_PADDING;
       const shouldFlip = spaceBelow < height && spaceAbove > spaceBelow;
 
       const top = shouldFlip
-        ? Math.max(16, rect.top - height - offset)
-        : Math.min(rect.bottom + offset, window.innerHeight - height - 16);
+        ? Math.max(VIEWPORT_PADDING, rect.top - height - offset)
+        : Math.min(rect.bottom + offset, window.innerHeight - height - VIEWPORT_PADDING);
 
-      setPosition({
-        top,
-        left: clampedLeft,
-        width: targetWidth,
-        maxHeight: Math.max(80, shouldFlip ? spaceAbove : spaceBelow),
-      });
+      el.style.top = `${top}px`;
+      el.style.left = `${left}px`;
+      el.style.maxHeight = `${Math.max(80, shouldFlip ? spaceAbove : spaceBelow)}px`;
     };
 
+    const controller = new AbortController();
     updatePosition();
-    window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition, true);
+    window.addEventListener("resize", updatePosition, { signal: controller.signal });
+    window.addEventListener("scroll", updatePosition, { capture: true, signal: controller.signal });
 
-    return () => {
-      window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition, true);
-    };
-  }, [isOpen, isMobile, anchorRef, anchorPoint, width, offset, matchAnchorWidth, align]);
+    return () => controller.abort();
+  }, [isDesktopOpen, anchorRef, anchorPoint, width, offset, matchAnchorWidth, align]);
 
   useEffect(() => {
-    if (!isOpen || isMobile) return;
+    if (!isDesktopOpen) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Node;
-      const isOutsideContainer = containerRef.current
-        ? !containerRef.current.contains(target)
-        : true;
-      const isOutsideAnchor = anchorRef?.current ? !anchorRef.current.contains(target) : true;
+    const controller = new AbortController();
 
-      if (isOutsideContainer && isOutsideAnchor) onClose();
-    };
+    document.addEventListener(
+      "mousedown",
+      (event) => {
+        const target = event.target as Node;
+        if (containerRef.current?.contains(target) || anchorRef?.current?.contains(target)) return;
+        onClose();
+      },
+      { signal: controller.signal }
+    );
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Escape") return;
         event.preventDefault();
         onClose();
-      }
-    };
+      },
+      { signal: controller.signal }
+    );
 
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [isOpen, isMobile, anchorRef, onClose]);
+    return () => controller.abort();
+  }, [isDesktopOpen, anchorRef, onClose]);
 
   if (!isHydrated) return null;
 
@@ -169,25 +154,13 @@ export function Popover({
 
   if (!isOpen) return null;
 
-  const content = (
+  return createPortal(
     <div
       ref={containerRef}
-      className={cn(styles.popover, "ui-scrollbar", !position && styles.hidden, className)}
-      onClick={(event) => event.stopPropagation()}
-      style={
-        position
-          ? {
-              top: `${position.top}px`,
-              left: `${position.left}px`,
-              width: position.width,
-              maxHeight: position.maxHeight ? `${position.maxHeight}px` : undefined,
-            }
-          : { top: 0, left: 0, width: width }
-      }>
+      className={cn(styles.popover, "ui-scrollbar", className)}
+      onClick={(event) => event.stopPropagation()}>
       {children}
-    </div>
+    </div>,
+    anchorRef?.current?.closest("dialog") || document.body
   );
-
-  const target = anchorRef?.current?.closest("dialog") || document.body;
-  return createPortal(content, target);
 }

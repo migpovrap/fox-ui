@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { DateInput } from "@migpovrap/fox-ui";
 import { Stack } from "@migpovrap/fox-ui";
 
@@ -10,14 +9,11 @@ export const DateInputDemo = () => {
   const [date, setDate] = useState<Date>();
 
   return (
-    <>
-      <PageHeader
-        title="DateInput"
-        description="Documentation and examples for the DateInput component."
-      />
-
-      <DemoCard title="DateInput (Keyboard & Calendar)">
-        <Stack gap="md" style={{ maxWidth: "18.75rem", margin: "0 auto", padding: "2rem" }}>
+    <DemoPage
+      title="DateInput"
+      description="Documentation and examples for the DateInput component.">
+      <DemoPage.Card title="DateInput (Keyboard & Calendar)">
+        <Stack gap="md" align="center">
           <DateInput
             value={date}
             onChange={setDate}
@@ -26,11 +22,11 @@ export const DateInputDemo = () => {
             mobileDrawerTitle="Select Date"
             closeLabel="Close"
           />
-          <div style={{ fontSize: "0.85rem", color: "var(--ui-fg-light)" }}>
-            Selected Date: {date ? date.toISOString() : "None"}
-          </div>
+          <DemoPage.Result label="Selected Date:">
+            {date ? date.toISOString() : "None"}
+          </DemoPage.Result>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

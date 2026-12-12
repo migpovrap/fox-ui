@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ColourSwatch, Stack, Text } from "@migpovrap/fox-ui";
-import { DemoCard } from "../components/DemoCard";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 
 const SWATCH_COLOURS = ["#ea580c", "#27272a", "#2563eb", "#10b981", "#eab308", "#dc2626"];
@@ -10,13 +9,8 @@ export default function ColourSwatchDemo() {
   const [selected, setSelected] = useState(SWATCH_COLOURS[0]);
 
   return (
-    <Stack gap="lg">
-      <PageHeader
-        title="ColourSwatch"
-        description="Interactive or decorative circular colour swatch."
-      />
-
-      <DemoCard
+    <DemoPage title="ColourSwatch" description="Interactive or decorative circular colour swatch.">
+      <DemoPage.Card
         title="Selectable Swatches"
         description="Renders as a button when onClick is provided, or a span[role=img] otherwise."
         code={`<ColourSwatch colour="#ea580c" active={selected === "#ea580c"} onClick={() => setSelected("#ea580c")} />`}>
@@ -35,15 +29,15 @@ export default function ColourSwatchDemo() {
             Selected: <code>{selected}</code>
           </Text>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Sizes (Read-only)" description="sm, md, and lg swatch sizes.">
+      <DemoPage.Card title="Sizes (Read-only)" description="sm, md, and lg swatch sizes.">
         <Stack direction="row" gap="md" align="center">
           {(["sm", "md", "lg"] as const).map((size) => (
             <ColourSwatch key={size} colour="#ea580c" size={size} />
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
       <PropsTable
         props={[
@@ -63,6 +57,6 @@ export default function ColourSwatchDemo() {
           { name: "onClick", type: "() => void", description: "Makes the swatch interactive" },
         ]}
       />
-    </Stack>
+    </DemoPage>
   );
 }

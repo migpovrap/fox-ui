@@ -139,23 +139,19 @@ export function MultiSelect<T = MultiSelectItem>({
   const triggerWrapRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Async remote search effect
   useEffect(() => {
     if (!onSearch || !open) return;
     const controller = new AbortController();
-    setIsSearching(true);
     const timer = setTimeout(async () => {
       try {
         const res = await onSearch(query, controller.signal);
         if (!controller.signal.aborted) {
           setAsyncResults(res);
+          setIsSearching(false);
         }
       } catch (err) {
         if (!controller.signal.aborted) {
           console.error("MultiSelect onSearch error:", err);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
           setIsSearching(false);
         }
       }
@@ -199,6 +195,7 @@ export function MultiSelect<T = MultiSelectItem>({
 
   const close = useCallback(() => {
     setOpen(false);
+    setIsSearching(false);
     setQuery("");
     setActiveIndex(0);
     triggerRef.current?.blur();
@@ -207,6 +204,7 @@ export function MultiSelect<T = MultiSelectItem>({
   const openDropdown = () => {
     if (disabled) return;
     setOpen(true);
+    if (onSearch) setIsSearching(true);
     setActiveIndex(0);
   };
 
@@ -348,6 +346,7 @@ export function MultiSelect<T = MultiSelectItem>({
           onClick={openDropdown}
           onChange={(event) => {
             if (!open) setOpen(true);
+            if (onSearch) setIsSearching(true);
             setActiveIndex(0);
             setQuery(event.target.value);
           }}
@@ -380,6 +379,7 @@ export function MultiSelect<T = MultiSelectItem>({
             <SearchInput
               value={query}
               onChange={(val) => {
+                if (onSearch) setIsSearching(true);
                 setActiveIndex(0);
                 setQuery(val);
               }}

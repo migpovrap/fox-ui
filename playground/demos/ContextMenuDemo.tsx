@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import {
   ContextMenu,
   DataTable,
@@ -93,12 +92,9 @@ export const ContextMenuDemo = () => {
   ];
 
   return (
-    <>
-      <PageHeader
-        title="ContextMenu"
-        description="Documentation and examples for the ContextMenu component."
-      />
-
+    <DemoPage
+      title="ContextMenu"
+      description="Documentation and examples for the ContextMenu component.">
       {lastAction && (
         <div
           style={{
@@ -113,7 +109,7 @@ export const ContextMenuDemo = () => {
         </div>
       )}
 
-      <DemoCard
+      <DemoPage.Card
         title="Standalone Context Menu"
         description="Right-click anywhere within the designated area to trigger contextual menu anchored to cursor coordinates.">
         <ContextMenu
@@ -166,9 +162,9 @@ export const ContextMenuDemo = () => {
             </Text>
           </div>
         </ContextMenu>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Native DataTable Integration"
         description="Rows capture onContextMenu automatically via rowActions, and display the 3-dots actions menu without any manual portal or coordinate calculations.">
         <DataTable<SampleRow>
@@ -209,7 +205,7 @@ export const ContextMenuDemo = () => {
             </>
           )}
         />
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

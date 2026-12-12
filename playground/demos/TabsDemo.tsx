@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Tabs, Text } from "@migpovrap/fox-ui";
 import { FiUsers, FiSettings, FiInfo } from "react-icons/fi";
 
@@ -26,12 +25,10 @@ export const TabsDemo = () => {
   ];
 
   return (
-    <>
-      <PageHeader title="Tabs" description="Documentation and examples for the Tabs component." />
-
-      <DemoCard title="Admin Dashboard Tabs">
+    <DemoPage title="Tabs" description="Documentation and examples for the Tabs component.">
+      <DemoPage.Card title="Admin Dashboard Tabs">
         <Tabs tabs={adminTabs} />
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

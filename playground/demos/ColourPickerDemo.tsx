@@ -1,20 +1,16 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { ColourPicker, Stack } from "@migpovrap/fox-ui";
 
 export default function ColourPickerDemo() {
   return (
-    <>
-      <PageHeader
-        title="ColourPicker"
-        description="Documentation and examples for the ColourPicker component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage
+      title="ColourPicker"
+      description="Documentation and examples for the ColourPicker component.">
+      <DemoPage.Card title="Basic">
         <Stack style={{ maxWidth: "18.75rem" }}>
           <ColourPicker default_value="#ea580c" labels={{ hue: "Hue", hex: "Hex colour" }} />
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

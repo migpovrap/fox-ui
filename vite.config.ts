@@ -71,7 +71,6 @@ const EXTERNAL_PACKAGES = [
   /^react($|\/)/,
   /^react-dom($|\/)/,
   /^date-fns($|\/)/,
-  /^react-day-picker($|\/)/,
   /^react-icons($|\/)/,
   /^sonner($|\/)/,
   /^@fontsource-variable\/rubik($|\/)/,

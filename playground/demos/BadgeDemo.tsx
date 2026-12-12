@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Badge, Stack, type BadgeVariant } from "@migpovrap/fox-ui";
 
 const BADGES: Array<{
@@ -20,10 +19,8 @@ const BADGES: Array<{
 
 export default function BadgeDemo() {
   return (
-    <>
-      <PageHeader title="Badge" description="Semantic status and label badges." />
-
-      <DemoCard
+    <DemoPage title="Badge" description="Semantic status and label badges.">
+      <DemoPage.Card
         title="Variants"
         code={`<Badge variant="primary">Primary</Badge>\n<Badge variant="info">Info</Badge>\n<Badge variant="primary" removable removeLabel="Remove">Removable</Badge>`}>
         <Stack gap="md" direction="row" wrap>
@@ -39,7 +36,7 @@ export default function BadgeDemo() {
             )
           )}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

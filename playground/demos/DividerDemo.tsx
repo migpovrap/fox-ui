@@ -1,19 +1,13 @@
 import React from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Divider, Button, Stack } from "@migpovrap/fox-ui";
 
 const BREADCRUMB_ITEMS = ["Home", "Projects", "Settings"];
 
 export const DividerDemo = () => {
   return (
-    <>
-      <PageHeader
-        title="Divider"
-        description="Documentation and examples for the Divider component."
-      />
-
-      <DemoCard
+    <DemoPage title="Divider" description="Documentation and examples for the Divider component.">
+      <DemoPage.Card
         title="Horizontal Divider"
         description="Clean separators with optional middle text label.">
         <Stack style={{ maxWidth: 400 }}>
@@ -25,9 +19,9 @@ export const DividerDemo = () => {
             Sign in with Email and Password
           </Button>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Vertical Divider"
         description="Inline divider separating elements in headers or toolbars.">
         <Stack direction="row" align="center">
@@ -38,7 +32,7 @@ export const DividerDemo = () => {
             </React.Fragment>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { MultiSelect, Field, Stack } from "@migpovrap/fox-ui";
 
 export default function MultiSelectDemo() {
@@ -9,13 +8,10 @@ export default function MultiSelectDemo() {
   const [tags, setTags] = useState<string[]>(["React"]);
 
   return (
-    <>
-      <PageHeader
-        title="MultiSelect"
-        description="A robust combobox for selecting multiple items, with support for searching and creating new entries."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="MultiSelect"
+      description="A robust combobox for selecting multiple items, with support for searching and creating new entries.">
+      <DemoPage.Card
         title="Standard Multi-Select"
         description="Allows selecting multiple options from a predefined list.">
         <Stack style={{ maxWidth: "25rem" }}>
@@ -37,9 +33,9 @@ export default function MultiSelectDemo() {
             />
           </Field>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Single Select Mode"
         description="Behaves like a searchable dropdown by setting multiSelect={false}.">
         <Stack style={{ maxWidth: "25rem" }}>
@@ -62,9 +58,9 @@ export default function MultiSelectDemo() {
             />
           </Field>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Creatable Mode"
         description="Allows users to type and create new options dynamically.">
         <Stack style={{ maxWidth: "25rem" }}>
@@ -87,7 +83,7 @@ export default function MultiSelectDemo() {
             />
           </Field>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

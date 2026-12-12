@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Textarea, Stack } from "@migpovrap/fox-ui";
 
 export const TextareaDemo = () => {
@@ -30,13 +29,8 @@ export const TextareaDemo = () => {
   ];
 
   return (
-    <>
-      <PageHeader
-        title="Textarea"
-        description="Documentation and examples for the Textarea component."
-      />
-
-      <DemoCard
+    <DemoPage title="Textarea" description="Documentation and examples for the Textarea component.">
+      <DemoPage.Card
         title="Textarea"
         description="Multi-line accessible input with helper text and validation states.">
         <Stack gap="md" style={{ maxWidth: "28.125rem" }}>
@@ -44,7 +38,7 @@ export const TextareaDemo = () => {
             <Textarea key={item.label} {...item} />
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

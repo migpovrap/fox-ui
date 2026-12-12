@@ -1,6 +1,5 @@
 import { Badge, Stack, Text } from "@migpovrap/fox-ui";
-import { DemoCard } from "../components/DemoCard";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 
 const TEXT_SIZES = [
@@ -36,13 +35,10 @@ const TEXT_VARIANTS = [
 
 export default function TextDemo() {
   return (
-    <Stack gap="lg">
-      <PageHeader
-        title="Text"
-        description="Typography primitive for body copy with semantic size and colour variants."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Text"
+      description="Typography primitive for body copy with semantic size and colour variants.">
+      <DemoPage.Card
         title="Sizes"
         description="Three typographic scales mapped to --ui-font-sm, --ui-font-md, and --ui-font-lg."
         code={`<Text size="sm">Small helper text</Text>\n<Text size="md">Default body text</Text>\n<Text size="lg">Large lead text</Text>`}>
@@ -61,9 +57,9 @@ export default function TextDemo() {
             </Stack>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Variants"
         description="Default (--ui-fg) and muted (--ui-fg-light) text tones."
         code={`<Text variant="default">Primary body copy</Text>\n<Text variant="muted">Secondary supporting text</Text>`}>
@@ -82,7 +78,7 @@ export default function TextDemo() {
             </Stack>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
       <PropsTable
         props={[
@@ -100,6 +96,6 @@ export default function TextDemo() {
           },
         ]}
       />
-    </Stack>
+    </DemoPage>
   );
 }

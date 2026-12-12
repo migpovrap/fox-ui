@@ -1,16 +1,10 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Select, Stack } from "@migpovrap/fox-ui";
 
 export default function SelectDemo() {
   return (
-    <>
-      <PageHeader
-        title="Select"
-        description="Documentation and examples for the Select component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Select" description="Documentation and examples for the Select component.">
+      <DemoPage.Card title="Basic">
         <Stack style={{ maxWidth: "25rem" }}>
           <Select
             label="Primary Role"
@@ -22,7 +16,7 @@ export default function SelectDemo() {
             ]}
           />
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

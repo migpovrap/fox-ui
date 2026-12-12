@@ -71,6 +71,7 @@ export * from "./components/DetailCard/DetailCard";
 export * from "./components/SelectableCard/SelectableCard";
 export * from "./components/Calendar/Calendar";
 export * from "./components/TimePicker/TimePicker";
+export * from "./components/WheelPicker/WheelPicker";
 export * from "./components/PageIndicator/PageIndicator";
 export * from "./components/Carousel/OverlayCard";
 export * from "./components/Carousel/FeatureCard";

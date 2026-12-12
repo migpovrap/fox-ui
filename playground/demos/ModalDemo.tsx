@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Modal, Button, Text, Stack, Field, Input, MultiSelect, Alert } from "@migpovrap/fox-ui";
 
 export default function ModalDemo() {
@@ -9,11 +8,11 @@ export default function ModalDemo() {
   const [openCreateUserModal, setOpenCreateUserModal] = useState(false);
 
   const [users, setUsers] = useState<string[]>([
-    "Alice Silva (@alice)",
-    "Bruno Costa (@bruno)",
-    "Clara Martins (@clara)",
+    "Inês Costa (@costa)",
+    "Lara (@lara)",
+    "Miguel Raposo (@mraposo)",
   ]);
-  const [selectedUser, setSelectedUser] = useState<string>("Alice Silva (@alice)");
+  const [selectedUser, setSelectedUser] = useState<string>("Inês Costa (@costa)");
   const [selectedDept, setSelectedDept] = useState<string>("Engineering");
   const [selectedRole, setSelectedRole] = useState<string>("Lead");
   const [newName, setNewName] = useState("");
@@ -41,13 +40,10 @@ export default function ModalDemo() {
   };
 
   return (
-    <>
-      <PageHeader
-        title="Modal"
-        description="A dialog component that blocks interaction with the rest of the page, supporting native stacking and drawer management on mobile."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Modal"
+      description="A dialog component that blocks interaction with the rest of the page, supporting native stacking and drawer management on mobile.">
+      <DemoPage.Card
         title="Multi-Modal & Stacking Test Bed (Management Flow)"
         description="Simulates the management console flow with nested sub-modals, mobile select drawers, and toasts rendering on top of modals.">
         <Stack direction="row" gap="md" wrap>
@@ -221,9 +217,9 @@ export default function ModalDemo() {
             </Button>
           </Modal.Footer>
         </Modal>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Compound Modal with Sizes"
         description="Modal with compound slots (Header, Body, Footer) and responsive sizing.">
         <Stack direction="row" gap="md" wrap>
@@ -254,7 +250,7 @@ export default function ModalDemo() {
             </Button>
           </Modal.Footer>
         </Modal>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

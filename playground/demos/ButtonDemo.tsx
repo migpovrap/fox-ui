@@ -1,6 +1,5 @@
 import React from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Button, Stack } from "@migpovrap/fox-ui";
 import { FiTrash2, FiDownload, FiSettings } from "react-icons/fi";
 
@@ -47,13 +46,8 @@ const STATE_BUTTONS: Array<{
 
 export default function ButtonDemo() {
   return (
-    <>
-      <PageHeader
-        title="Button"
-        description="Documentation and examples for the Button component."
-      />
-
-      <DemoCard title="Variants & Colors">
+    <DemoPage title="Button" description="Documentation and examples for the Button component.">
+      <DemoPage.Card title="Variants & Colors">
         <Stack gap="md" direction="column">
           {COLORS.map((color) => (
             <Stack key={color} gap="md" direction="row" style={{ flexWrap: "wrap" }}>
@@ -66,9 +60,9 @@ export default function ButtonDemo() {
             </Stack>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Sizes & Shapes">
+      <DemoPage.Card title="Sizes & Shapes">
         <Stack gap="md" direction="column">
           <Stack gap="md" direction="row" style={{ flexWrap: "wrap", alignItems: "center" }}>
             {SIZES.map(({ size, label, icon }) => (
@@ -85,9 +79,9 @@ export default function ButtonDemo() {
             ))}
           </Stack>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="With Icons">
+      <DemoPage.Card title="With Icons">
         <Stack gap="md" direction="row" style={{ flexWrap: "wrap" }}>
           {ICON_BUTTONS.map(({ label, icon, iconPosition, variant, color }) => (
             <Button key={label} variant={variant} color={color}>
@@ -103,9 +97,9 @@ export default function ButtonDemo() {
             </Button>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="States">
+      <DemoPage.Card title="States">
         <Stack gap="md" direction="row" style={{ flexWrap: "wrap" }}>
           {STATE_BUTTONS.map(({ label, loading, disabled }) => (
             <Button key={label} loading={loading} disabled={disabled}>
@@ -113,7 +107,7 @@ export default function ButtonDemo() {
             </Button>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

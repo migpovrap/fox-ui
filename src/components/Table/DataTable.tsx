@@ -193,7 +193,9 @@ function resolveRowActionNodes<T>(actions: DataTableRowAction<T>[], row: T): Rea
 
   return normalized.map((entry, idx) => {
     if (entry.type === "divider") {
-      return <DropdownMenu.Divider key={entry.id ?? `divider-${idx}`} />;
+      return (
+        <DropdownMenu.Divider key={entry.id ?? `divider-after-${normalized[idx - 1]?.id ?? idx}`} />
+      );
     }
     return (
       <DropdownMenu.Item
@@ -319,8 +321,7 @@ export function DataTable<T>({
     }
     onSelectionChange(next);
   };
-
-  const categoriesState = filterValues?.categories ?? {};
+  const categoriesState = useMemo(() => filterValues?.categories ?? {}, [filterValues?.categories]);
   const dateRangeState = filterValues?.dateRange;
 
   const updateCategoryFilter = (colId: string, nextValues: string[]) => {

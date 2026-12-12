@@ -1,6 +1,5 @@
 import React from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { ToggleSwitch, Stack } from "@migpovrap/fox-ui";
 
 export default function ToggleSwitchDemo() {
@@ -14,13 +13,10 @@ export default function ToggleSwitchDemo() {
   ];
 
   return (
-    <>
-      <PageHeader
-        title="ToggleSwitch"
-        description="Documentation and examples for the ToggleSwitch component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage
+      title="ToggleSwitch"
+      description="Documentation and examples for the ToggleSwitch component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="md" direction="column">
           {STATES.map((state) => (
             <Stack key={state.label} direction="row" gap="md" style={{ alignItems: "center" }}>
@@ -29,7 +25,7 @@ export default function ToggleSwitchDemo() {
             </Stack>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

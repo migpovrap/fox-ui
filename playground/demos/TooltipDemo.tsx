@@ -1,18 +1,12 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Tooltip, Button, Stack } from "@migpovrap/fox-ui";
 
 export const TooltipDemo = () => {
   const positions = ["top", "bottom", "left", "right"] as const;
 
   return (
-    <>
-      <PageHeader
-        title="Tooltip"
-        description="Documentation and examples for the Tooltip component."
-      />
-
-      <DemoCard title="Tooltip Positions">
+    <DemoPage title="Tooltip" description="Documentation and examples for the Tooltip component.">
+      <DemoPage.Card title="Tooltip Positions">
         <Stack direction="row" gap="md" wrap justify="center" style={{ padding: "2rem" }}>
           {positions.map((position) => (
             <Tooltip
@@ -25,7 +19,7 @@ export const TooltipDemo = () => {
             </Tooltip>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

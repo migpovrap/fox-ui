@@ -1,18 +1,12 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Heading, Stack } from "@migpovrap/fox-ui";
 
 export default function HeadingDemo() {
   const levels = [1, 2, 3, 4, 5, 6] as const;
 
   return (
-    <>
-      <PageHeader
-        title="Heading"
-        description="Documentation and examples for the Heading component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Heading" description="Documentation and examples for the Heading component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="md">
           {levels.map((level) => (
             <Heading key={level} level={level}>
@@ -20,7 +14,7 @@ export default function HeadingDemo() {
             </Heading>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

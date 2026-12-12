@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Badge, Button, Card, Carousel, Stack, Text } from "@migpovrap/fox-ui";
 import { FiArrowRight, FiCalendar, FiExternalLink } from "react-icons/fi";
 
@@ -47,8 +46,8 @@ const FEATURE_HIGHLIGHTS = [
           Modular React 19 primitives engineered with CSS Modules and zero Tailwind runtime.
         </Text>
         <Text variant="muted">
-          Explore the <a href="#getting-started">getting started guide</a> or review{" "}
-          <a href="#theming">token overrides</a> for your app.
+          Explore the <a href="https://github.com/migpovrap">getting started guide</a> or review{" "}
+          <a href="https://github.com/migpovrap">token overrides</a> for your app.
         </Text>
       </>
     ),
@@ -72,7 +71,7 @@ const FEATURE_HIGHLIGHTS = [
         <ul>
           <li>Beginner-friendly sessions every semester</li>
           <li>
-            Open-source materials published on <a href="#workshops-github">GitHub</a>
+            Open-source materials published on <a href="https://github.com/migpovrap">GitHub</a>
           </li>
         </ul>
       </>
@@ -95,8 +94,8 @@ const FEATURE_HIGHLIGHTS = [
           variables.
         </Text>
         <Text variant="muted">
-          Check the <a href="#theming">theming guide</a> or inspect{" "}
-          <a href="#getting-started">installation steps</a>.
+          Check the <a href="https://github.com/migpovrap">theming guide</a> or inspect{" "}
+          <a href="https://github.com/migpovrap">installation steps</a>.
         </Text>
       </>
     ),
@@ -121,13 +120,10 @@ export const CarouselDemo = () => {
   const [controlledSlide, setControlledSlide] = useState(0);
 
   return (
-    <>
-      <PageHeader
-        title="Carousel"
-        description="Responsive carousel wrapper with drag physics, infinite loop, hover overlay cards, and single-slide feature highlights."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Carousel"
+      description="Responsive carousel wrapper with drag physics, infinite loop, hover overlay cards, and single-slide feature highlights.">
+      <DemoPage.Card
         title="Overlay Card Carousel (3 per row + Autoplay)"
         description="Drag to slide, or hover/focus any card to reveal its title and description overlay.">
         <Carousel
@@ -147,9 +143,9 @@ export const CarouselDemo = () => {
             />
           ))}
         </Carousel>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Feature Card Carousel (1 per row, Image Left + Rich Description)"
         description="Clean split layout directly on the page background with outside arrows, pagination dots, and rich text.">
         <Stack gap="sm">
@@ -180,9 +176,9 @@ export const CarouselDemo = () => {
             Active feature slide: {controlledSlide + 1} / {FEATURE_HIGHLIGHTS.length}
           </Text>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Generic Component Carousel (4 per row)"
         description="Wrap any @migpovrap/fox-ui components (such as Card) inside Carousel or Carousel.Item.">
         <Carousel
@@ -207,7 +203,7 @@ export const CarouselDemo = () => {
             </Carousel.Item>
           ))}
         </Carousel>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

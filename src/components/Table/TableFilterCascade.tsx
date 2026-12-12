@@ -107,7 +107,6 @@ export function TableFilterCascade({
       className={className}
       width="max-content"
       align="end"
-      mobileDrawerPosition="right"
       mobileDrawerTitle={title}
       closeLabel={labels.close}>
       <div className={styles.dropdown}>

@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
-import { DemoCard } from "../components/DemoCard";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 import {
   DataTable,
@@ -76,8 +75,8 @@ const STATUS_VARIANTS: Record<DemoRow["status"], "success" | "warning" | "danger
 const ROWS: DemoRow[] = [
   {
     id: "1024",
-    name: "Alice Smith",
-    email: "alice@example.com",
+    name: "Inês Costa",
+    email: "costa@example.com",
     role: "Admin",
     product: "Pro Plan (Team)",
     productId: "pro-team",
@@ -88,8 +87,8 @@ const ROWS: DemoRow[] = [
   },
   {
     id: "1025",
-    name: "Bob Jones",
-    email: "bob@example.com",
+    name: "Inês Silva",
+    email: "silva@example.com",
     role: "Editor",
     product: "Starter Plan (Basic)",
     productId: "starter-basic",
@@ -100,8 +99,8 @@ const ROWS: DemoRow[] = [
   },
   {
     id: "1026",
-    name: "Clara Silva",
-    email: "clara@example.com",
+    name: "Madalena Martins",
+    email: "martins@example.com",
     role: "Viewer",
     product: "Pro Plan (Enterprise)",
     productId: "pro-enterprise",
@@ -112,8 +111,8 @@ const ROWS: DemoRow[] = [
   },
   {
     id: "1027",
-    name: "Daniel Costa",
-    email: "daniel@example.com",
+    name: "Miguel Raposo",
+    email: "raposo@example.com",
     role: "Editor",
     product: "Starter Plan (Plus)",
     productId: "starter-plus",
@@ -253,13 +252,10 @@ export function TableDemo() {
   ];
 
   return (
-    <Stack gap="lg">
-      <PageHeader
-        title="Table & DataTable"
-        description="Declarative controlled DataTable with automatic filter popovers, mobile drawer, toolbar, selection, and row actions, plus composable low-level primitives."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Table & DataTable"
+      description="Declarative controlled DataTable with automatic filter popovers, mobile drawer, toolbar, selection, and row actions, plus composable low-level primitives.">
+      <DemoPage.Card
         title="Declarative Controlled DataTable"
         description="Declare column filters and rowActions; DataTable orchestrates desktop popovers, mobile TableFiltersDrawer, TableToolbar, and ContextMenu automatically."
         code={`<DataTable
@@ -332,9 +328,9 @@ export function TableDemo() {
             },
           }}
         />
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Low-Level Table & Filter Primitives"
         description="Compose Table, TableToolbar, TableFilterMultiSelect, TableFilterCascade, TableFilterDate, and TableFiltersDrawer independently.">
         <Stack gap="md">
@@ -499,7 +495,7 @@ export function TableDemo() {
             setPrimCascade(categories.plan ?? []);
           }}
         />
-      </DemoCard>
+      </DemoPage.Card>
 
       <PropsTable
         title="DataTable Props"
@@ -534,6 +530,6 @@ export function TableDemo() {
           },
         ]}
       />
-    </Stack>
+    </DemoPage>
   );
 }

@@ -1,18 +1,14 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Container, Stack } from "@migpovrap/fox-ui";
 
 export default function ContainerDemo() {
   const sizes = ["sm", "md", "lg", "xl"] as const;
 
   return (
-    <>
-      <PageHeader
-        title="Container"
-        description="Documentation and examples for the Container component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage
+      title="Container"
+      description="Documentation and examples for the Container component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="lg">
           {sizes.map((size) => (
             <Container
@@ -23,7 +19,7 @@ export default function ContainerDemo() {
             </Container>
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

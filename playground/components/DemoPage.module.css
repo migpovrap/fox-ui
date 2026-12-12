@@ -1,10 +1,36 @@
-.demoCard {
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
   max-inline-size: 90rem;
   margin-inline: auto;
-  margin-block-end: 2rem;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--ui-font-md);
+  color: var(--ui-fg-light);
+}
+
+.card {
   background: var(--ui-bg);
   border: 1px solid var(--ui-bg-hover);
   border-radius: var(--ui-radius-md);
+}
+
+.body {
+  padding: 1.5rem;
+}
+
+.result {
+  margin: 0;
+  font-size: var(--ui-font-sm);
+  color: var(--ui-fg-light);
+  text-align: center;
+}
+
+.result strong {
+  color: var(--ui-fg);
 }
 
 .codeSection {

@@ -1,7 +1,7 @@
 import { useState } from "react";
+import { DemoPage } from "../components/DemoPage";
 import { Card, Heading, Stack, Text } from "@migpovrap/fox-ui";
 import { FiCheck, FiCopy } from "react-icons/fi";
-import { PageHeader } from "../components/PageHeader";
 import styles from "./DocsPage.module.css";
 
 const INSTALL_CMD = "pnpm add @migpovrap/fox-ui";
@@ -46,12 +46,9 @@ export default function GettingStartedPage() {
   };
 
   return (
-    <div className={styles.docs}>
-      <PageHeader
-        title="Getting Started"
-        description="React 19 component library built with CSS Modules and @layer ui."
-      />
-
+    <DemoPage
+      title="Getting Started"
+      description="React 19 component library built with CSS Modules and @layer ui.">
       <Card variant="flat">
         <Card.Header title="Install" description="Requires React 19 or newer." />
         <Card.Body>
@@ -99,6 +96,6 @@ export default function GettingStartedPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </DemoPage>
   );
 }

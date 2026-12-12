@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Button, ConfirmDialog, Stack } from "@migpovrap/fox-ui";
 
 export const ConfirmDialogDemo = () => {
@@ -9,13 +8,10 @@ export const ConfirmDialogDemo = () => {
   const [statusMsg, setStatusMsg] = useState("");
 
   return (
-    <>
-      <PageHeader
-        title="ConfirmDialog"
-        description="Documentation and examples for the ConfirmDialog component."
-      />
-
-      <DemoCard title="Standard Confirmation">
+    <DemoPage
+      title="ConfirmDialog"
+      description="Documentation and examples for the ConfirmDialog component.">
+      <DemoPage.Card title="Standard Confirmation">
         <Stack direction="row" gap="md" align="center" wrap>
           <Button onClick={() => setOpenStd(true)}>Open Confirm Dialog</Button>
           {statusMsg && <span>Estado: {statusMsg}</span>}
@@ -33,9 +29,9 @@ export const ConfirmDialogDemo = () => {
             setOpenStd(false);
           }}
         />
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Destructive Confirmation">
+      <DemoPage.Card title="Destructive Confirmation">
         <Stack direction="row" gap="md" wrap>
           <Button variant="danger" onClick={() => setOpenDestructive(true)}>
             Delete Account
@@ -55,7 +51,7 @@ export const ConfirmDialogDemo = () => {
             setOpenDestructive(false);
           }}
         />
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

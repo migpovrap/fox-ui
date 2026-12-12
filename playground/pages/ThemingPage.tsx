@@ -1,5 +1,5 @@
 import { Card, Stack, Text } from "@migpovrap/fox-ui";
-import { PageHeader } from "../components/PageHeader";
+import { DemoPage } from "../components/DemoPage";
 import { PropsTable } from "../components/PropsTable";
 import styles from "./DocsPage.module.css";
 
@@ -71,12 +71,9 @@ const TOKEN_ROWS = [
 
 export default function ThemingPage() {
   return (
-    <div className={styles.docs}>
-      <PageHeader
-        title="Theming & Tokens"
-        description="Override any --ui-* CSS custom property in your unlayered globals.css — @layer ui guarantees your overrides always win."
-      />
-
+    <DemoPage
+      title="Theming & Tokens"
+      description="Override any --ui-* CSS custom property in your unlayered globals.css — @layer ui guarantees your overrides always win.">
       <Card variant="flat">
         <Card.Header
           title="Default Palette"
@@ -126,6 +123,6 @@ export default function ThemingPage() {
       </Card>
 
       <PropsTable title="Core Design Tokens" props={TOKEN_ROWS} />
-    </div>
+    </DemoPage>
   );
 }

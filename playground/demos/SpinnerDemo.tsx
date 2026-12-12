@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Spinner, Stack, Button } from "@migpovrap/fox-ui";
 
 export const SpinnerDemo = () => {
@@ -29,13 +28,8 @@ export const SpinnerDemo = () => {
   };
 
   return (
-    <>
-      <PageHeader
-        title="Spinner"
-        description="Documentation and examples for the Spinner component."
-      />
-
-      <DemoCard
+    <DemoPage title="Spinner" description="Documentation and examples for the Spinner component.">
+      <DemoPage.Card
         title="Standalone Spinners"
         description="Lightweight, accessible loading spinners with size and color variants.">
         <Stack direction="row" gap="md" align="center" wrap>
@@ -46,9 +40,9 @@ export const SpinnerDemo = () => {
             </Stack>
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Morphing State Spinner"
         description="Smoothly transitions between a spinning loader, a success checkmark, and an error cross.">
         <Stack direction="row" gap="md" align="center" wrap>
@@ -75,9 +69,9 @@ export const SpinnerDemo = () => {
             Toggle Morph ({standaloneState})
           </Button>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Process / Status Card Mode"
         description="Unified card layout when title/subtitle are provided.">
         <Stack align="center" style={{ width: "100%", padding: "1rem" }}>
@@ -126,7 +120,7 @@ export const SpinnerDemo = () => {
           </Button>
           <Button onClick={() => setCardState(cycleState)}>Cycle State ({cardState})</Button>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

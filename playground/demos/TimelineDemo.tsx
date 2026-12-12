@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Timeline, TimelineItem, Button, Stack } from "@migpovrap/fox-ui";
 import { FaExclamationTriangle } from "react-icons/fa";
 
@@ -61,13 +60,10 @@ export const TimelineDemo = () => {
   const progress = (step / totalSteps) * 100;
 
   return (
-    <>
-      <PageHeader
-        title="Timeline"
-        description="Documentation and examples for the Timeline and TimelineItem components."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Timeline"
+      description="Documentation and examples for the Timeline and TimelineItem components.">
+      <DemoPage.Card
         title="Order Progress Tracker"
         description="Tracks multi-step order progression supporting standard orders, express pickup, and deadline alerts.">
         <Stack gap="md" direction="column">
@@ -124,7 +120,7 @@ export const TimelineDemo = () => {
             </Stack>
           )}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

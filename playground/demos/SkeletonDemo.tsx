@@ -1,16 +1,10 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Skeleton, Stack } from "@migpovrap/fox-ui";
 
 export const SkeletonDemo = () => {
   return (
-    <>
-      <PageHeader
-        title="Skeleton"
-        description="Documentation and examples for the Skeleton component."
-      />
-
-      <DemoCard
+    <DemoPage title="Skeleton" description="Documentation and examples for the Skeleton component.">
+      <DemoPage.Card
         title="Skeleton Placeholders"
         description="Pulsing placeholders for content loading states.">
         <Stack gap="md" style={{ maxWidth: 400 }}>
@@ -26,7 +20,7 @@ export const SkeletonDemo = () => {
           <Skeleton variant="text" width="85%" />
           <Skeleton variant="text" width="70%" />
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

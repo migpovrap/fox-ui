@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Calendar, Stack, Button, type CalendarDateRange } from "@migpovrap/fox-ui";
 import { pt } from "date-fns/locale";
 
@@ -13,23 +12,15 @@ export const CalendarDemo = () => {
   });
 
   return (
-    <>
-      <PageHeader
-        title="Calendar"
-        description="Documentation and examples for the Calendar component."
-      />
-
-      <DemoCard
+    <DemoPage title="Calendar" description="Documentation and examples for the Calendar component.">
+      <DemoPage.Card
         title='Single Selection (mode="single")'
         description="Select a single date using month and year dropdown navigation.">
-        <Stack gap="md" align="center" style={{ padding: "1.5rem" }}>
+        <Stack gap="md" align="center">
           <Calendar mode="single" selected={singleDate} onSelect={setSingleDate} locale={pt} />
-          <div style={{ fontSize: "0.875rem", color: "var(--ui-fg-light)", textAlign: "center" }}>
-            Data selecionada:{" "}
-            <strong style={{ color: "var(--ui-fg)" }}>
-              {singleDate ? singleDate.toLocaleDateString("pt-PT") : "Nenhuma"}
-            </strong>
-          </div>
+          <DemoPage.Result label="Data selecionada:">
+            {singleDate ? singleDate.toLocaleDateString("pt-PT") : "Nenhuma"}
+          </DemoPage.Result>
           {singleDate && (
             <Button
               variant="ghost"
@@ -40,21 +31,18 @@ export const CalendarDemo = () => {
             </Button>
           )}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title='Range Selection (mode="range")'
         description="Select a date interval with start and end dates.">
-        <Stack gap="md" align="center" style={{ padding: "1.5rem" }}>
+        <Stack gap="md" align="center">
           <Calendar mode="range" selected={rangeDate} onSelect={setRangeDate} locale={pt} />
-          <div style={{ fontSize: "0.875rem", color: "var(--ui-fg-light)", textAlign: "center" }}>
-            Intervalo selecionado:{" "}
-            <strong style={{ color: "var(--ui-fg)" }}>
-              {rangeDate?.from ? rangeDate.from.toLocaleDateString("pt-PT") : "..."}
-              {" — "}
-              {rangeDate?.to ? rangeDate.to.toLocaleDateString("pt-PT") : "..."}
-            </strong>
-          </div>
+          <DemoPage.Result label="Intervalo selecionado:">
+            {rangeDate?.from ? rangeDate.from.toLocaleDateString("pt-PT") : "..."}
+            {" — "}
+            {rangeDate?.to ? rangeDate.to.toLocaleDateString("pt-PT") : "..."}
+          </DemoPage.Result>
           {(rangeDate?.from || rangeDate?.to) && (
             <Button
               variant="ghost"
@@ -65,7 +53,7 @@ export const CalendarDemo = () => {
             </Button>
           )}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Accordion } from "@migpovrap/fox-ui";
 
 interface AccordionItemData {
@@ -46,13 +45,10 @@ const MULTIPLE_ACCORDION_ITEMS: AccordionItemData[] = [
 
 export const AccordionDemo = () => {
   return (
-    <>
-      <PageHeader
-        title="Accordion"
-        description="Documentation and examples for the Accordion component."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Accordion"
+      description="Documentation and examples for the Accordion component.">
+      <DemoPage.Card
         title="Single Accordion"
         description="Only one panel can be open at a time with smooth CSS Grid row transition.">
         <Accordion type="single" defaultValue="item-1">
@@ -63,9 +59,9 @@ export const AccordionDemo = () => {
             </Accordion.Item>
           ))}
         </Accordion>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Multiple Accordion"
         description="Allows multiple sections to be expanded concurrently.">
         <Accordion type="multiple" defaultValue={["m-1", "m-2"]}>
@@ -76,7 +72,7 @@ export const AccordionDemo = () => {
             </Accordion.Item>
           ))}
         </Accordion>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

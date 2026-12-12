@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Radio, RadioGroup } from "@migpovrap/fox-ui";
 
 const PLANS: Array<{
@@ -34,13 +33,10 @@ export const RadioDemo = () => {
   const [paymentMethod, setPaymentMethod] = useState("card");
 
   return (
-    <>
-      <PageHeader
-        title="Radio & RadioGroup"
-        description="Documentation and examples for the Radio and RadioGroup components."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="Radio & RadioGroup"
+      description="Documentation and examples for the Radio and RadioGroup components.">
+      <DemoPage.Card
         title="Radio Group (Column)"
         description="Controlled radio selection with descriptive subtitles.">
         <RadioGroup label="Select your Plan" value={selectedPlan} onChange={setSelectedPlan}>
@@ -48,9 +44,9 @@ export const RadioDemo = () => {
             <Radio key={value} value={value} label={label} description={description} />
           ))}
         </RadioGroup>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Radio Group (Row)" description="Horizontal layout for compact forms.">
+      <DemoPage.Card title="Radio Group (Row)" description="Horizontal layout for compact forms.">
         <RadioGroup
           direction="row"
           label="Payment Method"
@@ -60,7 +56,7 @@ export const RadioDemo = () => {
             <Radio key={value} value={value} label={label} />
           ))}
         </RadioGroup>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

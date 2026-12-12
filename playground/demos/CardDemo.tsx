@@ -1,13 +1,10 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Card, CardHeader, CardBody, Text, Stack } from "@migpovrap/fox-ui";
 
 export default function CardDemo() {
   return (
-    <>
-      <PageHeader title="Card" description="Documentation and examples for the Card component." />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Card" description="Documentation and examples for the Card component.">
+      <DemoPage.Card title="Basic">
         <Stack style={{ maxWidth: 400 }}>
           <Card variant="elevated">
             <CardHeader title="Project Details" description="Manage your project settings here." />
@@ -16,7 +13,7 @@ export default function CardDemo() {
             </CardBody>
           </Card>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

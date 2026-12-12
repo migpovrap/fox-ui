@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { SelectableCard, Modal, Stack, Button, Text } from "@migpovrap/fox-ui";
 
 interface OptionItem {
@@ -90,13 +89,10 @@ export const SelectableCardDemo = () => {
   };
 
   return (
-    <>
-      <PageHeader
-        title="SelectableCard"
-        description="Documentation and examples for the SelectableCard component."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="SelectableCard"
+      description="Documentation and examples for the SelectableCard component.">
+      <DemoPage.Card
         title="Single Selection Mode (Voting Grid Style)"
         description="Single-select mode: selected card maintains the top-right check badge and primary ring. On hover, the badge inverts colors (white background with blue checkmark) against the primary overlay. Cards with details display 'Ver detalhes' on hover and open the details modal.">
         <div
@@ -125,9 +121,9 @@ export const SelectableCardDemo = () => {
             );
           })}
         </div>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Multiple Selection Mode"
         description="Multi-select mode: selected cards display the top-right check badge on idle and invert colors on hover. Cards with details open a modal on click, while cards without details toggle selection immediately.">
         <Stack gap="md">
@@ -174,7 +170,7 @@ export const SelectableCardDemo = () => {
             })}
           </div>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
       {modalOption && (
         <Modal
@@ -211,6 +207,6 @@ export const SelectableCardDemo = () => {
           </Modal.Footer>
         </Modal>
       )}
-    </>
+    </DemoPage>
   );
 };

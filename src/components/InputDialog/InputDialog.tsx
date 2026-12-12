@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Modal } from "../Modal/Modal";
 import { Button } from "../Button/Button";
 import { Input } from "../Input/Input";
@@ -43,13 +43,11 @@ export function InputDialog({
   onConfirm,
   onCancel,
 }: InputDialogProps) {
-  const [value, setValue] = useState(initialValue);
-
-  useEffect(() => {
-    if (open) {
-      setValue(initialValue);
-    }
-  }, [open, initialValue]);
+  const [draft, setDraft] = useState<{ forOpen: boolean; text: string } | null>(null);
+  const value = open && draft?.forOpen ? draft.text : initialValue;
+  const setValue = (next: string) => {
+    if (open) setDraft({ forOpen: true, text: next });
+  };
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();

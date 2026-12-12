@@ -1,6 +1,5 @@
 import React from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Avatar, Stack } from "@migpovrap/fox-ui";
 
 const BASIC_AVATARS: Array<{ fallback: string; style?: React.CSSProperties }> = [
@@ -34,32 +33,30 @@ const AVATAR_SIZES: Array<{
 
 export default function AvatarDemo() {
   return (
-    <>
-      <PageHeader title="Avatar" description="A component for displaying user initials" />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Avatar" description="A component for displaying user initials">
+      <DemoPage.Card title="Basic">
         <Stack gap="lg" direction="row" wrap>
           {BASIC_AVATARS.map(({ fallback, style }) => (
             <Avatar key={fallback} fallback={fallback} style={style} />
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Color">
+      <DemoPage.Card title="Color">
         <Stack gap="md" direction="row" wrap>
           {COLORS.map((color) => (
             <Avatar key={color} fallback="IU" style={{ background: color, color: "#fff" }} />
           ))}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard title="Size">
+      <DemoPage.Card title="Size">
         <Stack gap="md" direction="row" align="end" wrap>
           {AVATAR_SIZES.map(({ size, style, label }) => (
             <Avatar key={label} fallback="IU" size={size} style={style} />
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

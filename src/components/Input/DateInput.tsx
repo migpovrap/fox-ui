@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { Calendar } from "../Calendar/Calendar";
 import { Popover } from "../Popover/Popover";
 import { format, parse, isValid } from "date-fns";
@@ -35,22 +35,15 @@ export function DateInput({
   inline = false,
 }: DateInputProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [inputValue, setInputValue] = useState(() =>
-    value && isValid(value) ? format(value, dateFormat) : ""
-  );
+  const [rawInputValue, setRawInputValue] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (value && isValid(value)) {
-      setInputValue(format(value, dateFormat));
-    } else {
-      setInputValue("");
-    }
-  }, [value, dateFormat]);
+  const formattedValue = value && isValid(value) ? format(value, dateFormat) : "";
+  const inputValue = rawInputValue ?? formattedValue;
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const val = event.target.value;
-    setInputValue(val);
+    setRawInputValue(val);
 
     if (val.length === dateFormat.length) {
       const parsedDate = parse(val, dateFormat, new Date());

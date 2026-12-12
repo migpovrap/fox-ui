@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Checkbox, Stack } from "@migpovrap/fox-ui";
 
 const CHECKBOX_STATES = [
@@ -10,19 +9,14 @@ const CHECKBOX_STATES = [
 
 export default function CheckboxDemo() {
   return (
-    <>
-      <PageHeader
-        title="Checkbox"
-        description="Documentation and examples for the Checkbox component."
-      />
-
-      <DemoCard title="Basic">
+    <DemoPage title="Checkbox" description="Documentation and examples for the Checkbox component.">
+      <DemoPage.Card title="Basic">
         <Stack gap="md">
           {CHECKBOX_STATES.map((state) => (
             <Checkbox key={state.label} label={state.label} {...state.props} />
           ))}
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

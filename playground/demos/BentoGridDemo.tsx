@@ -1,5 +1,4 @@
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { BentoGrid, Button, Stack, Text } from "@migpovrap/fox-ui";
 import { FiArrowRight, FiExternalLink, FiLink } from "react-icons/fi";
 
@@ -14,8 +13,8 @@ const BENTO_ITEMS = [
           community projects.
         </Text>
         <Text size="sm" variant="muted">
-          See the <a href="#sinfo-schedule">event schedule</a> or review{" "}
-          <a href="#sinfo-speakers">speaker details</a>.
+          See the <a href="https://example.com">event schedule</a> or review{" "}
+          <a href="https://example.com">speaker details</a>.
         </Text>
       </>
     ),
@@ -36,7 +35,8 @@ const BENTO_ITEMS = [
     description: (
       <Text size="sm" variant="muted">
         Hands-on sessions covering TypeScript, Rust, and systems engineering across{" "}
-        <a href="#workshops-north">North</a> and <a href="#workshops-remote">Remote</a> tracks.
+        <a href="https://github.com/migpovrap">North</a> and{" "}
+        <a href="https://github.com/migpovrap">Remote</a> tracks.
       </Text>
     ),
     actions: (
@@ -51,7 +51,7 @@ const BENTO_ITEMS = [
     description: (
       <Text size="sm" variant="muted">
         Custom team sweaters, hoodies, and limited-edition accessories in the{" "}
-        <a href="#shop-merch">online store</a>.
+        <a href="https://github.com/migpovrap">online store</a>.
       </Text>
     ),
     actions: (
@@ -65,8 +65,9 @@ const BENTO_ITEMS = [
     title: "Open Source Campus Tools",
     description: (
       <Text size="sm" variant="muted">
-        Student-built platforms for <a href="#tools-voting">elections</a>,{" "}
-        <a href="#tools-tickets">activity ticketing</a>, and <a href="#tools-pos">POS</a> workflows.
+        Student-built platforms for <a href="https://github.com/migpovrap">elections</a>,{" "}
+        <a href="https://github.com/migpovrap">activity ticketing</a>, and{" "}
+        <a href="https://github.com/migpovrap">POS</a> workflows.
       </Text>
     ),
     actions: (
@@ -81,7 +82,7 @@ const BENTO_ITEMS = [
     description: (
       <Text size="sm" variant="muted">
         Mock interviews, portfolio reviews, and internship preparation listed in our{" "}
-        <a href="#career-resources">career guide</a>.
+        <a href="https://github.com/migpovrap">career guide</a>.
       </Text>
     ),
     actions: (
@@ -96,7 +97,7 @@ const BENTO_ITEMS = [
     description: (
       <Text size="sm" variant="muted">
         Semester barbecues, e-sports tournaments, and study nights open to all{" "}
-        <a href="#community-events">Informatics students</a>.
+        <a href="https://github.com/migpovrap">Informatics students</a>.
       </Text>
     ),
     actions: (
@@ -118,13 +119,10 @@ export const BentoGridDemo = () => {
   };
 
   return (
-    <>
-      <PageHeader
-        title="BentoGrid"
-        description="Responsive 3-column bento grid with automatic alternating spans, rich content with links, button actions, and deep-link expand support."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="BentoGrid"
+      description="Responsive 3-column bento grid with automatic alternating spans, rich content with links, button actions, and deep-link expand support.">
+      <DemoPage.Card
         title="Bento Grid (initialCount=4 + Deep-Links)"
         description="Rows alternate between [2 cols, 1 col] and [1 col, 2 cols]. Deep-link buttons expand hidden cards and scroll directly to the target item.">
         <Stack gap="md">
@@ -152,9 +150,9 @@ export const BentoGridDemo = () => {
             ))}
           </BentoGrid>
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Swap Mode (mode='swap')"
         description="Wide cards show their description and actions by default. Hovering or focusing a narrow card smoothly swaps the row widths horizontally.">
         <BentoGrid mode="swap">
@@ -167,7 +165,7 @@ export const BentoGridDemo = () => {
             />
           ))}
         </BentoGrid>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

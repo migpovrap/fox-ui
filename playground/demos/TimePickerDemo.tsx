@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { TimePicker, Stack, Button, type TimeRangeValue } from "@migpovrap/fox-ui";
-import styles from "./TimePickerDemo.module.css";
 
 export const TimePickerDemo = () => {
   const [singleTime, setSingleTime] = useState<string>("14:30");
@@ -12,25 +10,19 @@ export const TimePickerDemo = () => {
   });
 
   return (
-    <>
-      <PageHeader
-        title="TimePicker"
-        description="Documentation and examples for the TimePicker component."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="TimePicker"
+      description="Documentation and examples for the TimePicker component. Built on WheelPicker — see the WheelPicker demo for the underlying drum primitive.">
+      <DemoPage.Card
         title="Single Selection (Inline)"
         description="Select a single time using the infinite 3D iOS drum wheel.">
-        <Stack gap="md" align="center" className={styles.demoContent}>
+        <Stack gap="md" align="center">
           <TimePicker
             value={singleTime}
             onChange={setSingleTime}
             labels={{ hours: "Hours", minutes: "Minutes" }}
           />
-          <div className={styles.selectedText}>
-            Selected time:{" "}
-            <strong className={styles.selectedHighlight}>{singleTime || "None"}</strong>
-          </div>
+          <DemoPage.Result label="Selected time:">{singleTime || "None"}</DemoPage.Result>
           {singleTime && (
             <Button
               variant="ghost"
@@ -41,12 +33,12 @@ export const TimePickerDemo = () => {
             </Button>
           )}
         </Stack>
-      </DemoCard>
+      </DemoPage.Card>
 
-      <DemoCard
+      <DemoPage.Card
         title="Range Selection (range={true})"
         description="Select a time interval with start and end times using flat typography headers.">
-        <Stack gap="md" align="center" className={styles.demoContent}>
+        <Stack gap="md" align="center">
           <TimePicker
             range
             value={rangeTime}
@@ -59,12 +51,9 @@ export const TimePickerDemo = () => {
               minutes: "Minutes",
             }}
           />
-          <div className={styles.selectedText}>
-            Selected range:{" "}
-            <strong className={styles.selectedHighlight}>
-              {rangeTime.start} — {rangeTime.end}
-            </strong>
-          </div>
+          <DemoPage.Result label="Selected range:">
+            {rangeTime.start} — {rangeTime.end}
+          </DemoPage.Result>
           <Button
             variant="ghost"
             color="neutral"
@@ -73,8 +62,8 @@ export const TimePickerDemo = () => {
             Reset default (09:00 — 18:00)
           </Button>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };
 

@@ -1,19 +1,13 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Progress, Stack, Text, Button } from "@migpovrap/fox-ui";
 
 export const ProgressDemo = () => {
   const [value, setValue] = useState(65);
 
   return (
-    <>
-      <PageHeader
-        title="Progress"
-        description="Documentation and examples for the Progress component."
-      />
-
-      <DemoCard
+    <DemoPage title="Progress" description="Documentation and examples for the Progress component.">
+      <DemoPage.Card
         title="Progress Bar"
         description="Linear HTML5 <progress> element with cross-browser styling, smooth CSS transitions, and optional value display.">
         <Stack gap="md">
@@ -39,7 +33,7 @@ export const ProgressDemo = () => {
           </div>
           <Progress value={value} showValue />
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

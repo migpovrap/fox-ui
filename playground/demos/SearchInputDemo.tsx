@@ -1,19 +1,15 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { SearchInput, Text, Stack } from "@migpovrap/fox-ui";
 
 export const SearchInputDemo = () => {
   const [value, setValue] = useState("");
 
   return (
-    <>
-      <PageHeader
-        title="SearchInput"
-        description="Documentation and examples for the SearchInput component."
-      />
-
-      <DemoCard title="Search Input">
+    <DemoPage
+      title="SearchInput"
+      description="Documentation and examples for the SearchInput component.">
+      <DemoPage.Card title="Search Input">
         <Stack gap="md" style={{ width: "18.75rem" }}>
           <SearchInput
             value={value}
@@ -25,7 +21,7 @@ export const SearchInputDemo = () => {
         <Text style={{ marginTop: "1rem" }}>
           Current search query: <strong>{value || "None"}</strong>
         </Text>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };

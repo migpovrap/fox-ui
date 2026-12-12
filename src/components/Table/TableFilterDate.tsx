@@ -55,7 +55,6 @@ export function TableFilterDate({
       className={styles.dropdown}
       width="max-content"
       align="end"
-      mobileDrawerPosition="right"
       mobileDrawerTitle={drawerTitle}
       closeLabel={closeLabel}>
       <header className={styles.header}>

@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { Button, PageIndicator, Stack, Text } from "@migpovrap/fox-ui";
 
 export default function PageIndicatorDemo() {
@@ -8,13 +7,10 @@ export default function PageIndicatorDemo() {
   const total = 5;
 
   return (
-    <>
-      <PageHeader
-        title="PageIndicator"
-        description="Reusable dot-and-pill pagination indicator primitive."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="PageIndicator"
+      description="Reusable dot-and-pill pagination indicator primitive.">
+      <DemoPage.Card
         title="Interactive Pagination"
         description="Click any dot or use the step buttons to change the active indicator.">
         <Stack gap="md" align="center">
@@ -47,7 +43,7 @@ export default function PageIndicatorDemo() {
             </Button>
           </Stack>
         </Stack>
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 }

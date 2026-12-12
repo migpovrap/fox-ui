@@ -9,7 +9,3 @@
   max-block-size: calc(100vh - 32px);
   overflow: auto;
 }
-
-.hidden {
-  visibility: hidden;
-}

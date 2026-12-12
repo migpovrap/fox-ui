@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { PageHeader } from "../components/PageHeader";
-import { DemoCard } from "../components/DemoCard";
+import { DemoPage } from "../components/DemoPage";
 import { FloatingActionBar, SelectableCard, Button, Stack, Text, Alert } from "@migpovrap/fox-ui";
 
 const CANDIDATES = [
@@ -44,13 +43,10 @@ export const FloatingActionBarDemo = () => {
   };
 
   return (
-    <>
-      <PageHeader
-        title="FloatingActionBar"
-        description="Documentation and examples for the FloatingActionBar component."
-      />
-
-      <DemoCard
+    <DemoPage
+      title="FloatingActionBar"
+      description="Documentation and examples for the FloatingActionBar component.">
+      <DemoPage.Card
         title="Floating Action Bar"
         description="Sticky bottom pill toolbar. Click cards below to select items and interact with the floating bar.">
         <Stack gap="md">
@@ -121,7 +117,7 @@ export const FloatingActionBarDemo = () => {
             }
           />
         )}
-      </DemoCard>
-    </>
+      </DemoPage.Card>
+    </DemoPage>
   );
 };
