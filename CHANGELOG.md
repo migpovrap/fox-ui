@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0](https://github.com/migpovrap/fox-ui/compare/v1.0.0...v1.1.0) (2026-12-12)
+
+
+### Features
+
+* add drum scroll hook ([f811ffd](https://github.com/migpovrap/fox-ui/commit/f811ffd6596c7c6e479cdcc9d6b360ebf8cc079a))
+* add husky and refactor cleanup of components ([5054dce](https://github.com/migpovrap/fox-ui/commit/5054dce0f198467fd1f1da8b402c836745481ba0))
+* new hook for hydration and media query ([b4e7a9f](https://github.com/migpovrap/fox-ui/commit/b4e7a9f194db853872afd91cbcfd4d0fbdf54bd0))
+* new wheel picker component ([bc9c9db](https://github.com/migpovrap/fox-ui/commit/bc9c9dbf7434096f8e984c13576a6d991c212a34))
+
+
+### Bug Fixes
+
+* **ssr:** hydration shared hook so client DOM only elements do no try rendering on server ([f93485e](https://github.com/migpovrap/fox-ui/commit/f93485e3d228f8fa5469f603f44ff0f0fb71e17f))
+* update components to use new central hooks ([ea35b43](https://github.com/migpovrap/fox-ui/commit/ea35b43b5b8d4b991fc72a9c8baa2913721a151c))
+
 ## 1.0.0 (2026-12-07)
 
 
