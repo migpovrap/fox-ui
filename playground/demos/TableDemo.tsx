@@ -131,7 +131,7 @@ export function TableDemo() {
   });
   const [sortField, setSortField] = useState<string>("name");
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
-  const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(new Set());
+  const [selectedRowIds, setSelectedRowIds] = useState<Set<string>>(() => new Set());
 
   // Primitive filter demos state
   const multiRef = useRef<HTMLButtonElement>(null);

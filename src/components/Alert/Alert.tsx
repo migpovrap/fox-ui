@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { toast as sonnerToast, Toaster as SonnerToaster } from "sonner";
 import styles from "./Alert.module.css";
@@ -103,12 +103,23 @@ export interface ToasterProps {
   offset?: string | number | { top?: string; right?: string; bottom?: string; left?: string };
 }
 
-export function Toaster({ position = "top-right", offset }: ToasterProps) {
-  const [host, setHost] = useState<HTMLDivElement | null>(null);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
+export function Toaster({ position = "top-right", offset }: ToasterProps) {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const [host] = useState<HTMLDivElement | null>(() => {
+    if (typeof document === "undefined") return null;
     const el = document.createElement("div");
     el.style.display = "contents";
+    return el;
+  });
+
+  useEffect(() => {
+    if (!host) return;
 
     const sync = () => {
       const openDialogs = document.querySelectorAll<HTMLElement>(
@@ -116,15 +127,14 @@ export function Toaster({ position = "top-right", offset }: ToasterProps) {
       );
       const target = openDialogs[openDialogs.length - 1] ?? document.body;
 
-      if (el.parentElement !== target) target.appendChild(el);
+      if (host.parentElement !== target) target.appendChild(host);
     };
 
     sync();
     syncToasterHost = sync;
-    setHost(el);
 
     const observer = new MutationObserver((mutations) => {
-      if (!el.isConnected || mutations.some((m) => m.type === "attributes")) sync();
+      if (!host.isConnected || mutations.some((m) => m.type === "attributes")) sync();
     });
 
     observer.observe(document.body, {
@@ -137,11 +147,11 @@ export function Toaster({ position = "top-right", offset }: ToasterProps) {
     return () => {
       observer.disconnect();
       if (syncToasterHost === sync) syncToasterHost = null;
-      el.remove();
+      host.remove();
     };
-  }, []);
+  }, [host]);
 
-  if (!host) return null;
+  if (!isClient || !host) return null;
 
   return createPortal(<SonnerToaster position={position} offset={offset} />, host);
 }
