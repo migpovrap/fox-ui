@@ -35,6 +35,7 @@ import { TooltipDemo } from "./demos/TooltipDemo";
 import { SearchInputDemo } from "./demos/SearchInputDemo";
 import { TableDemo } from "./demos/TableDemo";
 import { TabsDemo } from "./demos/TabsDemo";
+import { PillSelectorDemo } from "./demos/PillSelectorDemo";
 import { AccordionDemo } from "./demos/AccordionDemo";
 import { DropdownMenuDemo } from "./demos/DropdownMenuDemo";
 import { ProfileCardDemo } from "./demos/ProfileCardDemo";
@@ -50,6 +51,11 @@ import { SelectableCardDemo } from "./demos/SelectableCardDemo";
 import { CarouselDemo } from "./demos/CarouselDemo";
 import { BentoGridDemo } from "./demos/BentoGridDemo";
 import PageIndicatorDemo from "./demos/PageIndicatorDemo";
+import { StatGroupDemo } from "./demos/StatGroupDemo";
+import { SegmentedBarDemo } from "./demos/SegmentedBarDemo";
+import { BarListDemo } from "./demos/BarListDemo";
+import { BarChartDemo } from "./demos/BarChartDemo";
+import { HeatmapMatrixDemo } from "./demos/HeatmapMatrixDemo";
 
 export type ComponentCategory = "Docs" | "Primitives" | "Components";
 
@@ -101,6 +107,12 @@ export const COMPONENTS: ComponentEntry[] = [
   { id: "heading", label: "Heading", category: "Primitives", component: <HeadingDemo /> },
   { id: "input", label: "Input", category: "Primitives", component: <InputDemo /> },
   { id: "modal", label: "Modal", category: "Primitives", component: <ModalDemo /> },
+  {
+    id: "pillselector",
+    label: "PillSelector",
+    category: "Primitives",
+    component: <PillSelectorDemo />,
+  },
   {
     id: "pageindicator",
     label: "PageIndicator",
@@ -204,4 +216,19 @@ export const COMPONENTS: ComponentEntry[] = [
   { id: "table", label: "Table", category: "Components", component: <TableDemo /> },
   { id: "tabs", label: "Tabs", category: "Components", component: <TabsDemo /> },
   { id: "timeline", label: "Timeline", category: "Components", component: <TimelineDemo /> },
+  { id: "statgroup", label: "StatGroup", category: "Components", component: <StatGroupDemo /> },
+  {
+    id: "segmentedbar",
+    label: "SegmentedBar",
+    category: "Components",
+    component: <SegmentedBarDemo />,
+  },
+  { id: "barlist", label: "BarList", category: "Components", component: <BarListDemo /> },
+  { id: "barchart", label: "BarChart", category: "Components", component: <BarChartDemo /> },
+  {
+    id: "heatmapmatrix",
+    label: "HeatmapMatrix",
+    category: "Components",
+    component: <HeatmapMatrixDemo />,
+  },
 ];
