@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.0](https://github.com/migpovrap/fox-ui/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* **calendar:** add props documentation and locale/week-start controls to demo ([0b40e26](https://github.com/migpovrap/fox-ui/commit/0b40e26211ba10e02e7c646f34bc25dee54dc116))
+* new data visulization primitives(BarChart, Heatmap, StatsCard, SegmentedBar) ([1167b21](https://github.com/migpovrap/fox-ui/commit/1167b21f186b46259dd961304ff0a8af31f1988d))
+
+
+### Bug Fixes
+
+* **calendar:** derive week start day from locale when not specified ([97376cd](https://github.com/migpovrap/fox-ui/commit/97376cda6dbd3395501eafc23ca4ab3b40a19a92))
+
 ## [1.1.0](https://github.com/migpovrap/fox-ui/compare/v1.0.0...v1.1.0) (2026-12-12)
 
 
