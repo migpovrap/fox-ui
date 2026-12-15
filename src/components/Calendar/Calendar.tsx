@@ -120,7 +120,7 @@ function PickerGrid({
 export function Calendar(props: CalendarProps) {
   const {
     locale,
-    weekStartsOn = 1,
+    weekStartsOn: weekStartsOnProp,
     month,
     defaultMonth,
     onMonthChange,
@@ -134,6 +134,7 @@ export function Calendar(props: CalendarProps) {
     style,
     ref,
   } = props;
+  const weekStartsOn = weekStartsOnProp ?? locale?.options?.weekStartsOn ?? 1;
   const mode = props.mode ?? "single";
   const today = useMemo(() => startOfDay(new Date()), []);
   const fromYear = fromYearProp ?? today.getFullYear() - 50;
