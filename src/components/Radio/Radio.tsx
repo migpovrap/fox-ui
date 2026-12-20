@@ -6,8 +6,11 @@ import { cn } from "../../utils/cn";
 import { RadioGroupContext } from "./RadioGroup";
 
 export interface RadioProps extends Omit<React.ComponentPropsWithRef<"input">, "type"> {
+  /** Option value */
   value: string;
+  /** Label (optional) */
   label?: React.ReactNode;
+  /** Descprition for each option (optional) */
   description?: React.ReactNode;
 }
 

@@ -6,10 +6,15 @@ import { cn } from "../../utils/cn";
 import { useControllableState } from "../../utils/useControllableState";
 
 export interface TabItem {
+  /** Tab id */
   id: string;
+  /** Tab Name */
   name: string;
+  /** Tab icon */
   icon?: React.ReactNode;
+  /** Tab content */
   content: React.ReactNode;
+  /** Disable tab */
   disabled?: boolean;
 }
 
@@ -21,13 +26,21 @@ export interface TabsClassNames {
 }
 
 export interface TabsProps extends Omit<React.ComponentPropsWithRef<"div">, "onChange"> {
+  /** Tab items */
   tabs: TabItem[];
+  /** Active tab ID */
   value?: string;
+  /** Initial active tab ID */
   defaultValue?: string;
+  /** onChange handler for active tab changes */
   onChange?: (_id: string) => void;
+  /** Horizontal alignment @default "start" */
   align?: "start" | "center" | "end";
+  /** Tab button size @default "md" */
   size?: "sm" | "md" | "lg";
+  /** Full width tabs @default false */
   fullWidth?: boolean;
+  /** Custom class name overrides for internal slots */
   classNames?: TabsClassNames;
 }
 

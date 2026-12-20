@@ -16,8 +16,11 @@ interface DropdownMenuContextValue {
 const DropdownMenuContext = createContext<DropdownMenuContextValue | null>(null);
 
 export interface DropdownMenuProps extends React.ComponentPropsWithRef<"div"> {
+  /** Trigger and DropdownMenu.Content children */
   children: React.ReactNode;
+  /** Additional class name */
   className?: string;
+  /** Horizontal alignment @default "start" */
   align?: "start" | "center" | "end";
 }
 
@@ -72,10 +75,15 @@ export function DropdownMenuTrigger({
 }
 
 export interface DropdownMenuItemProps extends React.ComponentPropsWithRef<"button"> {
+  /** Icon element */
   icon?: React.ReactNode;
+  /** End icon element */
   endIcon?: React.ReactNode;
+  /** Action is destructive @default false */
   destructive?: boolean;
+  /** Keyboard shortcut hint text */
   shortcut?: string;
+  /** Close the menu when this item is clicked @default true */
   closeOnSelect?: boolean;
 }
 

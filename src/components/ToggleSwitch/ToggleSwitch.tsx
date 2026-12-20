@@ -5,8 +5,11 @@ import styles from "./ToggleSwitch.module.css";
 import { cn } from "../../utils/cn";
 
 export interface ToggleSwitchProps extends Omit<ComponentPropsWithRef<"button">, "onChange"> {
+  /** Toggle status */
   checked: boolean;
+  /** onChange handler for when the switch is toggled */
   onChange: (_checked: boolean) => void;
+  /** Switch size @default "md" */
   size?: "sm" | "md";
 }
 

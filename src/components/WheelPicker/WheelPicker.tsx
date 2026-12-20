@@ -21,8 +21,11 @@ export interface WheelPickerColumn<T extends string | number = string | number> 
 }
 
 export interface WheelPickerProps<T extends string | number = string | number> {
+  /** Column definitions for each scrollable drum */
   columns: readonly WheelPickerColumn<T>[];
+  /** Separator between columns (optional) */
   separator?: React.ReactNode;
+  /** Additional class name */
   className?: string;
 }
 

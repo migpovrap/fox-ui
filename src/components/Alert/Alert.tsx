@@ -25,10 +25,15 @@ export interface AlertOptions {
 }
 
 export interface ToastProps {
+  /** Toast ID */
   id: string | number;
+  /** Title */
   title: string;
+  /** Description (optional) */
   description?: string;
+  /** Style of toast */
   variant: AlertVariant;
+  /** Accessible label for the dismiss button */
   closeLabel: string;
 }
 
@@ -99,8 +104,10 @@ export const Alert = {
 };
 
 export interface ToasterProps {
+  /** Screen position for toast @default "top-right" */
   position?:
     "top-left" | "top-right" | "bottom-left" | "bottom-right" | "top-center" | "bottom-center";
+  /** DOM edge offset */
   offset?: string | number | { top?: string; right?: string; bottom?: string; left?: string };
 }
 

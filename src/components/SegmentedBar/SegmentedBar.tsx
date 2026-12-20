@@ -13,11 +13,17 @@ export interface SegmentedBarItem {
 }
 
 export interface SegmentedBarProps extends Omit<React.ComponentPropsWithRef<"div">, "title"> {
+  /** Ordered segments */
   data: SegmentedBarItem[];
+  /** Chart Title (optional) */
   title?: React.ReactNode;
+  /** Subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Bar size @default "md" */
   size?: "sm" | "md";
+  /** Legend below the bar @default true */
   showLegend?: boolean;
+  /** Empty state message */
   emptyMessage?: React.ReactNode;
 }
 

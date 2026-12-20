@@ -6,7 +6,9 @@ import styles from "./Checkbox.module.css";
 import { cn } from "../../utils/cn";
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<"input">, "type"> {
+  /** Option label (optional) */
   label?: React.ReactNode;
+  /** Dash state when not all selected @default false */
   indeterminate?: boolean;
 }
 

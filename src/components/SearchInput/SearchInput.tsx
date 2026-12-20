@@ -9,11 +9,17 @@ export interface SearchInputProps extends Omit<
   ComponentPropsWithRef<"input">,
   "onChange" | "value"
 > {
+  /** Search query value */
   value?: string;
+  /** onChange handler for updated query string */
   onChange?: (_value: string) => void;
+  /** onClear handler for the clear button */
   onClear?: () => void;
+  /** Additional class name */
   className?: string;
+  /** Accessible label for the clear button */
   clearLabel: string;
+  /** Optional trailing action slot */
   action?: React.ReactNode;
 }
 

@@ -1,11 +1,11 @@
 .wrapper {
   max-inline-size: 18.75rem;
   inline-size: 100%;
-  padding: 1rem;
-  border: 1px solid var(--ui-fg-light);
+  padding: 0.875rem;
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-lg);
-  background: var(--ui-bg);
-  box-shadow: var(--ui-shadow-popover);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow-md);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -14,7 +14,7 @@
 .canvas {
   inline-size: 100%;
   block-size: 12.5rem;
-  border: 1px solid var(--ui-fg-light);
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-md);
   cursor: crosshair;
   position: relative;
@@ -43,7 +43,7 @@
   inline-size: 100%;
   block-size: 0.625rem;
   border-radius: var(--ui-radius-md);
-  border: 1px solid var(--ui-fg-light);
+  border: 1px solid var(--ui-border);
   appearance: none;
   background: linear-gradient(
     to right,
@@ -88,10 +88,10 @@
   inline-size: 100%;
   padding-block: 0.5rem;
   padding-inline: 1.75rem 2.5rem;
-  border: 1px solid var(--ui-fg-light);
+  border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius-md);
   font-size: 0.875rem;
-  background: var(--ui-hover);
+  background: var(--ui-bg);
   color: var(--ui-fg);
 }
 
@@ -99,6 +99,6 @@
   inline-size: 1.75rem;
   block-size: 1.75rem;
   border-radius: var(--ui-radius-sm);
-  border: 1px solid var(--ui-fg-light);
+  border: 1px solid var(--ui-border);
   background: hsl(var(--cp-hue), var(--cp-s), var(--cp-l));
 }

@@ -26,38 +26,62 @@ import { useMediaQuery } from "../../utils/useMediaQuery";
 import styles from "./Calendar.module.css";
 
 export type CalendarDateRange = {
+  /** Start date */
   from: Date | undefined;
+  /** End date */
   to?: Date | undefined;
 };
 
 interface CalendarBaseProps {
+  /** date-fns locale */
   locale?: Locale;
+  /** First day of week (0 = Sun ... 6 = Sat) @default from locale / 1 */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Controlled visible month */
   month?: Date;
+  /** Initial month @default today */
   defaultMonth?: Date;
+  /** Called when visible month changes */
   onMonthChange?: (_month: Date) => void;
+  /** Earliest selectable year @default year - 50 */
   fromYear?: number;
+  /** Latest selectable year @default year + 10 */
   toYear?: number;
+  /** Minimum selectable date */
   minDate?: Date;
+  /** Maximum selectable date */
   maxDate?: Date;
+  /** Disabled dates or predicate */
   disabled?: readonly Date[] | ((_date: Date) => boolean);
+  /** Mobile picker close button label @default "Close" */
   closeLabel?: string;
+  /** Root element class name */
   className?: string;
+  /** Root element inline styles */
   style?: React.CSSProperties;
+  /** Ref to root container */
   ref?: React.Ref<HTMLDivElement>;
 }
 
 export type CalendarSingleProps = CalendarBaseProps & {
+  /** Single date or date-range selection @default "single" */
   mode?: "single";
+  /** Controlled selected value */
   selected?: Date;
+  /** Initial uncontrolled value */
   defaultSelected?: Date;
+  /** Called when selection changes */
   onSelect?: (_date: Date | undefined) => void;
 };
 
 export type CalendarRangeProps = CalendarBaseProps & {
+  /** Single date or date-range selection */
   mode: "range";
+  /** Controlled selected range */
   selected?: CalendarDateRange;
+  /** Initial uncontrolled range */
   defaultSelected?: CalendarDateRange;
+  /** Called when range selection changes */
   onSelect?: (_range: CalendarDateRange | undefined) => void;
 };
 

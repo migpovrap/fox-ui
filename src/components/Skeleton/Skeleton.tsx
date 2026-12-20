@@ -3,9 +3,13 @@ import styles from "./Skeleton.module.css";
 import { cn } from "../../utils/cn";
 
 export interface SkeletonProps extends React.ComponentPropsWithRef<"div"> {
+  /** Shape style @default "rounded" */
   variant?: "text" | "circular" | "rectangular" | "rounded";
+  /** Width in pixels or CSS length */
   width?: string | number;
+  /** Height in pixels or CSS length */
   height?: string | number;
+  /** Loading animation @default "pulse" */
   animation?: "pulse" | "wave" | "none";
 }
 

@@ -14,15 +14,25 @@ export interface BarChartItem {
 }
 
 export interface BarChartProps extends Omit<React.ComponentPropsWithRef<"div">, "onSelect"> {
+  /** Data points */
   data: BarChartItem[];
+  /** Maximum Y-axis value */
   max?: number;
+  /** Maximum number of X-axis labels to show */
   maxLabels?: number;
+  /** Custom value formatter for tooltips and labels */
   formatValue?: (_value: number) => string;
+  /** Default bar fill colour */
   color?: string;
+  /** Controlled hovered/active bar ID */
   activeId?: string | null;
+  /** onChange handler for bar changes */
   onActiveChange?: (_id: string | null) => void;
+  /** Current selected bar */
   selectedId?: string | null;
+  /** onClick handler for bar clicks */
   onSelect?: (_item: BarChartItem) => void;
+  /** Empty message */
   emptyMessage?: React.ReactNode;
 }
 

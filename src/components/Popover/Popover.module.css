@@ -5,7 +5,7 @@
   border: 1px solid var(--ui-border);
   box-shadow: var(--ui-shadow-popover);
   position: fixed;
-  z-index: 9999;
+  z-index: var(--ui-z-popover);
   max-block-size: calc(100vh - 32px);
   overflow: auto;
 }

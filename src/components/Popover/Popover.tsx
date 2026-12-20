@@ -9,17 +9,29 @@ import { useMediaQuery } from "../../utils/useMediaQuery";
 import { Modal } from "../Modal/Modal";
 
 export interface PopoverProps {
+  /** Popover open status */
   isOpen: boolean;
+  /** onClose handler for close action */
   onClose: () => void;
+  /** Ref to the trigger element for anchoring */
   anchorRef?: React.RefObject<HTMLElement | null>;
+  /** Explicit viewport coordinates for anchoring */
   anchorPoint?: { x: number; y: number } | null;
+  /** Popover contents */
   children: React.ReactNode;
+  /** Additional class name for the popover container */
   className?: string;
+  /** Popover width in pixels or CSS length */
   width?: number | string;
+  /** Distance in pixels between anchor and popover @default 8 */
   offset?: number;
+  /** Match the anchor element's width @default false */
   matchAnchorWidth?: boolean;
+  /** Title for the modal/sheet on mobile */
   mobileDrawerTitle?: string;
+  /** Accessible label for the mobile close button */
   closeLabel: string;
+  /** Horizontal alignment @default "start" */
   align?: "start" | "center" | "end";
 }
 

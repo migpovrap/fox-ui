@@ -3,9 +3,13 @@ import styles from "./EmptyState.module.css";
 import { cn } from "../../utils/cn";
 
 export interface EmptyStateProps extends React.ComponentPropsWithRef<"section"> {
+  /** Empty State Title */
   title: string;
+  /** Explanation (optional) */
   description?: string;
+  /** Icon element (optional) */
   icon?: React.ReactNode;
+  /** Primary action button or link (optional) */
   action?: React.ReactNode;
 }
 

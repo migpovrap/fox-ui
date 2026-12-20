@@ -11,8 +11,8 @@
   background: var(--ui-surface, var(--ui-bg));
   border: 1px solid var(--ui-bg-hover);
   border-radius: var(--ui-radius-full);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  z-index: 50;
+  box-shadow: var(--ui-shadow-popover);
+  z-index: var(--ui-z-sticky);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   max-inline-size: calc(100vw - 2rem);
@@ -21,7 +21,7 @@
 
 .pillCount {
   font-size: clamp(0.8125rem, 0.9vw, 0.9375rem);
-  font-weight: 600;
+  font-weight: var(--ui-font-weight-bold);
   color: var(--ui-fg);
   white-space: nowrap;
 }

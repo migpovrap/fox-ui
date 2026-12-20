@@ -1,0 +1,81 @@
+.floatingCard {
+  background: color-mix(in srgb, var(--ui-surface) 95%, transparent);
+  border: 1px solid var(--ui-border);
+  box-shadow: var(--ui-shadow-md);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ui-fg);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+.pill {
+  border-radius: var(--ui-radius-full);
+}
+
+.draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.draggable[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-block-end: 1px solid var(--ui-border);
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  font-size: var(--ui-font-xs);
+  font-weight: var(--ui-font-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ui-fg);
+}
+
+.headerAction {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.body {
+  padding: 0.75rem 1rem;
+  min-inline-size: 0;
+  touch-action: pan-y;
+  user-select: text;
+  cursor: auto;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-fg-light);
+  opacity: 0.55;
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.divider {
+  border: 0;
+  border-block-start: 1px solid var(--ui-border);
+  margin: 0;
+}

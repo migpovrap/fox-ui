@@ -51,17 +51,29 @@ export interface CarouselLabels {
 }
 
 export interface CarouselProps extends Omit<React.ComponentPropsWithRef<"div">, "onChange"> {
+  /** Visible slides per viewport @default 1 */
   slidesPerView?: 1 | 2 | 3 | 4;
+  /** Loop cards @default false */
   loop?: boolean;
+  /** Autoplay (true = default interval, or milliseconds) @default false */
   autoplay?: boolean | number;
+  /** Autoplay pause while hovered @default true */
   pauseOnHover?: boolean;
+  /** Show previous/next navigation arrows @default "auto" */
   showArrows?: boolean | "auto";
+  /** Position of navigation arrows @default "inside" */
   arrowPlacement?: "inside" | "outside";
+  /** Show pagination dots @default true */
   showDots?: boolean;
+  /** Controlled active slide index */
   activeIndex?: number;
+  /** Initial uncontrolled active slide index @default 0 */
   defaultActiveIndex?: number;
+  /** Called when the active slide changes */
   onSlideChange?: (_index: number) => void;
+  /** Accessible navigation and slide labels */
   labels: CarouselLabels;
+  /** Empty carousel fallback content */
   emptyState?: React.ReactNode;
 }
 

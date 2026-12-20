@@ -16,8 +16,11 @@ export interface BarListItem {
 }
 
 export interface BarListProps extends React.ComponentPropsWithRef<"div"> {
+  /** Data items to display */
   data: BarListItem[];
+  /** Explicit maximum value for bar scaling */
   max?: number;
+  /** Empty message @default "No data." */
   emptyMessage?: React.ReactNode;
 }
 

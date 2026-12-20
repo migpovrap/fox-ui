@@ -10,6 +10,8 @@ export * from "./utils/useKeyboardShortcut";
 
 // Form Controls & Inputs
 export * from "./components/Button/Button";
+export * from "./components/CopyButton/CopyButton";
+export * from "./components/ScrollButton/ScrollButton";
 export * from "./components/Input/Input";
 export * from "./components/Input/DateInput";
 export * from "./components/Input/HourInput";
@@ -41,6 +43,8 @@ export * from "./components/Divider/Divider";
 export * from "./components/Tabs/Tabs";
 export * from "./components/Accordion/Accordion";
 export * from "./components/FloatingActionBar/FloatingActionBar";
+export * from "./components/FloatingCard/FloatingCard";
+export * from "./components/Navbar/Navbar";
 export * from "./components/BentoGrid/BentoGrid";
 
 // Overlays & Feedback Modals

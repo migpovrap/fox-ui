@@ -3,9 +3,13 @@ import styles from "./Tooltip.module.css";
 import { cn } from "../../utils/cn";
 
 export interface TooltipProps {
+  /** Tooltip content */
   content: React.ReactNode;
+  /** Trigger element */
   children: React.ReactElement;
+  /** Placement relative to the trigger @default "top" */
   position?: "top" | "bottom" | "left" | "right";
+  /** Additional class name for the wrapper */
   className?: string;
 }
 

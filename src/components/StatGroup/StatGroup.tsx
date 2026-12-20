@@ -13,8 +13,11 @@ export interface StatItem {
 }
 
 export interface StatGroupProps extends React.ComponentPropsWithRef<"dl"> {
+  /** Stat items */
   items: StatItem[];
+  /** Number of grid columns on desktop @default 4 */
   columns?: 2 | 3 | 4;
+  /** Card style @default "plain" */
   variant?: "plain" | "accented";
 }
 

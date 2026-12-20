@@ -7,13 +7,21 @@ export type SpinnerSize = "sm" | "md" | "lg" | "xl" | number;
 export type SpinnerColor = "primary" | "secondary" | "neutral" | "current" | string;
 
 export type SpinnerProps = Omit<React.ComponentPropsWithRef<"div">, "title"> & {
+  /** Spinner size @default "md" */
   size?: SpinnerSize;
+  /** Spinner colour @default "primary" */
   color?: SpinnerColor;
+  /** Feedback state @default "loading" */
   state?: "loading" | "success" | "error";
+  /** Title heading (optional) */
   title?: React.ReactNode;
+  /** Subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Action button (optional) */
   actionLabel?: string;
+  /** Href or link action (optional) */
   actionHref?: string;
+  /** onAction handker */
   onAction?: () => void;
 } & ({ decorative: true; label?: string } | { decorative?: false; label: string });
 

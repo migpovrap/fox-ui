@@ -3,10 +3,15 @@ import styles from "./ProfileCard.module.css";
 import { cn } from "../../utils/cn";
 
 export interface ProfileCardProps extends Omit<ComponentPropsWithRef<"article">, "title"> {
+  /** Profile title */
   title: ReactNode;
+  /** Subtitle (optional) */
   subtitle?: ReactNode;
+  /** Image element */
   image?: ReactNode;
+  /** Action buttons on back of card */
   overlayActions?: ReactNode;
+  /** Caption overlay for the media card */
   overlayCaption?: ReactNode;
 }
 

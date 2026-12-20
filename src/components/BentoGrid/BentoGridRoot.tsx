@@ -16,7 +16,9 @@ function flattenBentoItems(node: React.ReactNode): React.ReactNode[] {
 }
 
 export type BentoGridProps = React.ComponentPropsWithRef<"div"> & {
+  /** Grid items space @default "md" */
   gap?: "sm" | "md" | "lg";
+  /** Reveal mode when initialCount is set @default "reveal" */
   mode?: "reveal" | "swap";
 } & (
     | { initialCount?: undefined; moreLabel?: React.ReactNode; lessLabel?: React.ReactNode }

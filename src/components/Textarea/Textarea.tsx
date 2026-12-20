@@ -7,9 +7,13 @@ import { useRequiredValidation, type RequiredFieldProps } from "../../utils/useR
 
 export type TextareaProps = Omit<React.ComponentPropsWithRef<"textarea">, "required"> &
   RequiredFieldProps & {
+    /** Field label */
     label?: string;
+    /** Validation error message */
     error?: string;
+    /** Helper text */
     helperText?: string;
+    /** CSS resize handle behaviour @default "vertical" */
     resize?: "none" | "vertical" | "both";
   };
 

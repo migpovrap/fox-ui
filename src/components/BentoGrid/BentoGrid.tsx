@@ -10,11 +10,17 @@ import { BentoGridRoot, type BentoGridProps } from "./BentoGridRoot";
 export type { BentoGridProps };
 
 export interface BentoGridItemProps extends Omit<ComponentPropsWithRef<"article">, "title"> {
+  /** Title */
   title?: ReactNode;
+  /** Description */
   description?: ReactNode;
+  /** Media element */
   image?: ReactNode;
+  /** Object-fit mode for the media @default "cover" */
   imageFit?: "cover" | "contain";
+  /** Background CSS colour behind the media */
   imageBackground?: string;
+  /** Action buttons or links rendered in the item footer */
   actions?: ReactNode;
 }
 

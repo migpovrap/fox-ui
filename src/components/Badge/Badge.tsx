@@ -6,11 +6,17 @@ export type BadgeVariant =
   "primary" | "secondary" | "success" | "warning" | "danger" | "info" | "neutral" | "outline";
 
 export type BadgeProps = React.ComponentPropsWithRef<"span"> & {
+  /** Badge text */
   children: React.ReactNode;
+  /** Badge style variant @default "primary" */
   variant?: BadgeVariant;
+  /** CSS color override */
   colour?: string;
+  /** Badge size @default "md" */
   size?: "sm" | "md";
+  /** onClick for the remove button */
   onRemove?: (_event: React.MouseEvent<HTMLButtonElement>) => void;
+  /** Root element class name */
   className?: string;
 } & ({ removable?: false; removeLabel?: string } | { removable: true; removeLabel: string });
 

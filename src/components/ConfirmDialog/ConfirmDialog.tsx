@@ -7,15 +7,25 @@ import { Button } from "../Button/Button";
 import { cn } from "../../utils/cn";
 
 export interface ConfirmDialogProps {
+  /** Controls whether the dialog is open */
   open: boolean;
+  /** Dialog header title */
   title?: React.ReactNode;
+  /** Confirmation message body */
   message: React.ReactNode;
+  /** Confirm button label */
   confirmLabel: string;
+  /** Cancel button label */
   cancelLabel: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Confirm action is destructive (danger) @default false */
   isDestructive?: boolean;
+  /** onClick handler when confirmed */
   onConfirm: () => void;
+  /** onClick handler called for cancels or closes */
   onCancel: () => void;
+  /** Additional class name */
   className?: string;
 }
 

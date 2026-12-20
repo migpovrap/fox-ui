@@ -13,18 +13,31 @@ export interface InputDialogControlProps {
 }
 
 export interface InputDialogProps {
+  /** Dialog open state */
   open: boolean;
+  /** Dialog title */
   title: string;
+  /** Input field label (optional) */
   label?: string;
+  /** Input hint (optional) */
   hint?: string;
+  /** Initial input value (optional) */
   initialValue?: string;
+  /** Input placeholder text (optional) */
   placeholder?: string;
+  /** Native HTML input type @default "text" */
   type?: React.HTMLInputTypeAttribute;
+  /** Confirm button label */
   confirmLabel: string;
+  /** Cancel button label */
   cancelLabel: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Custom input control renderer */
   renderControl?: (_props: InputDialogControlProps) => React.ReactNode;
+  /** onSubmit call when value is submitted */
   onConfirm: (_value: string) => void;
+  /** Called when cancelled or closed */
   onCancel: () => void;
 }
 

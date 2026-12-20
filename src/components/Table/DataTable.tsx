@@ -96,26 +96,47 @@ export interface ColumnDef<T> {
 }
 
 export interface DataTableProps<T> {
+  /** Row data */
   data: T[];
+  /** Column definitions */
   columns: ColumnDef<T>[];
+  /** Localised labels */
   labels: DataTableLabels;
+  /** date-fns locale */
   locale?: Locale;
+  /** Date chip locale code @default "en-US" */
   dateLocaleCode?: string;
+  /** Active filter values */
   filterValues?: DataTableFilterValues;
+  /** onChange handler for filters */
   onFilterChange?: (_next: DataTableFilterValues) => void;
+  /** Enable row selection @default false */
   enableRowSelection?: boolean;
+  /** Selected row IDs */
   selectedRowIds?: Set<string>;
+  /** onChange handler for selection */
   onSelectionChange?: (_selectedIds: Set<string>) => void;
+  /** Bulk action buttons */
   bulkActions?: React.ReactNode;
+  /** Custom row ID getter */
   getRowId?: (_row: T) => string;
+  /** Column display order */
   columnOrder?: string[];
+  /** Mobile layout strategy @default "cards" */
   responsive?: "cards" | "scroll";
+  /** onClick handler for rows */
   onRowClick?: (_row: T) => void;
+  /** Row action menu items */
   rowActions?: DataTableRowAction<T>[] | ((_row: T) => React.ReactNode);
+  /** Active sort column ID */
   sortField?: string;
+  /** Active sort direction */
   sortDirection?: "asc" | "desc";
+  /** onChange handler for sorting */
   onSortChange?: (_field: string, _direction: "asc" | "desc") => void;
+  /** Table class name */
   className?: string;
+  /** Wrapper class name */
   wrapperClassName?: string;
 }
 

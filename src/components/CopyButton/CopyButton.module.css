@@ -1,0 +1,144 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--ui-transition),
+    border-color var(--ui-transition),
+    color var(--ui-transition),
+    transform 0.15s ease;
+  font-family: inherit;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.button:active {
+  transform: scale(0.92);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.sm {
+  width: 28px;
+  height: 28px;
+}
+
+.md {
+  width: 34px;
+  height: 34px;
+}
+
+.lg {
+  width: 40px;
+  height: 40px;
+}
+
+.default {
+  border-radius: var(--ui-radius-md);
+}
+
+.pill {
+  border-radius: var(--ui-radius-full);
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--ui-fg-light);
+}
+
+.ghost:hover {
+  background-color: var(--ui-hover);
+  color: var(--ui-fg);
+}
+
+.outline {
+  background-color: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-fg);
+}
+
+.outline:hover {
+  border-color: var(--ui-primary);
+  color: var(--ui-primary);
+}
+
+.solid {
+  background-color: var(--ui-primary);
+  color: var(--ui-text-on-colour);
+}
+
+.solid:hover {
+  background-color: var(--ui-primary-hover);
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background-color: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  padding: 0.25rem 0.25rem 0.25rem 0.875rem;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.fieldPill {
+  border-radius: var(--ui-radius-full);
+}
+
+.fieldDefault {
+  border-radius: var(--ui-radius-md);
+}
+
+.fieldPrefix {
+  color: var(--ui-fg-light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.fieldCode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--ui-font-xs);
+  color: var(--ui-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+}
+
+.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.hidden {
+  opacity: 0;
+  transform: scale(0.45) rotate(-20deg);
+  pointer-events: none;
+}
+
+.copied {
+  color: var(--ui-primary);
+}
+
+.solid.copied {
+  color: var(--ui-text-on-colour);
+}

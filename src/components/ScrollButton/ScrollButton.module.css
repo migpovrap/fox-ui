@@ -1,0 +1,71 @@
+@keyframes fox-scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  border-radius: var(--ui-radius-full);
+  transition:
+    color var(--ui-transition),
+    background-color var(--ui-transition),
+    transform 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(2px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: 2px;
+}
+
+.primary {
+  color: var(--ui-primary);
+}
+
+.neutral {
+  color: var(--ui-fg-light);
+}
+
+.neutral:hover {
+  color: var(--ui-primary);
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+}
+
+.md {
+  width: 40px;
+  height: 40px;
+}
+
+.lg {
+  width: 48px;
+  height: 48px;
+}
+
+.icon {
+  display: inline-flex;
+  animation: fox-scroll-bounce 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+  }
+}

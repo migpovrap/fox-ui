@@ -42,16 +42,25 @@ export interface MultiSelectLabels {
 }
 
 export interface MultiSelectProps<T = MultiSelectItem> {
-  availableItems?: T[];
+  /** List of items */
   items?: T[];
+  /** Selected items */
   selectedItems?: (string | T)[];
+  /** Single selected item */
   selectedItem?: string | T | null;
+  /** onChange handler for updated selected item */
   onChange?: (_items: string[]) => void;
+  /** onChange handler for a selected item */
   onSelect?: (_item: T) => void;
+  /** Selecting multiple items @default true */
   multiSelect?: boolean;
+  /** Handler called when creating a new item from search query */
   onItemCreate?: (_item: string) => void;
+  /** Async search handler returning matching items */
   onSearch?: (_query: string, _signal: AbortSignal) => Promise<T[]>;
+  /** Custom item row renderer */
   renderItem?: (_item: T, _isSelected: boolean) => ReactNode;
+  /** Custom key extractor */
   getItemKey?: (_item: T) => string;
   getItemLabel?: (_item: T) => string;
   placeholder?: string;
@@ -75,7 +84,6 @@ const normalize = (text: string) =>
     .replace(/[\u0300-\u036f]/g, "");
 
 export function MultiSelect<T = MultiSelectItem>({
-  availableItems,
   items,
   selectedItems = [],
   selectedItem,
@@ -96,7 +104,7 @@ export function MultiSelect<T = MultiSelectItem>({
   noSelectionLabel,
   className,
 }: MultiSelectProps<T>) {
-  const initialItems = useMemo(() => items ?? availableItems ?? [], [items, availableItems]);
+  const initialItems = useMemo(() => items ?? [], [items]);
   const generatedId = useId();
   const triggerId = id ?? `input-form-trigger-${generatedId}`;
   const canCreate = typeof onItemCreate === "function";

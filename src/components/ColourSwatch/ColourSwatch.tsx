@@ -3,10 +3,15 @@ import styles from "./ColourSwatch.module.css";
 import { cn } from "../../utils/cn";
 
 export interface ColourSwatchProps extends Omit<ComponentPropsWithRef<"button">, "ref"> {
+  /** CSS colour value */
   colour: string;
+  /** Highlight as current selected @default false */
   active?: boolean;
+  /** Dimension @default "md" */
   size?: "sm" | "md" | "lg";
+  /** Accessible label for interactive swatches */
   ariaLabel?: string;
+  /** Ref forwarded to the underlying button or span element */
   ref?: Ref<HTMLButtonElement | HTMLSpanElement>;
 }
 

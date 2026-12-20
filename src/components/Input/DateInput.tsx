@@ -10,15 +10,25 @@ import { cn } from "../../utils/cn";
 import styles from "./DateInput.module.css";
 
 export interface DateInputProps {
+  /** Selected date */
   value?: Date;
+  /** onChange handler called for date changes */
   onChange?: (_date?: Date) => void;
+  /** Placeholder text */
   placeholder?: string;
+  /** Title for the mobile drawer */
   mobileDrawerTitle: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** date-fns locale */
   locale: Locale;
+  /** date-fns format string @default "P" */
   dateFormat?: string;
+  /** Additional class name */
   className?: string;
+  /** Disable the date input @default false */
   disabled?: boolean;
+  /** Render the calendar inline instead of in a popover @default false */
   inline?: boolean;
 }
 

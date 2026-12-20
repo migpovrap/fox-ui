@@ -1,9 +1,13 @@
 import { ElementType, ComponentPropsWithRef } from "react";
 
 export interface ColourfulTextProps extends ComponentPropsWithRef<"span"> {
+  /** Text */
   text: string;
+  /** CSS colours in order */
   colours?: string[];
+  /** Colourise by word instead of individual graphemes @default false */
   chunk?: boolean;
+  /** Underlying element or component to render @default "span" */
   as?: ElementType;
 }
 

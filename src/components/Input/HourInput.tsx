@@ -19,26 +19,41 @@ import styles from "./HourInput.module.css";
 export type { TimeRangeValue } from "../TimePicker/TimePicker";
 
 export interface BaseHourInputProps {
+  /** 12-hour / 24-hour clock format @default "24h" */
   format?: "12h" | "24h";
+  /** Placeholder text */
   placeholder?: string;
+  /** Title for the mobile drawer */
   mobileDrawerTitle: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Accessible labels passed to the underlying TimePicker */
   timePickerLabels: TimePickerLabels;
+  /** Additional class name */
   className?: string;
+  /** Disable the hour input @default false */
   disabled?: boolean;
+  /** Minute step interval @default 5 */
   minuteStep?: number;
+  /** Render the TimePicker inline instead of in a popover @default false */
   inline?: boolean;
 }
 
 export type SingleHourInputProps = BaseHourInputProps & {
+  /** Single time selection mode @default false */
   range?: false;
+  /** Time string */
   value?: string;
+  /** onChange called on time changes */
   onChange?: (_time: string) => void;
 };
 
 export type RangeHourInputProps = BaseHourInputProps & {
+  /** Range selection mode */
   range: true;
+  /** Start/end time range */
   value?: TimeRangeValue;
+  /** onChange called on time range changes */
   onChange?: (_timeRange: TimeRangeValue) => void;
 };
 

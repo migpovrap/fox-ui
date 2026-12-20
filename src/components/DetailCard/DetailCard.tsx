@@ -9,13 +9,21 @@ export interface DetailCardMetaItem {
 }
 
 export interface DetailCardProps extends Omit<ComponentPropsWithRef<"article">, "title"> {
+  /** Avatar element */
   avatar?: ReactNode;
+  /** Media element */
   image?: ReactNode;
+  /** Card title */
   title: ReactNode;
+  /** Secondary identifier or handle */
   identifier?: ReactNode;
+  /** Status badge on header */
   badge?: ReactNode;
+  /** Action buttons */
   actions?: ReactNode;
+  /** Key-value metadata pairs */
   metadata?: DetailCardMetaItem[];
+  /** Tag badges rendered on footer */
   tags?: ReactNode;
 }
 

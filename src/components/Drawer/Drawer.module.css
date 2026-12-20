@@ -3,7 +3,7 @@
   inset: 0;
   background: var(--ui-backdrop);
   backdrop-filter: blur(2px);
-  z-index: 1000;
+  z-index: var(--ui-z-overlay);
   display: flex;
   animation: fadeIn 0.2s ease-out;
 }
@@ -14,7 +14,7 @@
   box-shadow: var(--ui-shadow-lg);
   display: flex;
   flex-direction: column;
-  z-index: 1001;
+  z-index: var(--ui-z-modal);
 }
 
 .right {
@@ -51,10 +51,6 @@
 .xl {
   inline-size: 50rem;
   max-inline-size: 100vw;
-}
-
-.full {
-  inline-size: 100vw;
 }
 
 .auto {

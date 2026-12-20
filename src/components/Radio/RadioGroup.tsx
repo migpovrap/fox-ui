@@ -15,13 +15,21 @@ export interface RadioGroupContextValue {
 export const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
 
 export interface RadioGroupProps extends Omit<React.ComponentPropsWithRef<"fieldset">, "onChange"> {
+  /** Form field name */
   name?: string;
+  /** Selected radio value */
   value?: string;
+  /** Initial radio value */
   defaultValue?: string;
+  /** onChange handler for selected radio changes */
   onChange?: (_value: string) => void;
+  /** Layout direction @default "column" */
   direction?: "row" | "column";
+  /** Optional fieldset legend label */
   label?: string;
+  /** Validation error message */
   error?: string;
+  /** Disable all radios @default false */
   disabled?: boolean;
 }
 

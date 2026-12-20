@@ -4,7 +4,7 @@ import React, { type CSSProperties, useEffect, useRef, useState } from "react";
 import { FiHash } from "react-icons/fi";
 import styles from "./ColourPicker.module.css";
 
-const DEFAULT_HEX = "#1C9488";
+const DEFAULT_HEX = "#ea580c";
 
 interface HSL {
   hue: number;
@@ -74,9 +74,13 @@ export interface ColourPickerLabels {
 }
 
 export interface ColourPickerProps {
+  /** Hex colour value */
   value?: string;
+  /** Initial uncontrolled hex colour @default "#ea580c" */
   default_value?: string;
+  /** onChange handler called when the colour changes */
   onChange?: (_hexWithHash: string) => void;
+  /** Accessible labels for hue slider and hex input */
   labels: ColourPickerLabels;
 }
 

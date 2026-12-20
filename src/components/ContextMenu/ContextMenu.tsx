@@ -10,12 +10,19 @@ export interface ContextMenuTriggerProps {
 }
 
 export interface ContextMenuProps {
+  /** Menu items or render function receiving a close callback */
   content: React.ReactNode | ((_close: () => void) => React.ReactNode);
+  /** Target element or render function receiving trigger props */
   children: React.ReactNode | ((_props: ContextMenuTriggerProps) => React.ReactNode);
+  /** Disable opening the context menu @default false */
   disabled?: boolean;
+  /** Menu width in pixels or CSS length */
   width?: number | string;
+  /** Title for bottom card header */
   mobileTitle?: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Additional class name */
   className?: string;
 }
 

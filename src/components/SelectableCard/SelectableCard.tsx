@@ -45,14 +45,23 @@ export function SelectableCardAction({
 }
 
 export interface SelectableCardProps extends Omit<ComponentProps<"button">, "title"> {
+  /** Card selected status @default false */
   selected?: boolean;
+  /** Multi-selection mode @default false */
   multiple?: boolean;
+  /** Expandable deatils card */
   hasDetails?: boolean;
+  /** Label for the details action */
   detailsLabel?: ReactNode;
+  /** Accessible or visual label when selected */
   selectedLabel?: ReactNode;
+  /** Accessible or visual label when unselected */
   unselectedLabel?: ReactNode;
+  /** Overlay text for card media */
   overlayText?: ReactNode;
+  /** Media element at the top of the card */
   media?: ReactNode;
+  /** Card title */
   title?: ReactNode;
 }
 

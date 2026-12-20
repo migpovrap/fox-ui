@@ -3,7 +3,9 @@ import styles from "./Text.module.css";
 import { cn } from "../../utils/cn";
 
 export interface TextProps extends React.ComponentPropsWithRef<"p"> {
+  /** Font size @default "md" */
   size?: "sm" | "md" | "lg";
+  /** Colour accent @default "default" */
   variant?: "muted" | "default";
 }
 

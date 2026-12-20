@@ -3,7 +3,9 @@ import styles from "./Divider.module.css";
 import { cn } from "../../utils/cn";
 
 export interface DividerProps extends React.ComponentPropsWithRef<"div"> {
+  /** Orientation @default "horizontal" */
   orientation?: "horizontal" | "vertical";
+  /** Text or element (optional) */
   label?: React.ReactNode;
 }
 

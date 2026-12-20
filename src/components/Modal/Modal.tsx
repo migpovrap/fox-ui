@@ -12,28 +12,48 @@ import { FiX } from "react-icons/fi";
 export type ModalSize = "sm" | "md" | "lg" | "xl" | "full" | "auto";
 
 export interface ModalProps extends Omit<React.ComponentPropsWithRef<"dialog">, "open" | "title"> {
+  /** Modal open status */
   open: boolean;
+  /** Called when the modal requests to close */
   onClose: () => void;
+  /** Modal header title */
   title?: React.ReactNode;
+  /** Modal subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Title badge (optional) */
   badge?: React.ReactNode;
+  /** Action buttons */
   actions?: React.ReactNode;
+  /** Modal size @default "md" */
   size?: ModalSize;
+  /** Modal contents */
   children: React.ReactNode;
+  /** Additional class name for the dialog panel */
   className?: string;
+  /** Close when clicking the backdrop @default true */
   closeOnBackdropClick?: boolean;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Show the close button in the header @default true */
   showCloseButton?: boolean;
+  /** Allow dragging the modal by its header on desktop @default false */
   draggable?: boolean;
 }
 
 export interface ModalHeaderProps extends Omit<React.ComponentPropsWithRef<"header">, "title"> {
+  /** Modal header title */
   title?: React.ReactNode;
+  /** Modal subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Title badge (optional) */
   badge?: React.ReactNode;
+  /** Action buttons */
   actions?: React.ReactNode;
+  /** onClick handler called for close button */
   onClose?: () => void;
+  /** Show the close button when onClose is provided @default true */
   showCloseButton?: boolean;
+  /** Accessible label for the close button */
   closeLabel: string;
 }
 

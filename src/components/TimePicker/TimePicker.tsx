@@ -54,21 +54,31 @@ export interface TimePickerLabels {
 }
 
 export interface BaseTimePickerProps {
+  /** 12-hour / 24-hour clock format @default "24h" */
   format?: "12h" | "24h";
+  /** Step interval for minutes @default 5 */
   minuteStep?: number;
+  /** Additional class name */
   className?: string;
+  /** Accessible column and range labels */
   labels: TimePickerLabels;
 }
 
 export type SingleTimePickerProps = BaseTimePickerProps & {
+  /** Single time selection mode @default false */
   range?: false;
+  /** Time string */
   value?: string;
+  /** onChange handler for time changes */
   onChange?: (_time: string) => void;
 };
 
 export type RangeTimePickerProps = BaseTimePickerProps & {
+  /** Range selection mode */
   range: true;
+  /** Start/end time range */
   value?: TimeRangeValue;
+  /** onChange handler for time range changes */
   onChange?: (_timeRange: TimeRangeValue) => void;
 };
 

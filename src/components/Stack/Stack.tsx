@@ -3,10 +3,15 @@ import styles from "./Stack.module.css";
 import { cn } from "../../utils/cn";
 
 export interface StackProps extends React.ComponentPropsWithRef<"div"> {
+  /** Flex direction @default "column" */
   direction?: "row" | "column";
+  /** Spacing between children @default "md" */
   gap?: "sm" | "md" | "lg" | "none";
+  /** Axis alignment */
   align?: "start" | "center" | "end" | "stretch";
+  /** Axis justification */
   justify?: "start" | "center" | "end" | "between" | "around";
+  /** Allow items to wrap onto multiple lines @default false */
   wrap?: boolean;
 }
 

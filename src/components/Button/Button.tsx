@@ -9,11 +9,17 @@ export type ButtonColor = "primary" | "secondary" | "neutral" | "danger" | "succ
 export type ButtonVariantOrColor = ButtonVariant | ButtonColor;
 
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
+  /** Button type variant @default "solid" */
   variant?: ButtonVariantOrColor;
+  /** Button color @default "primary" */
   color?: ButtonColor;
+  /** Button dimensions @default "md" */
   size?: "sm" | "md" | "lg" | "icon";
+  /** Border radius @default "default" */
   shape?: "default" | "pill";
+  /** Show loading spinner and disable interaction @default false */
   loading?: boolean;
+  /** Stretch button to fill container width @default false */
   fullWidth?: boolean;
 }
 

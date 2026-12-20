@@ -13,15 +13,25 @@ export type HeatmapRow = HeatmapAxisItem;
 export type HeatmapCol = HeatmapAxisItem;
 
 export interface HeatmapMatrixProps extends React.ComponentPropsWithRef<"div"> {
+  /** Top-left corner header label */
   cornerLabel: React.ReactNode;
+  /** Corner label used when transposed on mobile */
   transposedCornerLabel?: React.ReactNode;
+  /** Label for the totals row/column */
   totalLabel: React.ReactNode;
+  /** Row axis definitions */
   rows: HeatmapRow[];
+  /** Column axis definitions */
   cols: HeatmapCol[];
+  /** Cell value lookup function */
   getValue: (_rowId: string, _colId: string) => number;
+  /** Custom cell value formatter */
   formatValue?: (_value: number) => React.ReactNode;
+  /** Grand total displayed in the summary cell */
   grandTotal: React.ReactNode;
+  /** Mobile layout @default "transpose" */
   responsive?: "transpose" | "scroll";
+  /** Message shown when rows or cols are empty */
   emptyMessage?: React.ReactNode;
 }
 

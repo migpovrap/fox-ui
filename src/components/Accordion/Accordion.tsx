@@ -6,19 +6,30 @@ import styles from "./Accordion.module.css";
 import { cn } from "../../utils/cn";
 
 export interface AccordionProps extends React.ComponentPropsWithRef<"div"> {
+  /** Whether one or multiple items can be open simultaneously @default "single" */
   type?: "single" | "multiple";
+  /** Controlled expanded item value(s) */
   value?: string | string[];
+  /** Initial uncontrolled expanded item value(s) */
   defaultValue?: string | string[];
+  /** Called when expanded item(s) change */
   onValueChange?: (_value: string | string[]) => void;
+  /** Visual style variant @default "default" */
   variant?: "default" | "flush";
+  /** Accordion items */
   children: React.ReactNode;
 }
 
 export interface AccordionItemProps extends React.ComponentPropsWithRef<"details"> {
+  /** Unique item identifier used for controlled/uncontrolled state */
   value?: string;
+  /** Native details group name */
   name?: string;
+  /** Controlled open state for standalone usage */
   open?: boolean;
+  /** Disable toggling this item @default false */
   disabled?: boolean;
+  /** Accordion trigger and content */
   children: React.ReactNode;
 }
 

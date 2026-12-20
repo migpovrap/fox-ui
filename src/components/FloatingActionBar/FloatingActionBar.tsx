@@ -6,8 +6,11 @@ export interface FloatingActionBarProps extends Omit<
   React.ComponentPropsWithRef<"aside">,
   "children"
 > {
+  /** Selection count text */
   countText: React.ReactNode;
+  /** Action button */
   action: React.ReactNode;
+  /** Accessible region label */
   ariaLabel: string;
 }
 

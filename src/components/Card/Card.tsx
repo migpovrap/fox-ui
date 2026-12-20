@@ -3,6 +3,7 @@ import styles from "./Card.module.css";
 import { cn } from "../../utils/cn";
 
 export interface CardProps extends React.ComponentPropsWithRef<"article"> {
+  /** Surface elevation @default "elevated" */
   variant?: "elevated" | "flat";
 }
 
@@ -15,8 +16,11 @@ export function CardRoot({ children, variant = "elevated", className, ref, ...pr
 }
 
 export interface CardHeaderProps extends Omit<React.ComponentPropsWithRef<"header">, "title"> {
+  /** Header title */
   title?: React.ReactNode;
+  /** Description (optional) */
   description?: React.ReactNode;
+  /** Actions slots (optional) */
   action?: React.ReactNode;
 }
 

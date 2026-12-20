@@ -4,10 +4,23 @@ import { cn } from "../../utils/cn";
 import { FiCheck } from "react-icons/fi";
 
 export interface TimelineProps extends React.ComponentPropsWithRef<"ol"> {
-  progress?: number; // 0 to 100
+  /** Current  step (1-based; 0 = none started) @default 0 */
+  currentStep?: number;
+  /** Total number of steps @default 0 */
+  totalSteps?: number;
 }
 
-export function Timeline({ children, progress = 0, className, ref, ...props }: TimelineProps) {
+export function Timeline({
+  children,
+  currentStep = 0,
+  totalSteps = 0,
+  className,
+  ref,
+  ...props
+}: TimelineProps) {
+  const progress =
+    totalSteps > 0 ? Math.min(100, Math.max(0, (currentStep / totalSteps) * 100)) : 0;
+
   return (
     <ol
       ref={ref}
@@ -20,12 +33,19 @@ export function Timeline({ children, progress = 0, className, ref, ...props }: T
 }
 
 export interface TimelineItemProps extends React.ComponentPropsWithRef<"li"> {
+  /** Step title */
   title: string;
+  /** Step subtitle */
   subtitle?: string;
+  /** Highlight current active step @default false */
   active?: boolean;
+  /** Mark step completed @default false */
   completed?: boolean;
+  /** Current step is a warning/alert @default false */
   isAlert?: boolean;
+  /** Current step is an error @default false */
   isError?: boolean;
+  /** Custom icon for step */
   icon?: React.ReactNode;
 }
 

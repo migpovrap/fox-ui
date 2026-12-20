@@ -7,14 +7,20 @@ import { cn } from "../../utils/cn";
 import { FiX } from "react-icons/fi";
 
 export type DrawerPosition = "left" | "right";
-export type DrawerSize = "sm" | "md" | "lg" | "xl" | "full" | "auto";
+export type DrawerSize = "sm" | "md" | "lg" | "xl" | "auto";
 
 export interface DrawerHeaderProps extends Omit<React.ComponentPropsWithRef<"header">, "title"> {
+  /** Title */
   title?: React.ReactNode;
+  /** Subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Badge on the header (optional) */
   badge?: React.ReactNode;
+  /** onClick handler for the close button */
   onClose?: () => void;
+  /** Show the close button when onClose is provided @default true */
   showCloseButton?: boolean;
+  /** Accessible label for the close button */
   closeLabel: string;
 }
 
@@ -84,16 +90,27 @@ export function DrawerFooter({ children, className, ref, ...props }: DrawerFoote
 }
 
 export interface DrawerProps {
+  /** Controls whether the drawer is open */
   open: boolean;
+  /** Called when the drawer requests to close */
   onClose: () => void;
+  /** Title */
   title?: React.ReactNode;
+  /** Subtitle (optional) */
   subtitle?: React.ReactNode;
+  /** Badge on the header (optional) */
   badge?: React.ReactNode;
+  /** Drawer contents */
   children: React.ReactNode;
+  /** Position from which the drawer slides @default "right" */
   position?: DrawerPosition;
+  /** Drawer width preset @default "md" */
   size?: DrawerSize;
+  /** Additional class name for the drawer panel */
   className?: string;
+  /** Accessible label for the close button */
   closeLabel: string;
+  /** Close when clicking the backdrop @default true */
   closeOnBackdropClick?: boolean;
 }
 

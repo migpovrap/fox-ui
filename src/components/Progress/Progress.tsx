@@ -3,8 +3,11 @@ import styles from "./Progress.module.css";
 import { cn } from "../../utils/cn";
 
 export interface ProgressProps extends React.ComponentPropsWithRef<"progress"> {
+  /** Current progress value */
   value: number;
+  /** Maximum progress value @default 100 */
   max?: number;
+  /** Display percentage text @default false */
   showValue?: boolean;
 }
 

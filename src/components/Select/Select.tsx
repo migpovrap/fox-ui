@@ -14,15 +14,25 @@ export interface SelectOption {
 }
 
 export interface SelectProps extends Omit<ComponentPropsWithRef<"button">, "onChange"> {
+  /** Selectable options */
   options: SelectOption[];
+  /** Empty state message */
   placeholder?: string;
+  /** Selected value */
   value?: string;
+  /** onChange handler for selected value changes */
   onChange?: (_value: string) => void;
+  /** Field label */
   label?: string;
+  /** Title for the mobile drawer */
   title?: string;
+  /** Additional class name */
   className?: string;
+  /** Disable the select @default false */
   disabled?: boolean;
+  /** Accessible label for the select trigger */
   selectLabel?: string;
+  /** Accessible label for the mobile drawer close button */
   closeLabel: string;
 }
 

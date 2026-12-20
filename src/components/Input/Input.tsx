@@ -7,8 +7,11 @@ import { useRequiredValidation, type RequiredFieldProps } from "../../utils/useR
 
 export type InputProps = Omit<React.ComponentPropsWithRef<"input">, "required"> &
   RequiredFieldProps & {
+    /** Input field label */
     label?: string;
+    /** Validation error state or message */
     error?: boolean | string;
+    /** Helper text */
     helperText?: string;
   };
 

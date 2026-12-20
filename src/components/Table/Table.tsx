@@ -3,7 +3,9 @@ import styles from "./Table.module.css";
 import { cn } from "../../utils/cn";
 
 export interface TableProps extends React.ComponentPropsWithRef<"table"> {
+  /** Additional class name for the outer scroll/responsive wrapper */
   wrapperClassName?: string;
+  /** Mobile layout strategy @default "cards" */
   responsive?: "cards" | "scroll";
 }
 
@@ -49,6 +51,7 @@ export function TableBody({ children, className, ref, ...props }: TableBodyProps
 }
 
 export interface TableRowProps extends React.ComponentPropsWithRef<"tr"> {
+  /** Selected state @default false */
   selected?: boolean;
 }
 
@@ -65,7 +68,9 @@ export function TableRow({ children, className, selected, ref, ...props }: Table
 }
 
 export interface TableCellProps extends React.ComponentPropsWithRef<"td"> {
+  /** Mobile card label */
   dataLabel?: string;
+  /** Mobile card header @default false */
   isCardHeader?: boolean;
 }
 

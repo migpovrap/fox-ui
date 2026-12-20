@@ -8,9 +8,13 @@ export interface PageIndicatorLabels {
 }
 
 export interface PageIndicatorProps extends Omit<React.ComponentPropsWithRef<"div">, "onSelect"> {
+  /** Total number of pages */
   count: number;
+  /** Active page index (0 to x) */
   activeIndex: number;
+  /** Handler when a page dot is clicked */
   onSelect?: (_index: number) => void;
+  /** Accessible navigation and dot labels */
   labels: PageIndicatorLabels;
 }
 
