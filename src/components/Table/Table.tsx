@@ -18,7 +18,7 @@ export function TableRoot({
   ...props
 }: TableProps) {
   return (
-    <div className={cn(styles.wrapper, "ui-scrollbar", wrapperClassName)}>
+    <div className={cn(styles.wrapper, wrapperClassName)}>
       <table
         ref={ref}
         data-responsive={responsive}

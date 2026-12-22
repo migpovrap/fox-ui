@@ -74,43 +74,20 @@
   --ui-ring-primary: 0 0 0 3px rgba(234, 88, 12, 0.2);
   --ui-overlay-dark: rgba(0, 0, 0, 0.2);
   --ui-shimmer-highlight: rgba(255, 255, 255, 0.15);
+
+  /* Scrollbar */
+  --ui-scrollbar-thumb: color-mix(in srgb, var(--ui-fg-light) 45%, transparent);
+  --ui-scrollbar-track: transparent;
 }
 
-/* Fox UI Scrollbar */
-.ui-scrollbar,
-[data-ui-scrollbar] {
+* {
   scrollbar-width: thin;
-  scrollbar-color: var(--ui-border) transparent;
+  scrollbar-color: transparent transparent;
 }
 
-.ui-scrollbar::-webkit-scrollbar,
-[data-ui-scrollbar]::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.ui-scrollbar::-webkit-scrollbar-track,
-[data-ui-scrollbar]::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ui-scrollbar::-webkit-scrollbar-thumb,
-[data-ui-scrollbar]::-webkit-scrollbar-thumb {
-  background: var(--ui-border);
-  border-radius: var(--ui-radius-full);
-  border: 1px solid transparent;
-  background-clip: padding-box;
-}
-
-.ui-scrollbar::-webkit-scrollbar-thumb:hover,
-[data-ui-scrollbar]::-webkit-scrollbar-thumb:hover {
-  background: var(--ui-fg-light);
-  background-clip: padding-box;
-}
-
-.ui-scrollbar::-webkit-scrollbar-corner,
-[data-ui-scrollbar]::-webkit-scrollbar-corner {
-  background: transparent;
+*:hover,
+*:focus-within {
+  scrollbar-color: var(--ui-scrollbar-thumb) var(--ui-scrollbar-track);
 }
 
 @media (prefers-reduced-motion: reduce) {

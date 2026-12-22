@@ -169,7 +169,7 @@ export function Popover({
   return createPortal(
     <div
       ref={containerRef}
-      className={cn(styles.popover, "ui-scrollbar", className)}
+      className={cn(styles.popover, className)}
       onClick={(event) => event.stopPropagation()}>
       {children}
     </div>,

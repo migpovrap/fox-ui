@@ -145,7 +145,7 @@ export function HeatmapMatrix({
   );
 
   return (
-    <div ref={ref} className={cn(styles.heatmapMatrix, "ui-scrollbar", className)} {...props}>
+    <div ref={ref} className={cn(styles.heatmapMatrix, className)} {...props}>
       {renderTable(
         rows,
         cols,
