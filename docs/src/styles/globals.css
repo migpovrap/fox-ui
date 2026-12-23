@@ -5,7 +5,7 @@
   --color-fd-primary-foreground: var(--ui-text-on-colour);
   --color-fd-ring: var(--ui-primary);
   --color-fd-background: var(--ui-bg);
-  --color-fd-card: var(--ui-surface);
+  --color-fd-card: var(--ui-bg);
   --fd-layout-width: 100%;
   --docs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
