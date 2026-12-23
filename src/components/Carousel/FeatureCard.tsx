@@ -11,6 +11,8 @@ export interface FeatureCardProps extends Omit<ComponentPropsWithRef<"article">,
   badge?: ReactNode;
   description?: ReactNode;
   image?: ReactNode;
+  /** Media wrapper style classes */
+  imageClassName?: string;
   actions?: ReactNode;
   imagePosition?: "left" | "right";
 }
@@ -21,6 +23,7 @@ export function FeatureCard({
   badge,
   description,
   image,
+  imageClassName,
   actions,
   imagePosition = "left",
   children,
@@ -40,9 +43,9 @@ export function FeatureCard({
         className
       )}
       {...props}>
-      <div className={styles.featureImageWrapper}>{image}</div>
+      <div className={cn(styles.featureImageWrapper, imageClassName)}>{image}</div>
 
-      <Stack gap="sm">
+      <Stack gap="sm" className={styles.featureContent}>
         {(badge || subtitle) && (
           <Stack direction="row" gap="sm" align="center" wrap>
             {badge}

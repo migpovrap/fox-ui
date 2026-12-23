@@ -33,6 +33,8 @@ export interface PopoverProps {
   closeLabel: string;
   /** Horizontal alignment @default "start" */
   align?: "start" | "center" | "end";
+  /** No styling just functionality @default false */
+  unstyled?: boolean;
 }
 
 const VIEWPORT_PADDING = 16;
@@ -68,6 +70,7 @@ export function Popover({
   mobileDrawerTitle,
   closeLabel,
   align = "start",
+  unstyled = false,
 }: PopoverProps) {
   const isHydrated = useIsHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -169,7 +172,7 @@ export function Popover({
   return createPortal(
     <div
       ref={containerRef}
-      className={cn(styles.popover, className)}
+      className={cn(styles.popover, !unstyled && styles.surface, className)}
       onClick={(event) => event.stopPropagation()}>
       {children}
     </div>,

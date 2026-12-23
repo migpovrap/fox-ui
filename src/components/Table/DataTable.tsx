@@ -298,7 +298,7 @@ export function DataTable<T>({
               type="button"
               variant="ghost"
               color="neutral"
-              size="icon"
+              icon
               aria-label={labels.actions}
               onClick={(e) => e.stopPropagation()}>
               <FiMoreVertical size={16} />

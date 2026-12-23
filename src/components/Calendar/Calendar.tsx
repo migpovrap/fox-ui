@@ -297,7 +297,7 @@ export function Calendar(props: CalendarProps) {
       type="button"
       variant="ghost"
       color="primary"
-      size="icon"
+      icon
       disabled={!canMove(dir)}
       aria-label={dir < 0 ? "Previous" : "Next"}
       onClick={() => move(dir)}>

@@ -14,7 +14,9 @@ export interface ButtonProps extends ComponentPropsWithRef<"button"> {
   /** Button color @default "primary" */
   color?: ButtonColor;
   /** Button dimensions @default "md" */
-  size?: "sm" | "md" | "lg" | "icon";
+  size?: "xs" | "sm" | "md" | "lg";
+  /** Square icon-only button @default false */
+  icon?: boolean;
   /** Border radius @default "default" */
   shape?: "default" | "pill";
   /** Show loading spinner and disable interaction @default false */
@@ -31,6 +33,7 @@ export function Button({
   variant = "solid",
   color,
   size = "md",
+  icon = false,
   shape = "default",
   loading,
   fullWidth,
@@ -58,6 +61,7 @@ export function Button({
         styles[`color-${resolvedColor}`],
         styles[`shape-${shape}`],
         styles[`size-${size}`],
+        icon ? styles.icon : styles.padded,
         fullWidth && styles.fullWidth,
         className
       )}
