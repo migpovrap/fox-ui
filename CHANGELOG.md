@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.0](https://github.com/migpovrap/fox-ui/compare/v1.2.0...v1.3.0) (2026-12-23)
+
+
+### Features
+
+* custom thin and no background scrollbar ([375db47](https://github.com/migpovrap/fox-ui/commit/375db472cdd8975e4122f989d20d56130d2e72c8))
+* **docs:** migrate playground to Next.js + Fumadocs static docs ([36c81c6](https://github.com/migpovrap/fox-ui/commit/36c81c69009b05f99fdf243ff14935a4612bd7f0))
+* new copy and scroll buttons ([640139d](https://github.com/migpovrap/fox-ui/commit/640139d321ea6a8cc502073a29f09c7f8296418e))
+
+
+### Bug Fixes
+
+* custom icon on button and unstyled popover ([6eac023](https://github.com/migpovrap/fox-ui/commit/6eac023eec1c419068daefd6c9d3827d018681d3))
+
 ## [1.2.0](https://github.com/migpovrap/fox-ui/compare/v1.1.0...v1.2.0) (2026-12-15)
 
 
