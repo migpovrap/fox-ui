@@ -35,10 +35,8 @@ jobs:
   deploy-preview:
     name: Deploy Preview
     if: >-
-      github.event_name == 'push' ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'preview') ||
-      (github.event_name == 'workflow_call' && inputs.target == 'preview')
+      inputs.target != 'production' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     concurrency:
       group: docs-preview-${{ github.event.pull_request.number || github.ref_name }}
@@ -84,20 +82,18 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
           workingDirectory: docs
-          command: versions upload --preview-alias ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'preview' }}
+          command: versions upload --tag ${{ github.sha }} --preview-alias ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'preview' }}
 
   deploy-production:
     name: Deploy Production
-    if: >-
-      (github.event_name == 'workflow_call' && inputs.target != 'preview') ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+    if: inputs.target == 'production'
     runs-on: ubuntu-latest
     concurrency:
       group: docs-production
       cancel-in-progress: false
     environment:
       name: production
-      url: ${{ steps.deploy.outputs.deployment-url }}
+      url: https://fox-ui.miguelraposo.net
 
     steps:
       - name: Harden Runner
@@ -136,4 +132,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
           workingDirectory: docs
-          command: deploy
+          command: deploy --tag ${{ github.sha }}
