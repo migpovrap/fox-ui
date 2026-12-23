@@ -1,9 +1,10 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
   "name": "fox-ui",
   "compatibility_date": "2026-12-23",
+  "preview_urls": true,
   "assets": {
     "directory": "./out",
-    "not_found_handling": "404-page",
-  },
+    "not_found_handling": "404-page"
+  }
 }

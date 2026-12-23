@@ -77,6 +77,8 @@ jobs:
   deploy-docs:
     needs: publish
     uses: ./.github/workflows/pages.yml
+    with:
+      target: production
     secrets: inherit
     permissions:
       contents: read
