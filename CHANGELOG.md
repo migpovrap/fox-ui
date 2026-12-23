@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.4.0](https://github.com/migpovrap/fox-ui/compare/v1.3.1...v1.4.0) (2026-12-23)
+
+
+### Features
+
+* cloudflare pages deploy ([b2c906b](https://github.com/migpovrap/fox-ui/commit/b2c906bc189babc61f1bb02a5c5d2574f32331dc))
+* release pls preview and prod docs deploy with cf workers ([c7cac68](https://github.com/migpovrap/fox-ui/commit/c7cac6821a6092a7c4df3cd302529ad549203151))
+
+
+### Bug Fixes
+
+* allow wrangler build on pnpm ([ffce5d0](https://github.com/migpovrap/fox-ui/commit/ffce5d07512d1e16f3fb13cb928479c6529fa1e0))
+* wrangler build ([5667ba3](https://github.com/migpovrap/fox-ui/commit/5667ba337b7ee325673fa78a3dd0564a304e4b6d))
+* wrangler config for static workers deployment ([0153f84](https://github.com/migpovrap/fox-ui/commit/0153f84edae6bdaaacc04b67d9f1c6558401c178))
+* wrangler jsonc format ([82fa267](https://github.com/migpovrap/fox-ui/commit/82fa267bdb2280367cb73cffabafdb96c37c8ab6))
+
 ## [1.3.1](https://github.com/migpovrap/fox-ui/compare/v1.3.0...v1.3.1) (2026-12-23)
 
 
