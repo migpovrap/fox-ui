@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/migpovrap/fox-ui/compare/v1.4.0...v1.4.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* prod run on release please commit ([3122df6](https://github.com/migpovrap/fox-ui/commit/3122df63079039f27e9d0085a31d77bf31757d4c))
+
 ## [1.4.0](https://github.com/migpovrap/fox-ui/compare/v1.3.1...v1.4.0) (2026-12-23)
 
 
