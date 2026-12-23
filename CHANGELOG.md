@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/migpovrap/fox-ui/compare/v1.3.0...v1.3.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* dependabot group prs ([4fedbfb](https://github.com/migpovrap/fox-ui/commit/4fedbfb9cbeff585a569693b2d09be74d3b92702))
+
 ## [1.3.0](https://github.com/migpovrap/fox-ui/compare/v1.2.0...v1.3.0) (2026-12-23)
 
 
