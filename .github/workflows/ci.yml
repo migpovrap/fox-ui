@@ -55,5 +55,5 @@ jobs:
       - name: Verify Package Exports
         run: pnpm publint
 
-      - name: Build Playground
-        run: pnpm build:playground
+      - name: Build Docs
+        run: pnpm build:docs

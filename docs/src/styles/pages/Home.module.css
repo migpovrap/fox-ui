@@ -1,0 +1,233 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: var(--ui-bg);
+  color: var(--ui-fg);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 1.5rem 2.5rem;
+  text-align: center;
+}
+
+.heroCenter {
+  margin-block: auto;
+}
+
+.logo {
+  border-radius: 1rem;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: var(--ui-font-weight-extrabold);
+  letter-spacing: -0.025em;
+  color: var(--ui-fg);
+}
+
+.heroSubtitle {
+  max-width: 36rem;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.section {
+  padding-block: 4rem;
+}
+
+.sectionHeader {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: var(--ui-font-xs);
+  font-weight: var(--ui-font-weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ui-primary);
+}
+
+.quickStartGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.footer {
+  padding-block: 3.5rem;
+  text-align: center;
+}
+
+.socialLink {
+  display: inline-flex;
+  color: var(--ui-fg);
+  transition: color var(--ui-transition);
+}
+
+.socialLink:hover {
+  color: var(--ui-primary);
+}
+
+.floatingNav {
+  transition:
+    transform var(--ui-transition),
+    opacity var(--ui-transition);
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.floatingNavVisible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navLogo {
+  border-radius: 6px;
+}
+
+.navBrandText {
+  font-weight: var(--ui-font-weight-bold);
+  letter-spacing: -0.01em;
+  color: var(--ui-fg);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: color var(--ui-transition);
+}
+
+.navLink:hover {
+  color: var(--ui-fg);
+}
+
+.bentoIconWrap {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--ui-primary);
+}
+
+.showcaseMedia {
+  background-color: transparent;
+  aspect-ratio: 1200 / 630;
+  align-self: center;
+}
+
+.showcaseImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ui-radius-md);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+.searchWrap {
+  min-width: 200px;
+  flex: 1;
+}
+
+.windowFrame {
+  overflow: hidden;
+  border-radius: var(--ui-radius-lg);
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-surface);
+  box-shadow: var(--ui-shadow-lg);
+}
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ui-border);
+  background-color: var(--ui-bg);
+  padding: 0.625rem 1rem;
+}
+
+.dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--ui-radius-full);
+}
+
+.dotDanger {
+  background-color: var(--ui-danger);
+}
+
+.dotWarning {
+  background-color: var(--ui-warning);
+}
+
+.dotSuccess {
+  background-color: var(--ui-success);
+}
+
+.windowTitle {
+  font-family: var(--docs-font-mono);
+  font-size: var(--ui-font-xs);
+  color: var(--ui-fg-light);
+}
+
+.windowSpacer {
+  width: 2.5rem;
+}
+
+.windowBody {
+  background-color: var(--ui-bg);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.detailBox {
+  border-radius: var(--ui-radius-lg);
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-bg);
+  padding: 0.875rem;
+}
+
+.detailLabel {
+  font-size: var(--ui-font-xs);
+  font-weight: var(--ui-font-weight-semibold);
+  text-transform: uppercase;
+  color: var(--ui-fg-light);
+}
+
+.detailValue {
+  margin-top: 2px;
+  font-size: var(--ui-font-sm);
+  font-weight: var(--ui-font-weight-semibold);
+  color: var(--ui-fg);
+}

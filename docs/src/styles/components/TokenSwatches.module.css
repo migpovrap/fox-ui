@@ -1,0 +1,51 @@
+.root {
+  margin-block: 1.25rem;
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  font-size: var(--ui-font-xs);
+  font-weight: var(--ui-font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-fg-light);
+}
+
+.list {
+  border-top: 1px solid var(--ui-border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--docs-font-mono);
+  font-size: var(--ui-font-sm);
+  font-weight: var(--ui-font-weight-bold);
+  color: var(--ui-primary);
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+
+.value {
+  font-family: var(--docs-font-mono);
+  font-size: var(--ui-font-xs);
+  color: var(--ui-fg-light);
+}
+
+.desc {
+  margin-top: 2px;
+  font-size: var(--ui-font-sm);
+  color: var(--ui-fg-light);
+}

@@ -11,5 +11,5 @@
     "paths": {}
   },
   "include": ["src", "env.d.ts"],
-  "exclude": ["node_modules", "dist", "dist-playground", "playground"]
+  "exclude": ["node_modules", "dist", "docs"]
 }

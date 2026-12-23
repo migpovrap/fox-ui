@@ -1,0 +1,23 @@
+---
+title: Theming & Tokens
+description: Override any --ui-* CSS custom property in your unlayered globals.css — @layer ui guarantees your overrides always win.
+---
+
+## Overriding Tokens in Your App
+
+Define any `--ui-*` custom property in your unlayered global stylesheet:
+
+<CodeBlock
+  lang="css"
+  code={`:root {
+  --ui-primary: #7c3aed;
+  --ui-primary-hover: #6d28d9;
+  --ui-secondary: #1e1b4b;
+  --ui-font: "Inter", system-ui, sans-serif;
+  --ui-radius-md: 10px;
+}`}
+/>
+
+## Design Tokens
+
+<TokenSwatches />

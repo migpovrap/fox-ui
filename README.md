@@ -1,6 +1,10 @@
-# Fox UI
-
-Standalone, domain-agnostic React 19 UI component library built with **pure CSS Modules** and **CSS custom properties** wrapped in `@layer ui`
+<div align="center">
+  <img src="docs/public/fox-icon.png" alt="Fox UI" width="128" />
+  <h1>Fox UI</h1>
+  <p>
+    Standalone, domain-agnostic React 19 UI component library built with <strong>pure CSS Modules</strong> and <strong>CSS custom properties</strong> wrapped in <code>@layer ui</code>.
+  </p>
+</div>
 
 ## Features
 
@@ -28,7 +32,7 @@ export function Example() {
       <Button variant="solid" color="primary">
         Continue
       </Button>
-      <Badge variant="info">v1.0.0</Badge>
+      <Badge variant="info">v1.1.0</Badge>
     </Stack>
   );
 }
@@ -50,13 +54,13 @@ Override any `--ui-*` token in your own unlayered stylesheet:
 ## Development
 
 ```bash
-pnpm dev              # Start interactive playground & docs
-pnpm lint             # Run ESLint
-pnpm format:check     # Check Prettier formatting
-pnpm type:check       # Run TypeScript typecheck
-pnpm build            # Build ESM library + .d.ts + CSS
-pnpm publint          # Verify package.json exports
-pnpm build:playground # Build static playground
+pnpm dev:docs     # Start interactive docs & playground
+pnpm lint         # Run ESLint
+pnpm format:check # Check Prettier formatting
+pnpm type:check   # Run TypeScript typecheck
+pnpm build        # Build ESM library + .d.ts + CSS
+pnpm publint      # Verify package.json exports
+pnpm build:docs   # Build static docs site
 ```
 
 ## License

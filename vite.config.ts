@@ -76,54 +76,35 @@ const EXTERNAL_PACKAGES = [
   /^@fontsource-variable\/rubik($|\/)/,
 ];
 
-export default defineConfig(({ mode }) => {
-  const alias = {
-    "@migpovrap/fox-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
-  };
-
-  if (mode === "playground" || mode === "development") {
-    return {
-      base: process.env.VITE_BASE_PATH || "/",
-      plugins: [react()],
-      resolve: { alias },
-      css: {
-        postcss: {
-          plugins: [wrapInUiLayer()],
-        },
-      },
-      build: {
-        outDir: "dist-playground",
-        emptyOutDir: true,
-      },
-    };
-  }
-
-  return {
-    plugins: [react(), libInjectCss(), preserveDirectives() as Plugin, emitStandaloneCss()],
-    resolve: { alias },
-    css: {
-      postcss: {
-        plugins: [wrapInUiLayer()],
+export default defineConfig({
+  plugins: [react(), libInjectCss(), preserveDirectives() as Plugin, emitStandaloneCss()],
+  resolve: {
+    alias: {
+      "@migpovrap/fox-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+    },
+  },
+  css: {
+    postcss: {
+      plugins: [wrapInUiLayer()],
+    },
+  },
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+    copyPublicDir: false,
+    cssCodeSplit: true,
+    lib: {
+      entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      formats: ["es"],
+    },
+    rollupOptions: {
+      external: EXTERNAL_PACKAGES,
+      output: {
+        preserveModules: true,
+        preserveModulesRoot: "src",
+        entryFileNames: "[name].js",
+        assetFileNames: "assets/[name]-[hash][extname]",
       },
     },
-    build: {
-      outDir: "dist",
-      emptyOutDir: true,
-      copyPublicDir: false,
-      cssCodeSplit: true,
-      lib: {
-        entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
-        formats: ["es"],
-      },
-      rollupOptions: {
-        external: EXTERNAL_PACKAGES,
-        output: {
-          preserveModules: true,
-          preserveModulesRoot: "src",
-          entryFileNames: "[name].js",
-          assetFileNames: "assets/[name]-[hash][extname]",
-        },
-      },
-    },
-  };
+  },
 });

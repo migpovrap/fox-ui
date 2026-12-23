@@ -20,6 +20,6 @@
     },
     "ignoreDeprecations": "6.0"
   },
-  "include": ["src", "playground", "env.d.ts"],
-  "exclude": ["node_modules", "dist", "dist-playground"]
+  "include": ["src", "env.d.ts", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "docs"]
 }

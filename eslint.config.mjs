@@ -9,7 +9,7 @@ export default defineConfig([
   globalIgnores([
     "**/node_modules/**",
     "**/dist/**",
-    "**/dist-playground/**",
+    "docs/**",
     "pnpm-lock.yaml",
     "**/*.lock",
     "**/*.md",
@@ -31,7 +31,7 @@ export default defineConfig([
       parserOptions: {
         sourceType: "module",
         projectService: {
-          allowDefaultProject: ["eslint.config.mjs", "vite.config.ts"],
+          allowDefaultProject: ["eslint.config.mjs"],
         },
         tsconfigRootDir: import.meta.dirname,
       },

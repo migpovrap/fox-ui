@@ -1,0 +1,45 @@
+---
+title: Getting Started
+description: Standalone, domain-agnostic React 19 UI component library built with CSS Modules and CSS custom properties.
+---
+
+## Installation
+
+Fox UI requires **React 19** or newer (`react >= 19.0.0`, `react-dom >= 19.0.0`).
+
+<CodeBlock lang="bash" code={`pnpm add @migpovrap/fox-ui`} />
+
+## Quick Start
+
+Import components directly from `@migpovrap/fox-ui`, component styles load automatically inside `@layer ui`:
+
+<CodeBlock
+  lang="tsx"
+  code={`import { Button, Badge, Stack } from "@migpovrap/fox-ui";
+
+export function Example() {
+  return (
+    <Stack direction="row" gap="sm" align="center">
+      <Button variant="solid" color="primary">
+        Continue
+      </Button>
+      <Badge variant="info">v1.1.0</Badge>
+    </Stack>
+  );
+}`}
+/>
+
+If you prefer a single global stylesheet import (for example in your root layout):
+
+<CodeBlock
+  lang="tsx"
+  code={`import "@migpovrap/fox-ui/tokens.css";
+import "@migpovrap/fox-ui/styles.css";`}
+/>
+
+## Key Features
+
+- **React 19 & RSC-Safe**: Presentational primitives emit zero `"use client"` directives for Next.js App Router.
+- **Automatic CSS & `@layer ui`**: Per-component CSS Modules wrapped in `@layer ui` so your unlayered `:root` overrides always win.
+- **Strict Compile-Time i18n**: Interactive components require explicit label props and `date-fns` locales — zero hardcoded strings.
+- **Declarative DataTable**: Controlled `DataTable<T>` with column filters, mobile drawer, toolbar, selection, sorting, and row actions.

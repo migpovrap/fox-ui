@@ -49,15 +49,18 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Build Playground
+      - name: Build Library
+        run: pnpm build
+
+      - name: Build Docs
         env:
-          VITE_BASE_PATH: /fox-ui/
-        run: pnpm build:playground
+          NEXT_PUBLIC_BASE_PATH: /fox-ui
+        run: pnpm build:docs
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist-playground
+          path: docs/out
 
   deploy:
     needs: build

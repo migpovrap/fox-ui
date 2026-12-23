@@ -1,0 +1,32 @@
+.wrapper {
+  position: relative;
+}
+
+.figure {
+  margin: 0;
+  background-color: var(--ui-surface);
+}
+
+.figure pre {
+  background-color: var(--ui-surface);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-inline-end: 3.5rem;
+}
+
+.figure pre code {
+  min-inline-size: 0;
+}
+
+.seamless {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.copyAction {
+  position: absolute;
+  inset-block-start: 0.625rem;
+  inset-inline-end: 0.625rem;
+  z-index: 10;
+}
