@@ -36,19 +36,15 @@
   ],
   "scripts": {
     "dev:docs": "pnpm --filter @migpovrap/fox-ui-docs dev",
-    "build": "vite build && tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "vite build --config config/vite.config.ts && tsc -p config/tsconfig.build.json --emitDeclarationOnly",
     "build:docs": "pnpm --filter @migpovrap/fox-ui-docs build",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix .",
+    "lint": "eslint --config config/eslint/eslint.config.mjs .",
+    "lint:fix": "eslint --config config/eslint/eslint.config.mjs --fix .",
     "type:check": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --config config/prettier/.prettierrc.json --ignore-path config/prettier/.prettierignore --write .",
+    "format:check": "prettier --config config/prettier/.prettierrc.json --ignore-path config/prettier/.prettierignore --check .",
     "publint": "publint",
     "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,cjs}": "eslint --fix",
-    "*.{ts,tsx,js,jsx,mjs,cjs,json,css,md,yml,yaml}": "prettier --write"
   },
   "peerDependencies": {
     "react": ">=19.0.0",

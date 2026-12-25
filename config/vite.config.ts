@@ -48,7 +48,7 @@ function emitStandaloneCss(): Plugin {
       }
 
       const tokensSource = readFileSync(
-        fileURLToPath(new URL("./src/tokens/tokens.css", import.meta.url)),
+        fileURLToPath(new URL("../src/tokens/tokens.css", import.meta.url)),
         "utf-8"
       );
 
@@ -80,7 +80,7 @@ export default defineConfig({
   plugins: [react(), libInjectCss(), preserveDirectives() as Plugin, emitStandaloneCss()],
   resolve: {
     alias: {
-      "@migpovrap/fox-ui": fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      "@migpovrap/fox-ui": fileURLToPath(new URL("../src/index.ts", import.meta.url)),
     },
   },
   css: {
@@ -94,7 +94,7 @@ export default defineConfig({
     copyPublicDir: false,
     cssCodeSplit: true,
     lib: {
-      entry: fileURLToPath(new URL("./src/index.ts", import.meta.url)),
+      entry: fileURLToPath(new URL("../src/index.ts", import.meta.url)),
       formats: ["es"],
     },
     rollupOptions: {

@@ -2,7 +2,7 @@
 set -e
 
 # Format + lint only staged files (auto-fix, then re-stage).
-pnpm lint-staged
+pnpm lint-staged --config config/eslint/lintstagedrc.mjs
 
 # Typecheck is project-wide, so it cannot be scoped to staged files.
 pnpm type:check

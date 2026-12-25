@@ -1,7 +1,7 @@
 dist
-docs/.next
-docs/out
-docs/.source
+**/docs/.next
+**/docs/out
+**/docs/.source
 node_modules
 pnpm-lock.yaml
 CHANGELOG.md

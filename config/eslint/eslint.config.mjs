@@ -1,3 +1,4 @@
+import path from "node:path";
 import { defineConfig, globalIgnores } from "eslint/config";
 import eslintJs from "@eslint/js";
 import tseslint from "typescript-eslint";
@@ -31,9 +32,12 @@ export default defineConfig([
       parserOptions: {
         sourceType: "module",
         projectService: {
-          allowDefaultProject: ["eslint.config.mjs"],
+          allowDefaultProject: [
+            "config/eslint/eslint.config.mjs",
+            "config/eslint/lintstagedrc.mjs",
+          ],
         },
-        tsconfigRootDir: import.meta.dirname,
+        tsconfigRootDir: path.resolve(import.meta.dirname, "../.."),
       },
     },
 
