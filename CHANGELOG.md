@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/migpovrap/fox-ui/compare/v1.4.1...v1.5.0) (2026-12-25)
+
+
+### Features
+
+* accordion hover on mobile disable ([98c71a1](https://github.com/migpovrap/fox-ui/commit/98c71a1bec23964a3deb48ee422429dc309d402d))
+* **dev:** new repo strcut for dev tools and configs ([4998c7a](https://github.com/migpovrap/fox-ui/commit/4998c7a342f6998e5eb7505a07c3b5b5c1d59a7b))
+
+
+### Bug Fixes
+
+* **docs:** home page overflow ([b4b8a9c](https://github.com/migpovrap/fox-ui/commit/b4b8a9c1bf0390e4d59b811e4ee464c406fbbfe8))
+
 ## [1.4.1](https://github.com/migpovrap/fox-ui/compare/v1.4.0...v1.4.1) (2026-12-23)
 
 
