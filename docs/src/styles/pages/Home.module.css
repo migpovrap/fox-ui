@@ -123,6 +123,14 @@
   color: var(--ui-fg);
 }
 
+.navActionLabel {
+  display: none;
+
+  @media (min-width: 40rem) {
+    display: inline;
+  }
+}
+
 .bentoIconWrap {
   display: flex;
   width: 100%;

@@ -87,7 +87,7 @@ export function FloatingNav({ basePath }: { basePath: string }) {
           aria-label="GitHub"
           className={styles.navLink}>
           <FaGithub size={16} />
-          <span>GitHub</span>
+          <span className={styles.navActionLabel}>GitHub</span>
         </a>
         <a
           href="https://www.npmjs.com/package/@migpovrap/fox-ui"
@@ -96,7 +96,7 @@ export function FloatingNav({ basePath }: { basePath: string }) {
           aria-label="npm"
           className={styles.navLink}>
           <FaNpm size={20} />
-          <span>npm</span>
+          <span className={styles.navActionLabel}>npm</span>
         </a>
       </Navbar.Actions>
     </Navbar>
