@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/migpovrap/fox-ui/compare/v1.5.0...v1.5.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **navbar:** on mobile only icons ([f0da530](https://github.com/migpovrap/fox-ui/commit/f0da530f59ce08bdc7ecd05b7a862ab39c2d82ef))
+
 ## [1.5.0](https://github.com/migpovrap/fox-ui/compare/v1.4.1...v1.5.0) (2026-12-25)
 
 
