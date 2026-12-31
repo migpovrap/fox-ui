@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/migpovrap/fox-ui/compare/v1.5.1...v1.6.0) (2026-12-31)
+
+
+### Features
+
+* add Popover portalContainer, empty-action DataTable guard, and required InputDialog ([e95d529](https://github.com/migpovrap/fox-ui/commit/e95d52913cadf146f1aeb0e757a3c056cdcd94f1))
+
+
+### Bug Fixes
+
+* **tooltip:** wrap overflowing text ([bf50b26](https://github.com/migpovrap/fox-ui/commit/bf50b2645fed723fdc434860f432a40d32434930))
+
 ## [1.5.1](https://github.com/migpovrap/fox-ui/compare/v1.5.0...v1.5.1) (2026-12-25)
 
 
