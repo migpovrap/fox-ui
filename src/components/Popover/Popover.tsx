@@ -35,6 +35,8 @@ export interface PopoverProps {
   align?: "start" | "center" | "end";
   /** No styling just functionality @default false */
   unstyled?: boolean;
+  /** Explicit container element for the desktop portal */
+  portalContainer?: Element | null;
 }
 
 const VIEWPORT_PADDING = 16;
@@ -71,6 +73,7 @@ export function Popover({
   closeLabel,
   align = "start",
   unstyled = false,
+  portalContainer,
 }: PopoverProps) {
   const isHydrated = useIsHydrated();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -176,6 +179,6 @@ export function Popover({
       onClick={(event) => event.stopPropagation()}>
       {children}
     </div>,
-    anchorRef?.current?.closest("dialog") || document.body
+    portalContainer || anchorRef?.current?.closest("dialog") || document.body
   );
 }

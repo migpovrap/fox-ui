@@ -184,6 +184,10 @@ function flattenCascadeLabels(options: CascadeFilterOption[], map = new Map<stri
   return map;
 }
 
+function hasRowActions(nodes: React.ReactNode): boolean {
+  return Array.isArray(nodes) ? nodes.length > 0 : Boolean(nodes);
+}
+
 function resolveRowActionNodes<T>(actions: DataTableRowAction<T>[], row: T): React.ReactNode[] {
   const expanded: DataTableRowAction<T>[] = [];
   for (const entry of actions) {
@@ -257,6 +261,7 @@ export function DataTable<T>({
   const [contextMenuState, setContextMenuState] = useState<{
     row: T;
     point: { x: number; y: number };
+    dialog: Element | null;
   } | null>(null);
   const [openFilterColId, setOpenFilterColId] = useState<string | null>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
@@ -291,24 +296,31 @@ export function DataTable<T>({
       id: "actions",
       header: "",
       width: 50,
-      cell: (row: T) => (
-        <DropdownMenu align="end">
-          <DropdownMenu.Trigger>
-            <Button
-              type="button"
-              variant="ghost"
-              color="neutral"
-              icon
-              aria-label={labels.actions}
-              onClick={(e) => e.stopPropagation()}>
-              <FiMoreVertical size={16} />
-            </Button>
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Content align="end" mobileTitle={labels.actions} closeLabel={labels.close}>
-            {renderRowActions(row)}
-          </DropdownMenu.Content>
-        </DropdownMenu>
-      ),
+      cell: (row: T) => {
+        const actions = renderRowActions(row);
+        if (!hasRowActions(actions)) return null;
+        return (
+          <DropdownMenu align="end">
+            <DropdownMenu.Trigger>
+              <Button
+                type="button"
+                variant="ghost"
+                color="neutral"
+                icon
+                aria-label={labels.actions}
+                onClick={(e) => e.stopPropagation()}>
+                <FiMoreVertical size={16} />
+              </Button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content
+              align="end"
+              mobileTitle={labels.actions}
+              closeLabel={labels.close}>
+              {actions}
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        );
+      },
     };
 
     return [...orderedColumns, actionsCol];
@@ -578,10 +590,12 @@ export function DataTable<T>({
                 onContextMenu={
                   renderRowActions
                     ? (event) => {
+                        if (!hasRowActions(renderRowActions(row))) return;
                         event.preventDefault();
                         setContextMenuState({
                           row,
                           point: { x: event.clientX, y: event.clientY },
+                          dialog: event.currentTarget.closest("dialog"),
                         });
                       }
                     : undefined
@@ -795,6 +809,7 @@ export function DataTable<T>({
           isOpen
           onClose={() => setContextMenuState(null)}
           anchorPoint={contextMenuState.point}
+          portalContainer={contextMenuState.dialog}
           mobileDrawerTitle={labels.actions}
           closeLabel={labels.close}
           width="auto">

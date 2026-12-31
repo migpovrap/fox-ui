@@ -31,6 +31,8 @@ export interface InputDialogProps {
   confirmLabel: string;
   /** Cancel button label */
   cancelLabel: string;
+  /** Require non-empty value to confirm @default false */
+  required?: boolean;
   /** Accessible label for the close button */
   closeLabel: string;
   /** Custom input control renderer */
@@ -51,6 +53,7 @@ export function InputDialog({
   type = "text",
   confirmLabel,
   cancelLabel,
+  required = false,
   closeLabel,
   renderControl,
   onConfirm,
@@ -62,8 +65,11 @@ export function InputDialog({
     if (open) setDraft({ forOpen: true, text: next });
   };
 
+  const isConfirmDisabled = required && value.trim().length === 0;
+
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
+    if (isConfirmDisabled) return;
     onConfirm(value);
   };
 
@@ -95,7 +101,7 @@ export function InputDialog({
           <Button variant="ghost" type="button" onClick={onCancel}>
             {cancelLabel}
           </Button>
-          <Button variant="solid" color="primary" type="submit">
+          <Button variant="solid" color="primary" type="submit" disabled={isConfirmDisabled}>
             {confirmLabel}
           </Button>
         </footer>
